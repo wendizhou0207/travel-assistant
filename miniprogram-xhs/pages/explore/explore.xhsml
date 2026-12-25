@@ -1,71 +1,68 @@
-<view class="page-pad">
-  <view class="passport-card">
-    <view class="passport-top">
-      <text class="passport-title">长三角 30 城护照</text>
-      <text class="passport-stat tabular">{{visitedCount}} / {{totalCount}}</text>
-    </view>
-    <view class="progress-track">
-      <view class="progress-fill" style="width: {{progressPct}}%;"></view>
-    </view>
-    <view class="passport-counts tabular">
-      <text>已去过 {{visitedCount}} 城</text>
-      <text>想去的 {{favCount}} 城</text>
-      <text>高铁直达 29 城</text>
-    </view>
-  </view>
-
-  <view class="search-box">
-    <input
-      class="search-input"
-      placeholder="搜城市、景点、美食或标签（如：晒秋、鱼头、糯叽叽）"
-      value="{{keyword}}"
-      bindinput="onSearchInput"
-      confirm-type="search"
-    />
-  </view>
-
-  <scroll-view class="filter-scroll" scroll-x="true" show-scrollbar="false">
-    <view class="filter-scroll-inner">
+<view class="explore-page">
+  <scroll-view class="hub-scroll" scroll-x="true" show-scrollbar="false">
+    <view class="hub-list">
       <view
-        xhs:for="{{tierOptions}}"
-        xhs:key="*this"
-        class="chip {{selectedTier === item ? 'chip-active' : ''}}"
-        data-tier="{{item}}"
-        bindtap="onSelectTier"
-      >{{item}}</view>
+        class="hub-pill {{hubKey === item.key ? 'hub-pill-active' : ''}}"
+        wx:for="{{hubs}}"
+        wx:key="key"
+        data-hub="{{item.key}}"
+        bindtap="selectHub"
+      >
+        <text>{{item.name}}</text>
+      </view>
     </view>
   </scroll-view>
 
-  <view xhs:if="{{filteredCities.length === 0}}" class="empty-state">
-    没有找到匹配的城市，换个关键词试试。
+  <view class="search-wrap">
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜城市、景点、美食（如：苏州、阿那亚、火锅）"
+      bindinput="onSearchInput"
+    />
+    <text wx:if="{{keyword}}" class="clear-btn" bindtap="clearSearch">✕</text>
   </view>
 
-  <view xhs:else class="city-grid">
+  <view class="tab-filters">
+    <view class="t-chip {{filter === 'all' ? 't-active' : ''}}" data-f="all" bindtap="selectFilter">全部 ({{totalInHub}})</view>
+    <view class="t-chip {{filter === 'fav' ? 't-active' : ''}}" data-f="fav" bindtap="selectFilter">❤️ 收藏</view>
+    <view class="t-chip {{filter === 'visited' ? 't-active' : ''}}" data-f="visited" bindtap="selectFilter">✅ 打卡</view>
+    <view class="t-chip {{filter === 'hsr' ? 't-active' : ''}}" data-f="hsr" bindtap="selectFilter">🚄 高铁</view>
+  </view>
+
+  <view class="grid">
     <view
-      xhs:for="{{filteredCities}}"
-      xhs:key="id"
-      class="city-card btn-press"
-      hover-class="btn-press-hover"
+      class="city-card"
+      wx:for="{{list}}"
+      wx:key="id"
       data-id="{{item.id}}"
-      bindtap="onOpenDetail"
+      bindtap="openDetail"
     >
-      <view class="card-cover">
-        <image xhs:if="{{item.coverUrl}}" class="card-img" src="{{item.coverUrl}}" mode="aspectFill" />
-        <view xhs:else class="card-monogram">{{item.shortName}}</view>
-        <view xhs:if="{{item.isVisited}}" class="card-stamp">已打卡</view>
+      <view class="cover-box">
+        <image
+          wx:if="{{item.coverUrl}}"
+          class="cover-img"
+          src="{{item.coverUrl}}"
+          mode="aspectFill"
+          lazy-load="true"
+        />
+        <view wx:else class="cover-placeholder">
+          <text class="placeholder-name">{{item.dest}}</text>
+        </view>
+        <view class="vibe-tag">{{item.vibe}}</view>
+        <view class="badge-row">
+          <text wx:if="{{item.isFav}}" class="mini-badge">❤️</text>
+          <text wx:if="{{item.isVisited}}" class="mini-badge">✅</text>
+        </view>
       </view>
       <view class="card-body">
-        <view class="card-city-row">
-          <text class="card-city">{{item.shortName}}</text>
-          <text class="card-prov">{{item.province}}</text>
-        </view>
-        <view class="card-sub">{{item.subSpots}}</view>
-        <view class="card-metrics tabular">
-          <text>高铁 {{item.hsrDuration}}</text>
-          <text>自驾 {{item.driveTime}}</text>
-        </view>
-        <view class="card-rec">{{item.recommendedMode}}</view>
+        <text class="card-title">{{item.dest}}</text>
+        <text class="card-sub">{{item.budget}} · {{item.hasHsr ? '高铁可达' : '自驾优选'}}</text>
       </view>
     </view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="empty-box">
+    <text class="empty-text">当前筛选条件下暂无城市，换个关键词试试吧～</text>
   </view>
 </view>

@@ -3,28 +3,29 @@
     "pages/splash/splash",
     "pages/index/index",
     "pages/explore/explore",
-    "pages/detail/detail"
+    "pages/detail/detail",
+    "pages/login/login"
   ],
   "window": {
-    "navigationBarTitleText": "沪上周末盲盒",
-    "navigationBarBackgroundColor": "#F4F6F9",
+    "navigationBarTitleText": "周末去哪儿？",
+    "navigationBarBackgroundColor": "#FFFDF7",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#F4F6F9",
+    "backgroundColor": "#FFF8EB",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#64748B",
-    "selectedColor": "#1B3B8C",
-    "backgroundColor": "#FFFFFF",
+    "color": "#8D6E63",
+    "selectedColor": "#FF6B35",
+    "backgroundColor": "#FFFDF7",
     "borderStyle": "black",
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "抽盲盒"
+        "text": "拆盲盒"
       },
       {
         "pagePath": "pages/explore/explore",
-        "text": "30城图鉴"
+        "text": "210城图鉴"
       }
     ]
   }

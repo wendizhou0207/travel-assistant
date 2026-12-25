@@ -1,133 +1,154 @@
-<view xhs:if="{{city}}">
-  <view class="hero-gallery">
-    <swiper xhs:if="{{photoUrls.length > 0}}" class="gallery-swiper" circular="true" bindchange="onSwiperChange">
-      <swiper-item xhs:for="{{photoUrls}}" xhs:key="*this">
-        <image class="gallery-img" src="{{item}}" mode="aspectFill" />
-      </swiper-item>
-    </swiper>
-    <view xhs:else class="cover-fallback">
-      <text class="cover-fallback-city">{{city.shortName}}</text>
-      <text class="cover-fallback-hint">{{city.province}} · {{city.subSpots}}</text>
-    </view>
-    <view xhs:if="{{photoUrls.length > 0}}" class="gallery-counter tabular">{{currentSlide}} / {{photoUrls.length}}</view>
-  </view>
-
-  <view class="detail-content">
-    <view class="city-head-card">
-      <view class="city-title-row">
-        <view>
-          <view class="city-name">{{city.shortName}}</view>
-          <view class="city-sub-spots">{{city.province}} · {{city.subSpots}}</view>
-        </view>
-        <view class="badge badge-brass">{{city.tier}}</view>
+<view wx:if="{{city}}" class="detail-page">
+  <!-- 顶部 3D 地标名片 -->
+  <view class="card hero-card">
+    <view class="hero-top">
+      <view class="hero-left">
+        <text class="hub-badge">{{city.hubName}}出发 · {{city.vibe}}</text>
+        <text class="city-name">{{city.fullName}}</text>
+        <text class="city-note">{{city.note || city.subtitle}}</text>
       </view>
-
-      <view class="city-slogan">{{city.slogan}}</view>
-
-      <view class="tag-wrap">
-        <view xhs:for="{{city.tags}}" xhs:key="*this" class="badge badge-muted">{{item}}</view>
-      </view>
-
-      <view class="meta-grid">
-        <view class="meta-cell">
-          <view class="meta-k">推荐方式</view>
-          <view class="meta-v">{{city.recommendedMode}}</view>
-        </view>
-        <view class="meta-cell">
-          <view class="meta-k">人均参考预算</view>
-          <view class="meta-v tabular">{{city.budget}} 元</view>
-        </view>
-        <view class="meta-cell">
-          <view class="meta-k">单程距离</view>
-          <view class="meta-v tabular">{{city.distanceKm}} km</view>
-        </view>
-      </view>
+      <image
+        wx:if="{{landmarkUrl}}"
+        class="hero-landmark"
+        src="{{landmarkUrl}}"
+        mode="aspectFit"
+        bindtap="previewLandmark"
+      />
     </view>
 
-    <view class="block-card">
-      <view class="block-head">
-        <text class="block-title">怎么去最省心</text>
-        <text class="badge badge-jade">{{city.recommendedMode}}</text>
+    <view class="hero-actions">
+      <view class="act-pill {{isFav ? 'act-active' : ''}}" bindtap="toggleFav">
+        <text>{{isFav ? '❤️ 已收藏' : '🤍 收藏'}}</text>
       </view>
-      <view class="mode-compare">
-        <view class="mode-panel {{city.recType === 'hsr' || city.recType === 'hsr_car' ? 'mode-panel-highlight' : ''}}">
-          <view class="mode-top">
-            <text class="mode-name">高铁方案</text>
-            <text class="mode-stat tabular">{{city.hsrAvailable ? city.hsr.duration : '暂无直达'}}</text>
-          </view>
-          <view class="mode-line">到达站：{{city.hsr.arrival_station}}</view>
-          <view class="mode-line tabular">二等座参考：{{city.hsr.second_class_price_cny}}</view>
-          <view class="mode-line">{{city.hsr.local_transit_tip}}</view>
-        </view>
-
-        <view class="mode-panel {{city.recType === 'drive' ? 'mode-panel-highlight' : ''}}">
-          <view class="mode-top">
-            <text class="mode-name">自驾方案</text>
-            <text class="mode-stat tabular">{{city.driveTime}}</text>
-          </view>
-          <view class="mode-line">{{city.drivingTips}}</view>
-        </view>
+      <view class="act-pill {{isVisited ? 'act-active' : ''}}" bindtap="toggleVisited">
+        <text>{{isVisited ? '✅ 已打卡' : '📍 想去打卡'}}</text>
       </view>
-    </view>
-
-    <view class="block-card">
-      <view class="block-head">
-        <text class="block-title">特色景点与出片机位</text>
-        <text class="badge badge-cobalt tabular">{{city.attractions.length}} 处</text>
-      </view>
-      <view xhs:for="{{city.attractions}}" xhs:key="name" class="spot-item">
-        <view class="spot-top">
-          <text class="spot-name">{{item.name}}</text>
-          <text class="badge badge-muted">{{item.category}}</text>
-        </view>
-        <view class="spot-desc">{{item.highlights}}</view>
-        <view class="spot-tip">
-          <text class="spot-tip-strong">机位建议：</text>{{item.photo_spot_tip}}
-        </view>
-        <view class="spot-tip">
-          <text class="spot-tip-strong">门票参考：</text>{{item.ticket_info}}
-        </view>
-      </view>
-    </view>
-
-    <view class="block-card">
-      <view class="block-head">
-        <text class="block-title">地道必吃美食</text>
-        <text class="badge badge-brass tabular">{{city.foods.length}} 味</text>
-      </view>
-      <view xhs:for="{{city.foods}}" xhs:key="name" class="spot-item">
-        <view class="spot-top">
-          <text class="spot-name">{{item.name}}</text>
-        </view>
-        <view class="spot-desc">{{item.description}}</view>
-        <view class="spot-tip">
-          <text class="spot-tip-strong">去哪儿吃：</text>{{item.where_to_eat}}
-        </view>
-      </view>
-    </view>
-
-    <view class="block-card">
-      <view class="block-head">
-        <text class="block-title">2 天 1 晚周末动线</text>
-      </view>
-      <view class="day-card">
-        <view class="day-label">Day 1</view>
-        <view class="day-text">{{city.itinerary.day1}}</view>
-      </view>
-      <view class="day-card">
-        <view class="day-label">Day 2</view>
-        <view class="day-text">{{city.itinerary.day2}}</view>
-      </view>
+      <button class="act-pill share-btn" open-type="share">📤 分享给搭子</button>
     </view>
   </view>
 
-  <view class="bottom-bar">
-    <view class="bar-btn btn-press {{isFav ? 'bar-btn-fav' : ''}}" hover-class="btn-press-hover" bindtap="onToggleFav">
-      {{isFav ? '已收藏想去' : '收藏想去'}}
+  <!-- 6 张高清小红书实拍图 -->
+  <view class="card gallery-card">
+    <view class="sec-head">
+      <text class="sec-title">📸 实拍图集（{{photoUrls.length}} 张）</text>
+      <text class="sec-hint">点击图片可全屏放大</text>
     </view>
-    <view class="bar-btn btn-press {{isVisited ? 'bar-btn-visited' : ''}}" hover-class="btn-press-hover" bindtap="onToggleVisited">
-      {{isVisited ? '已打卡盖章' : '标记已去过'}}
+
+    <block wx:if="{{photoUrls.length > 0}}">
+      <swiper
+        class="photo-swiper"
+        current="{{currentPhotoIdx}}"
+        indicator-dots="true"
+        indicator-color="rgba(255,255,255,0.45)"
+        indicator-active-color="#FF6B35"
+        circular="true"
+        bindchange="onSwiperChange"
+      >
+        <swiper-item wx:for="{{photoUrls}}" wx:key="*this">
+          <image
+            class="swiper-img"
+            src="{{item}}"
+            mode="aspectFill"
+            data-idx="{{index}}"
+            bindtap="previewPhoto"
+          />
+        </swiper-item>
+      </swiper>
+
+      <scroll-view class="thumb-scroll" scroll-x="true">
+        <view class="thumb-list">
+          <image
+            class="thumb-img {{currentPhotoIdx === index ? 'thumb-active' : ''}}"
+            wx:for="{{photoUrls}}"
+            wx:key="*this"
+            src="{{item}}"
+            mode="aspectFill"
+            data-idx="{{index}}"
+            bindtap="selectThumb"
+          />
+        </view>
+      </scroll-view>
+    </block>
+
+    <view wx:else class="no-cdn-tip">
+      <text>请在 miniprogram-xhs/config.js 中填入你的 IMAGE_BASE_URL 即可加载全部 6 张高清实拍图。</text>
     </view>
-    <button class="bar-btn bar-btn-share btn-press" hover-class="btn-press-hover" open-type="share">分享行程</button>
+  </view>
+
+  <!-- 攻略详情卡片 -->
+  <view class="card guide-card">
+    <view class="guide-item">
+      <text class="g-label">🚆 交通方式</text>
+      <text class="g-val">{{city.transport}}</text>
+    </view>
+    <view class="guide-item">
+      <text class="g-label">💰 周末预算</text>
+      <text class="g-val">{{city.budget}}</text>
+    </view>
+    <view class="guide-item">
+      <text class="g-label">🏨 住宿建议</text>
+      <text class="g-val">{{city.stay}}</text>
+    </view>
+    <view class="guide-item">
+      <text class="g-label">🗺️ 必逛景点</text>
+      <text class="g-val">{{city.spot}}</text>
+    </view>
+    <view class="guide-item guide-last">
+      <text class="g-label">🍜 必吃美食</text>
+      <text class="g-val">{{city.food}}</text>
+    </view>
+  </view>
+
+  <!-- 登录校验的星级好评与城市评论区 -->
+  <view class="card review-card">
+    <view class="sec-head">
+      <text class="sec-title">⭐ 旅行者好评与评论（{{reviews.length}}）</text>
+      <view class="login-mini" bindtap="goLogin">
+        <image class="mini-av" src="{{user ? user.avatar : defaultAvatar}}" mode="aspectFill" />
+        <text>{{user ? user.nickname : '去登录'}}</text>
+      </view>
+    </view>
+
+    <view class="star-row">
+      <text class="star-label">给这座城市打分：</text>
+      <view class="stars">
+        <text
+          class="star-icon {{ratingStars >= item ? 'star-on' : ''}}"
+          wx:for="{{[1,2,3,4,5]}}"
+          wx:key="*this"
+          data-star="{{item}}"
+          bindtap="pickStar"
+        >★</text>
+      </view>
+    </view>
+
+    <textarea
+      class="comment-input"
+      value="{{commentDraft}}"
+      maxlength="200"
+      placeholder="{{user ? '写下你的真实种草或避坑体验吧～' : '需先登录后才能保存好评与发表评论哦～'}}"
+      bindinput="onCommentInput"
+    />
+
+    <view class="pill-btn pill-btn-primary submit-rev-btn" bindtap="submitReview">
+      <text>{{user ? '保存好评并发布到城市页' : '先登录再发表好评'}}</text>
+    </view>
+
+    <view wx:if="{{reviews.length > 0}}" class="rev-list">
+      <view class="rev-item" wx:for="{{reviews}}" wx:key="id">
+        <view class="rev-head">
+          <image class="rev-av" src="{{item.avatar}}" mode="aspectFill" />
+          <view class="rev-meta">
+            <text class="rev-nick">{{item.nickname}}</text>
+            <text class="rev-time">{{item.createdAt}}</text>
+          </view>
+          <text class="rev-stars">{{item.starText}}</text>
+        </view>
+        <text class="rev-body">{{item.comment}}</text>
+      </view>
+    </view>
+    <view wx:else class="rev-empty">
+      <text>还没有旅行者留言，快来抢占沙发吧 🍮</text>
+    </view>
   </view>
 </view>

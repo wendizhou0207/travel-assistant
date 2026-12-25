@@ -1,8 +1,10 @@
+const store = require('./utils/store');
+
 App({
   onLaunch() {
     this.globalData = {
       platform: 'xhs',
-      originCity: '上海'
+      hubKey: store.getSelectedHub()
     };
   }
 });

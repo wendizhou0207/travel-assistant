@@ -1,5 +1,5 @@
 {
-  "description": "沪上周末盲盒 - 小红书小程序",
+  "description": "周末去哪儿？全国7城210目的地周末盲盒 - 小红书小程序",
   "setting": {
     "urlCheck": false,
     "es6": true,
@@ -8,5 +8,5 @@
   },
   "compileType": "miniprogram",
   "appid": "testappid",
-  "projectname": "shanghai-weekend-blindbox-xhs"
+  "projectname": "weekend-blindbox-xhs"
 }
