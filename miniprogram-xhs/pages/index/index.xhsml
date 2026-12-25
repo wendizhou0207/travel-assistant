@@ -1,0 +1,156 @@
+<view class="page-pad">
+  <view class="top-bar">
+    <view>
+      <view class="brand-title">沪上周末盲盒</view>
+      <view class="brand-sub">上海出发 30 城 · 高铁与自驾双模式</view>
+    </view>
+    <view class="passport-pill btn-press" hover-class="btn-press-hover" bindtap="onGoExplore">
+      <text class="tabular">已打卡 {{visitedCount}}/30</text>
+    </view>
+  </view>
+
+  <view class="filter-section">
+    <scroll-view class="filter-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="filter-scroll-inner">
+        <view
+          xhs:for="{{modeOptions}}"
+          xhs:key="key"
+          class="chip {{selectedMode === item.key ? 'chip-active' : ''}}"
+          data-mode="{{item.key}}"
+          bindtap="onSelectMode"
+        >{{item.label}}</view>
+      </view>
+    </scroll-view>
+    <scroll-view class="filter-scroll" scroll-x="true" show-scrollbar="false" style="margin-top: 12rpx;">
+      <view class="filter-scroll-inner">
+        <view
+          xhs:for="{{tierOptions}}"
+          xhs:key="*this"
+          class="chip {{selectedTier === item ? 'chip-active' : ''}}"
+          data-tier="{{item}}"
+          bindtap="onSelectTier"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="ticket-shell">
+    <view class="ticket-header">
+      <view class="route-block">
+        <view class="station-col">
+          <text class="station-code">SHA</text>
+          <text class="station-name">上海</text>
+        </view>
+        <view class="route-arrow">出发</view>
+        <view class="station-col">
+          <text class="station-code">{{drawnCity ? drawnCity.code : '???'}}</text>
+          <text class="station-name">{{drawnCity ? drawnCity.shortName : '待撕开'}}</text>
+        </view>
+      </view>
+      <view class="pool-pill tabular">奖池 {{poolCount}} 城</view>
+    </view>
+
+    <view class="ticket-tear">
+      <view class="notch-left"></view>
+      <view class="tear-line"></view>
+      <view class="notch-right"></view>
+    </view>
+
+    <view xhs:if="{{poolCount === 0}}" class="empty-pool">
+      <view class="empty-pool-title">当前筛选下没有匹配城市</view>
+      <view class="empty-pool-desc">放宽交通或分级条件，立刻恢复全部 30 个周末目的地。</view>
+      <view class="primary-btn btn-press" hover-class="btn-press-hover" bindtap="onResetFilters">重置筛选条件</view>
+    </view>
+
+    <view xhs:elif="{{!drawnCity}}" class="sealed-body">
+      <view class="sealed-emblem">
+        <text class="sealed-stamp">盲盒</text>
+        <text class="sealed-stamp-sub tabular">{{poolCount}} 城待启</text>
+      </view>
+      <view class="sealed-title">这周末去哪儿？交给车票决定</view>
+      <view class="sealed-desc">覆盖江南水乡、山野竹海、皖南川藏线与海岛渔港，含实景机位、必吃美食与 2 天 1 晚路线。</view>
+      <view class="primary-btn btn-press" hover-class="btn-press-hover" bindtap="onDrawBlindbox">撕开周末盲盒</view>
+    </view>
+
+    <view xhs:else class="reveal-body {{isShuffling ? 'reveal-shuffling' : ''}}">
+      <view class="cover-wrap" bindtap="onOpenDetail" data-id="{{drawnCity.id}}">
+        <image xhs:if="{{drawnCoverUrl}}" class="cover-img" src="{{drawnCoverUrl}}" mode="aspectFill" />
+        <view xhs:else class="cover-fallback">
+          <text class="cover-fallback-city">{{drawnCity.shortName}}</text>
+          <text class="cover-fallback-hint">{{drawnCity.province}} · {{drawnCity.subSpots}}</text>
+        </view>
+        <view class="cover-scrim">
+          <view>
+            <view class="cover-city-name">{{drawnCity.shortName}}</view>
+            <view class="cover-city-sub">{{drawnCity.province}} · {{drawnCity.subSpots}}</view>
+          </view>
+          <view class="cover-tier-tag">{{drawnCity.tier}}</view>
+        </view>
+      </view>
+
+      <view class="slogan-text">{{drawnCity.slogan}}</view>
+
+      <view class="transport-strip">
+        <view class="transport-box {{drawnCity.recType === 'hsr' || drawnCity.recType === 'hsr_car' ? 'transport-box-rec' : ''}}">
+          <view class="transport-label-row">
+            <text class="transport-label">高铁方案</text>
+            <text xhs:if="{{drawnCity.recType === 'hsr' || drawnCity.recType === 'hsr_car'}}" class="transport-rec-pill">推荐</text>
+          </view>
+          <view class="transport-main tabular">{{drawnCity.hsrAvailable ? drawnCity.hsr.duration : '无直达高铁'}}</view>
+          <view class="transport-sub tabular">{{drawnCity.hsr.second_class_price_cny}}</view>
+        </view>
+        <view class="transport-box {{drawnCity.recType === 'drive' ? 'transport-box-rec' : ''}}">
+          <view class="transport-label-row">
+            <text class="transport-label">自驾方案</text>
+            <text xhs:if="{{drawnCity.recType === 'drive'}}" class="transport-rec-pill">推荐</text>
+          </view>
+          <view class="transport-main tabular">{{drawnCity.driveTime}}</view>
+          <view class="transport-sub tabular">单程约 {{drawnCity.distanceKm}} km</view>
+        </view>
+      </view>
+
+      <view class="preview-highlights">
+        <view class="hl-row">
+          <text class="hl-key">必去</text>
+          <text class="hl-val">{{drawnCity.attractions[0].name}}、{{drawnCity.attractions[1].name}}</text>
+        </view>
+        <view class="hl-row">
+          <text class="hl-key">必吃</text>
+          <text class="hl-val">{{drawnCity.foods[0].name}}、{{drawnCity.foods[1].name}}</text>
+        </view>
+        <view class="hl-row">
+          <text class="hl-key">预算</text>
+          <text class="hl-val tabular">人均 {{drawnCity.budget}} 元 · {{drawnCity.recommendedMode}}</text>
+        </view>
+      </view>
+
+      <view class="action-row">
+        <view class="btn-secondary btn-press" hover-class="btn-press-hover" bindtap="onDrawBlindbox">再抽一城</view>
+        <view class="btn-primary-flex btn-press" hover-class="btn-press-hover" bindtap="onOpenDetail" data-id="{{drawnCity.id}}">查看完整攻略</view>
+      </view>
+    </view>
+  </view>
+
+  <view xhs:if="{{recentCities.length > 0}}" class="history-section">
+    <view class="section-head">
+      <text class="section-title">最近抽到的目的地</text>
+      <text class="section-link" bindtap="onGoExplore">查看全部 30 城</text>
+    </view>
+    <scroll-view class="filter-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="history-list">
+        <view
+          xhs:for="{{recentCities}}"
+          xhs:key="id"
+          class="history-card btn-press"
+          hover-class="btn-press-hover"
+          data-id="{{item.id}}"
+          bindtap="onOpenDetail"
+        >
+          <view class="history-city">{{item.shortName}}</view>
+          <view class="history-meta tabular">{{item.hsrAvailable ? item.hsr.duration : item.driveTime}}</view>
+          <view class="history-meta">{{item.recommendedMode}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

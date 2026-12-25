@@ -1,0 +1,139 @@
+{
+  "folder": "08_舟山",
+  "id": "zhoushan",
+  "city": "舟山（朱家尖·普陀山·沈家门）",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 3.0-3.5 小时",
+  "distance_km": 280,
+  "blindbox_slogan": "驰骋跨海大桥看东海日落，开进朱家尖最美沿海公路，实现海鲜大排档自由",
+  "tags": [
+    "跨海自驾",
+    "海岛公路",
+    "海天佛国",
+    "东海海鲜",
+    "落日沙滩"
+  ],
+  "best_seasons": [
+    "5-10月（夏秋看蓝海与开渔吃海鲜最佳）"
+  ],
+  "budget_per_person_cny": "800-1300",
+  "attractions": [
+    {
+      "name": "普陀山（南海观音 & 普济寺）",
+      "category": "人文经典 / 海天佛国",
+      "highlights": "中国四大佛教名山之一，四面环海、古刹藏于古樟与海岸之间，庄严清净且海景壮阔。",
+      "photo_spot_tip": "南海观音金色立像、千步沙海岸步道、法雨寺九龙壁。",
+      "ticket_info": "大门票160元 + 朱家尖蜈蚣峙码头往返船票60元（提前在“普陀山一码通”预约）。",
+      "photo": "photos/01_普陀山.jpg"
+    },
+    {
+      "name": "朱家尖大青山环岛公路 & 观音法界",
+      "category": "网红打卡 / 绝美沿海自驾",
+      "highlights": "长三角罕见的可以直接开私家车进入的悬崖沿海环岛公路！一边青山一边大海沙滩；顺路打卡网红穹顶建筑观音法界。",
+      "photo_spot_tip": "大青山猫跳悬崖公路S弯、里沙沙滩、小乌石塘彩色鹅卵石滩与落日礁石。",
+      "ticket_info": "大青山国家公园门票约100元（车辆可直入）；观音法界约90元。",
+      "photo": "photos/02_朱家尖海岸.jpg"
+    },
+    {
+      "name": "沈家门渔港 & 东沙古渔镇（岱山延伸）",
+      "category": "人文烟火 / 复古渔港",
+      "highlights": "中国最大天然渔港，傍晚千帆归港、海风咸鲜，滨港路夜排档灯火通明；若时间充裕可跨桥去岱山打卡百年东沙古渔镇。",
+      "photo_spot_tip": "沈家门滨港路看渔船日落与跨海大桥灯光。",
+      "ticket_info": "渔港免费开放。",
+      "photo": "photos/03_舟山渔港.jpg"
+    },
+    {
+      "name": "舟山跨海大桥（西堠门大桥）",
+      "category": "特色自驾 / 工程奇观",
+      "highlights": "五座跨海大桥串起岛屿与大海，自驾穿行海天之间本身就是一场震撼的视觉旅行。",
+      "photo_spot_tip": "过桥时由副驾拍摄海天大桥景观，注意高速严禁停车。",
+      "ticket_info": "高速通行费按段计收。",
+      "photo": "photos/04_跨海大桥.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "舟山海鲜面",
+      "flavor_tags": [
+        "鲜掉眉毛",
+        "料足实惠"
+      ],
+      "description": "现点现炒的梭子蟹、小黄鱼、皮皮虾、蛤蜊、墨鱼一起入锅熬出乳白浓汤，一碗满足所有海鲜幻想。",
+      "where_to_eat": "沈家门老字号面馆（如老地方、阿德海鲜面、本地菜场旁小店）",
+      "photo": "photos/05_美食_海鲜面.jpg"
+    },
+    {
+      "name": "红膏呛蟹 & 清蒸梭子蟹 & 葱油东海带鱼",
+      "flavor_tags": [
+        "东海生腌",
+        "渔港大排档"
+      ],
+      "description": "舟山灵魂菜红膏呛蟹入口如冰淇淋般鲜甜绵密；东海小眼睛带鱼与白灼活虾更是鲜嫩无比。",
+      "where_to_eat": "沈家门夜排档（认准明码标价）、高家庄海鲜酒楼、朱家尖海鲜排档",
+      "photo": "photos/06_美食_东海海鲜.jpg"
+    },
+    {
+      "name": "普陀山观音饼 & 舟山鱼丸",
+      "flavor_tags": [
+        "伴手礼",
+        "弹牙鲜香"
+      ],
+      "description": "酥香不腻的素食观音饼（海苔/芝麻/椰蓉味）与手工捶打的马鲛鱼丸汤。",
+      "where_to_eat": "普陀山景区、沈家门海鲜市场",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发走杭州湾跨海大桥+舟山跨海大桥 → 中午沈家门吃一碗海鲜面 → 下午自驾朱家尖大青山环岛公路看海日落 → 晚上吃渔港海鲜大排档",
+    "day2": "上午蜈蚣峙码头乘船游普陀山（或打卡观音法界+小乌石塘）→ 买海鲜干货与观音饼 → 下午返沪"
+  },
+  "driving_tips": "上海经杭州湾跨海大桥转舟山跨海大桥全程高速约3-3.5小时；旺季大青山与普陀山码头车流大，建议早出发并提前查好东海休渔期/天气情况。",
+  "photos": [
+    {
+      "file": "photos/01_普陀山.jpg",
+      "source_title": "File:Putuo Mountain.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_朱家尖海岸.jpg",
+      "source_title": "File:舟山群岛 (15127860704).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_舟山渔港.jpg",
+      "source_title": "File:舟山 普陀区 滨港路 - panoramio.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_跨海大桥.jpg",
+      "source_title": "File:Xihoumen Bridge-2.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_海鲜面.jpg",
+      "source_title": "File:Plateau van zeevruchten.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_东海海鲜.jpg",
+      "source_title": "File:Steam crabs.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "tier": "热门经典",
+  "transport_modes": [
+    "自驾"
+  ],
+  "recommended_mode": "自驾优先",
+  "high_speed_rail": {
+    "available": false,
+    "departure_stations": [
+      "上海虹桥站（中转）"
+    ],
+    "arrival_station": "暂无直达高铁（可至宁波站转大巴/租车约1.5h入岛）",
+    "duration": "高铁+接驳约 3.5-4.0 小时",
+    "second_class_price_cny": "至宁波约 145 元 + 大巴约 60 元",
+    "local_transit_tip": "舟山跨海大桥与朱家尖大青山环岛公路本身就是精华，强烈推荐全程自驾或宁波站落地租车。"
+  }
+}

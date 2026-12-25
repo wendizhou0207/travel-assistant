@@ -1,0 +1,141 @@
+{
+  "folder": "03_湖州",
+  "id": "huzhou",
+  "city": "湖州（莫干山·安吉·南浔）",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 2.0-2.5 小时",
+  "distance_km": 165,
+  "blindbox_slogan": "上海人的山野后花园：一头扎进莫干山竹海民宿，再去安吉喝瀑布咖啡",
+  "tags": [
+    "山野竹海",
+    "网红民宿",
+    "咖啡疗愈",
+    "江南古镇",
+    "亲子露营"
+  ],
+  "best_seasons": [
+    "四季皆宜（春夏避暑、秋冬泡汤赏雪）"
+  ],
+  "budget_per_person_cny": "800-1500",
+  "attractions": [
+    {
+      "name": "莫干山风景区 & 庾村文化市集",
+      "category": "网红打卡 / 民国人文",
+      "highlights": "满山翠竹间藏着200余幢民国老别墅（剑池、白云山馆、裸心堡），山脚庾村聚集复古钟楼广场、独立咖啡馆与设计民宿。",
+      "photo_spot_tip": "庾村钟楼喂鸽子、民国图书馆、莫干山盘山公路竹林弯道。",
+      "ticket_info": "莫干山风景区门票+景交车套票约145元；庾村免费开放。",
+      "photo": "photos/01_莫干山.jpg"
+    },
+    {
+      "name": "南浔古镇（百间楼）",
+      "category": "人文经典 / 水乡古镇",
+      "highlights": "江南六大古镇中最富书卷气与中西合璧底蕴的一座，小莲庄、嘉业堂藏书楼与原生态明清民居百间楼值得一逛。",
+      "photo_spot_tip": "清晨百间楼河道晨雾、水上巴士（3元/人）穿行古桥。",
+      "ticket_info": "古镇大景区免费开放，内部小景点（小莲庄、张石铭旧宅等）联票另计。",
+      "photo": "photos/02_南浔古镇.jpg"
+    },
+    {
+      "name": "安吉大竹海 & 网红村咖（瀑布咖啡/深蓝计划）",
+      "category": "网红打卡 / 山野吸氧",
+      "highlights": "《卧虎藏龙》取景地大竹海配上一众爆火矿坑蓝湖咖啡（深蓝计划X）和竹林瀑布咖啡，出片率极高。",
+      "photo_spot_tip": "深蓝计划废弃矿坑悬崖蓝湖、瀑布咖啡竹林水雾机位。",
+      "ticket_info": "中国大竹海门票约58元；村咖通常以饮品券（约68-78元）入园。",
+      "photo": "photos/03_安吉竹海.jpg"
+    },
+    {
+      "name": "太湖月亮湾",
+      "category": "网红地标 / 湖畔夜景",
+      "highlights": "标志性弧形月亮酒店矗立南太湖畔，傍晚灯光倒映湖面，适合散步吹风。",
+      "photo_spot_tip": "渔人码头栈桥拍月亮酒店全景倒影与灯光秀。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/04_太湖月亮湾.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "湖州枕头粽 & 丁莲芳千张包",
+      "flavor_tags": [
+        "百年非遗",
+        "咸甜皆宜"
+      ],
+      "description": "诸老大细长枕头粽糯香紧实；丁莲芳千张包配细粉丝汤鲜爽解腻，是湖州老城必吃双绝。",
+      "where_to_eat": "衣裳街、状元街老字号",
+      "photo": "photos/05_美食_湖州粽子.jpg"
+    },
+    {
+      "name": "莫干山竹林土鸡煲 & 笋干烧肉",
+      "flavor_tags": [
+        "山野鲜香",
+        "农家土菜"
+      ],
+      "description": "散养竹林走地鸡搭配本地晒制嫩笋干慢炖，汤色金黄醇厚，山野气息扑面而来。",
+      "where_to_eat": "莫干山庾村土菜馆（邮电餐厅、一凡土菜、东吴酒家等）",
+      "photo": "photos/06_美食_竹林土鸡煲.jpg"
+    },
+    {
+      "name": "双交面 & 烂糊鳝丝",
+      "flavor_tags": [
+        "地道湖帮菜",
+        "浓油赤酱"
+      ],
+      "description": "南浔双交面以酥肉+爆鱼双浇头闻名；烂糊鳝丝软滑咸鲜，极具江南地方风味。",
+      "where_to_eat": "南浔状元楼面馆、湖州老城馆子",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 莫干山庾村吃土鸡煲、逛复古市集 → 入住山野设计民宿/下午去安吉打卡矿坑蓝湖或瀑布咖啡",
+    "day2": "山间自然醒 → 驱车前往南浔古镇坐水上巴士、逛百间楼、吃双交面 → 傍晚返沪"
+  },
+  "driving_tips": "莫干山/安吉山路弯道多，新手放慢车速；周末热门民宿和村咖建议提前一周预订，周日下午2点前返沪避开沪渝高速拥堵。",
+  "photos": [
+    {
+      "file": "photos/01_莫干山.jpg",
+      "source_title": "File:Morganshan side.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_南浔古镇.jpg",
+      "source_title": "File:Huzhou Nanxun 2017.05.06 08-03-32.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_安吉竹海.jpg",
+      "source_title": "File:Anji bamboo house.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_太湖月亮湾.jpg",
+      "source_title": "File:Starwoodhotels in Huzhou.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_湖州粽子.jpg",
+      "source_title": "File:Two Zongzi.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_竹林土鸡煲.jpg",
+      "source_title": "File:Chicken Noodle Soup.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "tier": "热门经典",
+  "transport_modes": [
+    "自驾",
+    "高铁"
+  ],
+  "recommended_mode": "自驾优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海松江站"
+    ],
+    "arrival_station": "湖州站 / 湖州南浔站 / 德清站",
+    "duration": "约 50-65 分钟（沪苏湖高铁直达）",
+    "second_class_price_cny": "约 65-95 元",
+    "local_transit_tip": "去南浔古镇坐高铁至湖州南浔站极方便；去莫干山/安吉山野民宿与村咖建议自驾或高铁落地租车。"
+  }
+}

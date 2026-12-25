@@ -1,0 +1,132 @@
+{
+  "folder": "29_芜湖",
+  "id": "wuhu",
+  "tier": "长线秘境",
+  "city": "芜湖（芜湖古城·滨江日落·马仁奇峰）",
+  "province": "安徽",
+  "origin": "上海",
+  "drive_time": "约 3.5-4.0 小时",
+  "distance_km": 345,
+  "blindbox_slogan": "被严重低估的江东碳水美食重镇！为了红皮鸭子、虾籽面和赤豆酒酿也值得专程开一趟",
+  "tags": [
+    "碳水美食之城",
+    "红皮鸭子",
+    "长江日落",
+    "徽派古城",
+    "平价烟火"
+  ],
+  "best_seasons": [
+    "春季(3-5月)",
+    "秋季(9-11月)"
+  ],
+  "budget_per_person_cny": "450-800",
+  "attractions": [
+    {
+      "name": "芜湖古城",
+      "category": "网红打卡 / 徽派夜游",
+      "highlights": "拥有2500年历史的青砖黛瓦古城，保留衙署、城隍庙、文庙与70多栋明清老宅，晚上灯火辉煌，聚集本地老字号与网红茶饮。",
+      "photo_spot_tip": "长虹门城楼、花街灯笼长巷与古城河道倒影。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/01_芜湖城市江景.jpg"
+    },
+    {
+      "name": "十里江湾 & 滨江公园（老海关与天主教堂）",
+      "category": "网红打卡 / 长江日落",
+      "highlights": "百年老海关洋楼、哥特式天主教堂与浩瀚长江交相辉映，傍晚在十里江湾吹江风看巨轮与落日，极其出片。",
+      "photo_spot_tip": "滨江公园老海关洋楼、临江塔、十里江湾橘子海日落。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/03_芜湖长江滨江公园.jpg"
+    },
+    {
+      "name": "赭山公园 & 广济寺 & 镜湖",
+      "category": "人文经典 / 城市绿肺",
+      "highlights": "“小九华”广济寺藏身赭山苍翠之间，山脚下就是烟波浩渺的镜湖与老城最密集的美食街区。",
+      "photo_spot_tip": "广济寺宋代赭塔晴岚、镜湖步行桥。",
+      "ticket_info": "公园免费，广济寺约10元。",
+      "photo": "photos/02_赭山广济古寺.jpg"
+    },
+    {
+      "name": "马仁奇峰 / 鸠兹古镇（延伸玩乐）",
+      "category": "自然玩乐 / 徽商古镇",
+      "highlights": "繁昌马仁奇峰有全透明高空玻璃栈道与楠木林；鸠兹古镇则可看徽商古建与沉浸实景演艺。",
+      "photo_spot_tip": "马仁奇峰飞龙玻璃桥、森林高空滑道。",
+      "ticket_info": "马仁奇峰门票+玻璃桥套票约140元；鸠兹古镇约60元。",
+      "photo": "photos/04_芜湖森林山景.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "芜湖红皮鸭子 & 渣肉蒸饭",
+      "flavor_tags": [
+        "皮脆浇卤",
+        "碳水核弹"
+      ],
+      "description": "炸得枣红酥脆的红皮鸭子浇上秘制甜咸老卤，香到连骨头都想嗦；粉蒸五花肉铺在千张米饭上的渣肉蒸饭是本地灵魂早餐。",
+      "where_to_eat": "蓝义兴烤鸭、金隆兴、老城菜场现斩烤鸭摊、双桐巷渣肉蒸饭",
+      "photo": "photos/05_美食_芜湖红皮鸭子.jpg"
+    },
+    {
+      "name": "耿福兴虾籽面 & 小笼汤包 & 赤豆酒酿",
+      "flavor_tags": [
+        "百年非遗",
+        "鲜甜治愈"
+      ],
+      "description": "《舌尖上的中国》同款长江青虾籽面鲜香浓郁，配一笼皮薄汤鲜的小笼汤包，最后来一杯冰镇老奶奶赤豆酒酿解腻。",
+      "where_to_eat": "耿福兴（凤凰美食街总店）、小金朝赤豆酒酿、福禄商城麻辣烫",
+      "photo": "photos/06_美食_耿福兴小笼汤包.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 中午抵达直奔耿福兴吃虾籽面+小笼汤包 → 下午逛赭山广济寺 + 镜湖 → 傍晚十里江湾看长江日落 → 晚上逛芜湖古城炫红皮鸭子、麻辣烫与赤豆酒酿",
+    "day2": "早起吃渣肉蒸饭 → 上午驱车玩马仁奇峰高空玻璃桥（或松鼠小镇/鸠兹古镇）→ 斩一只红皮鸭子与傻子瓜子返沪"
+  },
+  "driving_tips": "沪渝高速直达约3.5-4小时，是纯粹为了“吃喝慢逛”极度高性价比的城市盲盒，物价亲民且市区停车方便。",
+  "photos": [
+    {
+      "file": "photos/01_芜湖城市江景.jpg",
+      "source_title": "File:Wuhu_Skyline,_December_2019.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_赭山广济古寺.jpg",
+      "source_title": "File:Guangji_Temple_in_Wuhu_37_2021-05.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_芜湖长江滨江公园.jpg",
+      "source_title": "File:Park_near_the_bridge,_Wuhu_Yangtze_River_Bridge1.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_芜湖森林山景.jpg",
+      "source_title": "File:Wuhu Mountain Forest Park 1.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_芜湖红皮鸭子.jpg",
+      "source_title": "File:And_(24559569447).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_耿福兴小笼汤包.jpg",
+      "source_title": "File:Xiaolongbao_Shanghai.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海站"
+    ],
+    "arrival_station": "芜湖站",
+    "duration": "约 2.0-2.3 小时",
+    "second_class_price_cny": "约 150-175 元",
+    "local_transit_tip": "芜湖站就在市区核心，坐单轨轻轨或打车15分钟直达芜湖古城、耿福兴与十里江湾，纯吃喝高铁绝佳。"
+  }
+}

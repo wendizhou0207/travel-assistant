@@ -1,0 +1,142 @@
+{
+  "folder": "06_无锡",
+  "id": "wuxi",
+  "city": "无锡（含宜兴）",
+  "province": "江苏",
+  "origin": "上海",
+  "drive_time": "约 2.0 小时",
+  "distance_km": 135,
+  "blindbox_slogan": "太湖绝美山水配唐风禅意夜景，甜口星人的江南碳水与紫砂竹海之旅",
+  "tags": [
+    "太湖风光",
+    "赏樱天花板",
+    "唐风夜景",
+    "甜口美食",
+    "宜兴竹海"
+  ],
+  "best_seasons": [
+    "春季(3-4月樱花季)",
+    "秋季(10-11月红叶/银杏)"
+  ],
+  "budget_per_person_cny": "600-1000",
+  "attractions": [
+    {
+      "name": "太湖鼋头渚",
+      "category": "自然风光 / 网红赏花",
+      "highlights": "“太湖佳绝处，毕竟在鼋头”。春季长春桥万株樱花与夜樱惊艳全国，秋冬则可乘船看成群西伯利亚红嘴鸥。",
+      "photo_spot_tip": "长春桥樱花倒影、樱花谷赏樱楼、乘太湖游船喂红嘴鸥。",
+      "ticket_info": "门票约90元（含景区客渡船）。",
+      "photo": "photos/01_鼋头渚.jpg"
+    },
+    {
+      "name": "惠山古镇 & 寄畅园",
+      "category": "人文经典 / 江南园林",
+      "highlights": "百年祠堂群与乾隆六下江南必逛的寄畅园，茶社林立，银杏季满院金黄极具古韵。",
+      "photo_spot_tip": "寄畅园锦汇漪借景锡山龙光塔、惠山寺600年古银杏。",
+      "ticket_info": "古镇街区免费，文物古迹区（含寄畅园）联票70元。",
+      "photo": "photos/02_惠山古镇.jpg"
+    },
+    {
+      "name": "灵山胜境 & 拈花湾禅意小镇",
+      "category": "网红打卡 / 唐风夜景",
+      "highlights": "88米灵山大佛与金碧辉煌的梵宫震撼人心；旁边的拈花湾则是唐宋风禅意度假小镇，夜晚水幕光影秀与花海极出片。",
+      "photo_spot_tip": "拈花塔亮灯仪式、鹿鸣谷禅意小径、灵山梵宫穹顶。",
+      "ticket_info": "灵山胜境约210元；拈花湾门票约140元。",
+      "photo": "photos/03_灵山大佛.jpg"
+    },
+    {
+      "name": "清名桥历史文化街区（南长街）",
+      "category": "人文夜游 / 运河水弄堂",
+      "highlights": "京杭大运河穿城而过的“江南水弄堂”，古桥灯火倒映水面，酒吧、茶馆与老字号小吃绵延数公里。",
+      "photo_spot_tip": "站在清名桥桥顶拍两岸红灯笼与古运河画舫夜景。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/04_清名桥南长街.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "无锡小笼包（蟹粉小笼）",
+      "flavor_tags": [
+        "皮薄甜鲜",
+        "爆汁必吃"
+      ],
+      "description": "无锡美食头牌，馅心微甜带丰沛卤汁，搭配一碗开洋馄饨，甜咸平衡恰到好处。",
+      "where_to_eat": "熙盛源、忆秦园、王兴记",
+      "photo": "photos/05_美食_无锡小笼包.jpg"
+    },
+    {
+      "name": "无锡酱排骨",
+      "flavor_tags": [
+        "色泽红亮",
+        "骨香酥烂"
+      ],
+      "description": "采用红曲米与黄酒冰糖慢焖，咸中带甜、肉质酥烂脱骨，配米饭极香。",
+      "where_to_eat": "三凤桥、老牛窝里、老法头锡帮菜",
+      "photo": "photos/06_美食_无锡酱排骨.jpg"
+    },
+    {
+      "name": "玉兰饼 & 惠山豆腐花 & 银丝面",
+      "flavor_tags": [
+        "老城小吃",
+        "软糯香脆"
+      ],
+      "description": "金黄糯米皮裹鲜肉炸制的玉兰饼外脆里糯，逛惠山古镇时再配一碗滑嫩豆腐花。",
+      "where_to_eat": "毛华美食、惠山古镇老街、南禅寺商圈",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 上午鼋头渚游太湖/看海鸥或赏樱 → 下午惠山古镇逛寄畅园喝茶 → 晚上南长街清名桥看运河夜景、吃锡帮菜",
+    "day2": "上午吃无锡小笼+红汤辣馄饨 → 驱车游拈花湾禅意小镇（或延伸自驾去宜兴窑湖小镇/竹海吸氧）→ 下午返沪"
+  },
+  "driving_tips": "沪宁高速约2小时直达；樱花季（3月下旬-4月上旬）鼋头渚极易堵车，建议7:30前入园或改走拈花湾/宜兴路线。",
+  "photos": [
+    {
+      "file": "photos/01_鼋头渚.jpg",
+      "source_title": "File:黿頭渚 Yuantouzhu - panoramio.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_惠山古镇.jpg",
+      "source_title": "File:Jichang Royal Garden.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_灵山大佛.jpg",
+      "source_title": "File:Grand Buddha at Ling Shan (01).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_清名桥南长街.jpg",
+      "source_title": "File:Wuxi Qingming Bridge.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_无锡小笼包.jpg",
+      "source_title": "File:Xiaolongbao 1 2018-12-05.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_无锡酱排骨.jpg",
+      "source_title": "File:Sweet and sour pork.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "tier": "热门经典",
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁/自驾皆宜",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海站"
+    ],
+    "arrival_station": "无锡站 / 无锡东站",
+    "duration": "约 40-50 分钟",
+    "second_class_price_cny": "约 55-65 元",
+    "local_transit_tip": "惠山古镇、南长街、鼋头渚坐高铁+地铁/打车都很方便；去灵山/拈花湾或宜兴竹海适合自驾。"
+  }
+}

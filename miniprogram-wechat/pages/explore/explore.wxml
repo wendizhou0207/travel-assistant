@@ -1,0 +1,71 @@
+<view class="page-pad">
+  <view class="passport-card">
+    <view class="passport-top">
+      <text class="passport-title">长三角 30 城护照</text>
+      <text class="passport-stat tabular">{{visitedCount}} / {{totalCount}}</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{progressPct}}%;"></view>
+    </view>
+    <view class="passport-counts tabular">
+      <text>已去过 {{visitedCount}} 城</text>
+      <text>想去的 {{favCount}} 城</text>
+      <text>高铁直达 29 城</text>
+    </view>
+  </view>
+
+  <view class="search-box">
+    <input
+      class="search-input"
+      placeholder="搜城市、景点、美食或标签（如：晒秋、鱼头、糯叽叽）"
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+    />
+  </view>
+
+  <scroll-view class="filter-scroll" scroll-x="true" show-scrollbar="false">
+    <view class="filter-scroll-inner">
+      <view
+        wx:for="{{tierOptions}}"
+        wx:key="*this"
+        class="chip {{selectedTier === item ? 'chip-active' : ''}}"
+        data-tier="{{item}}"
+        bindtap="onSelectTier"
+      >{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{filteredCities.length === 0}}" class="empty-state">
+    没有找到匹配的城市，换个关键词试试。
+  </view>
+
+  <view wx:else class="city-grid">
+    <view
+      wx:for="{{filteredCities}}"
+      wx:key="id"
+      class="city-card btn-press"
+      hover-class="btn-press-hover"
+      data-id="{{item.id}}"
+      bindtap="onOpenDetail"
+    >
+      <view class="card-cover">
+        <image wx:if="{{item.coverUrl}}" class="card-img" src="{{item.coverUrl}}" mode="aspectFill" />
+        <view wx:else class="card-monogram">{{item.shortName}}</view>
+        <view wx:if="{{item.isVisited}}" class="card-stamp">已打卡</view>
+      </view>
+      <view class="card-body">
+        <view class="card-city-row">
+          <text class="card-city">{{item.shortName}}</text>
+          <text class="card-prov">{{item.province}}</text>
+        </view>
+        <view class="card-sub">{{item.subSpots}}</view>
+        <view class="card-metrics tabular">
+          <text>高铁 {{item.hsrDuration}}</text>
+          <text>自驾 {{item.driveTime}}</text>
+        </view>
+        <view class="card-rec">{{item.recommendedMode}}</view>
+      </view>
+    </view>
+  </view>
+</view>

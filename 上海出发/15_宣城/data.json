@@ -1,0 +1,132 @@
+{
+  "folder": "15_宣城",
+  "id": "xuancheng",
+  "tier": "长线秘境",
+  "city": "宣城（皖南川藏线·查济·桃花潭）",
+  "province": "安徽",
+  "origin": "上海",
+  "drive_time": "约 4.0-4.5 小时",
+  "distance_km": 360,
+  "blindbox_slogan": "开进华东最美“皖南川藏线”桃岭六道弯，穿越落羽杉红杉林与水墨查济古村",
+  "tags": [
+    "皖南川藏线",
+    "自驾天花板",
+    "水墨古村",
+    "非遗宣纸",
+    "红杉秋色"
+  ],
+  "best_seasons": [
+    "秋季(10-11月落羽杉红叶绝美)",
+    "春季(3-5月油菜花与新绿)"
+  ],
+  "budget_per_person_cny": "700-1200",
+  "attractions": [
+    {
+      "name": "皖南川藏线精华段（青龙湾 / 储家滩 / 方塘落羽杉 / 桃岭六道弯）",
+      "category": "网红自驾 / 山水公路",
+      "highlights": "东起宁国青龙乡、西至泾县蔡村镇，全长约120公里。集竹海、水库、红杉林与海拔800米盘山72道拐于一体，是长三角自驾发烧友的朝圣之路。",
+      "photo_spot_tip": "方塘乡2000亩水上红杉林（11月中下旬封神）、桃岭公路高空观景台拍“六道弯”发卡弯全景。",
+      "ticket_info": "公路全程免费开放（方塘竹筏另计）。",
+      "photo": "photos/03_皖南山路秋色.jpg"
+    },
+    {
+      "name": "查济古村",
+      "category": "小众人文 / 美院写生基地",
+      "highlights": "比宏村清静十倍的明清徽派大古村，三溪穿村、石桥横卧、老宅鳞次栉比，满街都是写生的美院学生与慢节奏农家烟火。",
+      "photo_spot_tip": "清晨溪边晨雾倒影、红楼桥与德公厅屋雕刻。",
+      "ticket_info": "门票约65元。",
+      "photo": "photos/01_查济古村.jpg"
+    },
+    {
+      "name": "中国宣纸文化园 & 桃花潭",
+      "category": "人文经典 / 非遗体验",
+      "highlights": "在“中国宣纸之乡”泾县亲手体验古法捞纸非遗；顺路去李白写下“桃花潭水深千尺”的桃花潭坐木船渡江。",
+      "photo_spot_tip": "宣纸博物馆纯白几何折纸建筑（极简网红出片点）、桃花潭晨雾渡口。",
+      "ticket_info": "宣纸文化园约60元；桃花潭约65元。",
+      "photo": "photos/04_泾县宣纸非遗.jpg"
+    },
+    {
+      "name": "敬亭山（宣城市区延伸）",
+      "category": "人文诗意 / 轻徒步",
+      "highlights": "“相看两不厌，只有敬亭山”，江南诗山满山茶园与竹林，适合返程前轻松散步吸氧。",
+      "photo_spot_tip": "独坐楼眺望宣城全景、半山茶园步道。",
+      "ticket_info": "门票约50元。",
+      "photo": "photos/02_敬亭山古道.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "臭鳜鱼 & 泾县琴鱼蒸蛋",
+      "flavor_tags": [
+        "徽菜灵魂",
+        "鲜嫩咸香"
+      ],
+      "description": "闻着微臭吃着蒜瓣肉弹牙的臭鳜鱼；桃花潭特产琴鱼干配土鸡蛋蒸出极致鲜美。",
+      "where_to_eat": "查济古村土菜馆、泾县老城口碑徽菜馆",
+      "photo": "photos/05_美食_皖南鲜鱼.jpg"
+    },
+    {
+      "name": "水阳三宝 & 宁国粑粑 & 瓦罐煨汤",
+      "flavor_tags": [
+        "宣城必吃",
+        "锅气农家菜"
+      ],
+      "description": "水阳鸭脚包、鸭翅与干子一锅焖香；宁国街头现烙的萝卜丝/梅干菜粑粑酥脆烫嘴。",
+      "where_to_eat": "宁国青龙湾周边农家乐、宣城老街",
+      "photo": "photos/06_美食_皖南瓦罐土菜.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "周五晚出发宿宁国 → 周六一早自驾皖南川藏线（储家滩晨雾 → 方塘落羽杉 → 桃岭六道弯 → 月亮湾）→ 宿查济古村",
+    "day2": "清晨逛无人查济古村 → 上午打卡中国宣纸文化园（体验捞纸+拍极简白建筑）→ 吃徽菜午餐后返沪"
+  },
+  "driving_tips": "强烈建议周五晚出发先到宁国住宿，周六早起进线避开周末堵车；桃岭公路弯急路窄且多临崖，老司机驾驶更稳妥，切忌弯道超车。",
+  "photos": [
+    {
+      "file": "photos/01_查济古村.jpg",
+      "source_title": "File:Jingxian_Zhaji_2017.08.19_17-24-24.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_敬亭山古道.jpg",
+      "source_title": "File:敬亭山上山道.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_皖南山路秋色.jpg",
+      "source_title": "File:Huangshan_fengjing.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_泾县宣纸非遗.jpg",
+      "source_title": "File:Making_Xuan_Paper_(9974514453).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_皖南鲜鱼.jpg",
+      "source_title": "File:Steamed_Fish_Head_with_Diced_Chili_(20150726122046).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_皖南瓦罐土菜.jpg",
+      "source_title": "File:Clay pot soup in Nanchang (20190619174819).jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "自驾",
+    "高铁"
+  ],
+  "recommended_mode": "自驾优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海松江站"
+    ],
+    "arrival_station": "宣城站 / 泾县站",
+    "duration": "约 1.5-2.0 小时（沪苏湖高铁提速）",
+    "second_class_price_cny": "约 115-150 元",
+    "local_transit_tip": "皖南川藏线本身是自驾风景道，也可高铁不到2小时到宣城站/泾县站落地租车，省去长途高速疲劳。"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "folder": "12_桐庐",
+  "id": "tonglu",
+  "city": "桐庐（富春江·深澳·莪山）",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 2.5-3.0 小时",
+  "distance_km": 250,
+  "blindbox_slogan": "开进黄公望《富春山居图》实景，在悬崖书店和明清古村里彻底放空",
+  "tags": [
+    "山水画卷",
+    "小众古村",
+    "网红书店",
+    "隐世民宿",
+    "避世吸氧"
+  ],
+  "best_seasons": [
+    "四季皆宜（春看油菜花、夏玩漂流、秋赏芦苇）"
+  ],
+  "budget_per_person_cny": "700-1200",
+  "attractions": [
+    {
+      "name": "富春江小三峡 & 严子陵钓台",
+      "category": "人文经典 / 山水画卷",
+      "highlights": "“天下佳山水，古今推富春”。乘船游富春江小三峡，两岸青山倒映碧水，登东汉隐士严子陵钓台感受山水隐逸。",
+      "photo_spot_tip": "游船甲板拍两岸青绿山水长卷、钓台碑廊俯瞰富春江S弯。",
+      "ticket_info": "门票+往返游船约125元。",
+      "photo": "photos/01_富春江.jpg"
+    },
+    {
+      "name": "先锋云夕图书馆 & 莪山畲族乡",
+      "category": "网红打卡 / 隐世书店",
+      "highlights": "藏在戴家山半山腰夯土老宅里的网红最美乡村书店，窗外即是云海竹林，点杯手冲咖啡看书发呆极度治愈。",
+      "photo_spot_tip": "二楼全景落地窗、夯土墙书架与山腰观景露台。",
+      "ticket_info": "免费进入（消费饮品随心），山路可自驾直达村口。",
+      "photo": "photos/02_严子陵钓台.jpg"
+    },
+    {
+      "name": "深澳古村（百匠慢生活）",
+      "category": "小众人文 / 明清古村",
+      "highlights": "几乎没有商业喧嚣的明清徽派古村，保留罕见的地下独立水系坎儿井，村里进驻了许多独立陶艺、染布、咖啡手艺人。",
+      "photo_spot_tip": "申屠氏宗祠马头墙、暗渠水系石板巷、村口古樟树。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/03_深澳古村.jpg"
+    },
+    {
+      "name": "大奇山国家森林公园 & OMG心跳乐园",
+      "category": "自然吸氧 / 网红玩乐",
+      "highlights": "大奇山溪潭翠绿如“小九寨”，轻徒步非常友好；喜欢刺激可去垂云通天河OMG心跳乐园玩天路飞车与地下溶洞漂流。",
+      "photo_spot_tip": "大奇山天池翡翠绿潭、OMG悬崖玻璃天桥。",
+      "ticket_info": "大奇山约52元；OMG心跳乐园套票约200-300元。",
+      "photo": "photos/04_桐庐山水溪谷.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "桐江清蒸鳜鱼 & 神仙鸡",
+      "flavor_tags": [
+        "江鲜时令",
+        "土灶慢炖"
+      ],
+      "description": "富春江野生江鲜清蒸最见鲜甜；当地土鸡配猪蹄砂锅慢炖的“神仙鸡”胶质满满、汤汁浓稠。",
+      "where_to_eat": "桐庐老城口碑土菜馆（如老街坊、富春江边渔家菜）",
+      "photo": "photos/05_美食_桐庐山野农家菜.jpg"
+    },
+    {
+      "name": "桐庐酒酿馒头 & 畲族乌米饭",
+      "flavor_tags": [
+        "特色主食",
+        "清甜草香"
+      ],
+      "description": "酒酿发酵蒸出的白馒头松软带微甜酒香，夹一块红烧肉绝配；南烛叶汁浸泡蒸制的畲族乌米饭清香软糯。",
+      "where_to_eat": "莪山畲族乡农家乐、深澳古村食肆、县城早餐铺",
+      "photo": "photos/06_美食_畲族乌米饭.jpg"
+    },
+    {
+      "name": "桐庐米粿（萝卜丝/梅干菜馅）",
+      "flavor_tags": [
+        "街头小吃",
+        "外韧内鲜"
+      ],
+      "description": "米粉外皮包满辣萝卜丝或雪菜冬笋，平底锅煎至两面焦黄，香辣过瘾。",
+      "where_to_eat": "桐庐县城老街摊位、深澳村口",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 中午桐庐吃米粿+江鲜土菜 → 下午逛深澳古村喝手艺人咖啡 → 傍晚开车上戴家山打卡先锋云夕图书馆、宿山野民宿",
+    "day2": "上午乘船游富春江小三峡 & 严子陵钓台（或轻徒步大奇山）→ 吃酒酿馒头夹扣肉午餐 → 下午悠闲返沪"
+  },
+  "driving_tips": "沪昆高速转长深高速约2.5-3小时；去戴家山云夕图书馆最后几公里为盘山村道，会车注意礼让。",
+  "photos": [
+    {
+      "file": "photos/01_富春江.jpg",
+      "source_title": "File:桐庐富春江.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_严子陵钓台.jpg",
+      "source_title": "File:严子陵钓台天下第一观.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_深澳古村.jpg",
+      "source_title": "File:Gongsi_Hall_in_Shen'ao_Village_03_2016-09.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_桐庐山水溪谷.jpg",
+      "source_title": "File:201806_Tonglu,_Hangzhou.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_桐庐山野农家菜.jpg",
+      "source_title": "File:Steaming_rice.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_畲族乌米饭.jpg",
+      "source_title": "File:Black_Cooked_Rice.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "tier": "小众宝藏",
+  "transport_modes": [
+    "自驾",
+    "高铁"
+  ],
+  "recommended_mode": "自驾优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "桐庐站 / 桐庐东站",
+    "duration": "约 1.5-1.8 小时",
+    "second_class_price_cny": "约 110-130 元",
+    "local_transit_tip": "高铁1.5小时即达，但深澳古村、戴家山云夕图书馆分布在山区，建议高铁落地租车或直接自驾。"
+  }
+}

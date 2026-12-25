@@ -1,0 +1,131 @@
+{
+  "folder": "16_黄山",
+  "id": "huangshan",
+  "tier": "长线秘境",
+  "city": "黄山（徽州呈坎·宏村·西递·碧山）",
+  "province": "安徽",
+  "origin": "上海",
+  "drive_time": "约 4.5-5.0 小时",
+  "distance_km": 410,
+  "blindbox_slogan": "一生痴绝处，无梦到徽州：在呈坎晒秋、碧山书局喝稻田咖啡、看黄山云海",
+  "tags": [
+    "徽派天花板",
+    "网红书局",
+    "八卦古村",
+    "晒秋摄影",
+    "世界遗产"
+  ],
+  "best_seasons": [
+    "春季(3-4月油菜花)",
+    "秋季(10-11月塔川秋色与呈坎晒秋)"
+  ],
+  "budget_per_person_cny": "900-1500",
+  "attractions": [
+    {
+      "name": "呈坎古村（八卦风水村）",
+      "category": "人文经典 / 晒秋打卡",
+      "highlights": "“游呈坎一生无坎”。按易经八卦布局的千年古村，永兴湖荷塘倒映马头墙，秋季晒秋广场五彩斑斓，商业化比宏村更克制。",
+      "photo_spot_tip": "永兴湖看大白鹅与古村倒影、晒秋广场竹匾玉米辣椒、罗东舒祠（宝纶阁）。",
+      "ticket_info": "门票约107元（提前网购常有优惠）。",
+      "photo": "photos/03_呈坎八卦村.jpg"
+    },
+    {
+      "name": "碧山村 & 碧山书局（网红老祠堂书店）",
+      "category": "网红打卡 / 乡村文艺",
+      "highlights": "藏在200年启泰堂老祠堂里的先锋碧山书局，旁边是老供销社改造的碧山工销社与稻田咖啡馆，文艺与乡野完美融合。",
+      "photo_spot_tip": "碧山书局二楼天井俯拍木雕书架、村口稻田边喝手冲咖啡。",
+      "ticket_info": "村落与书局均免费开放。",
+      "photo": "photos/02_西递牌楼.jpg"
+    },
+    {
+      "name": "宏村 & 西递（世界文化遗产）",
+      "category": "人文经典 / 水墨画卷",
+      "highlights": "南湖画桥与月沼倒影构成了教科书级的徽派美学；西递胡文光刺史牌楼与精绝木雕石雕极具历史厚重感。",
+      "photo_spot_tip": "宏村清晨6:30月沼无人倒影、南湖画桥逆光剪影；秋季顺路去2公里外的塔川拍乌桕红叶。",
+      "ticket_info": "宏村/西递门票各约104元（网购约94元，3日内有效）。",
+      "photo": "photos/01_宏村月沼.jpg"
+    },
+    {
+      "name": "黄山风景区（延伸登山线）",
+      "category": "世界奇观 / 云海奇松",
+      "highlights": "“五岳归来不看山，黄山归来不看岳”，迎客松、光明顶日出、西海大峡谷网红小火车震撼无比。",
+      "photo_spot_tip": "始信峰奇松、排云亭日落云海、西海大峡谷观光缆车。",
+      "ticket_info": "旺季门票190元（索道与景交车另计，需提前预约）。",
+      "photo": "photos/04_黄山云海奇松.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "徽州毛豆腐 & 臭鳜鱼",
+      "flavor_tags": [
+        "舌尖上的中国",
+        "外焦里嫩"
+      ],
+      "description": "长满白绒毛的发酵毛豆腐用菜籽油两面煎至金黄，蘸徽州辣酱外酥内如芝士般绵密。",
+      "where_to_eat": "屯溪老街、宏村/呈坎老牌徽菜馆（老妈土菜馆、披云徽府菜等）",
+      "photo": "photos/05_美食_徽州毛豆腐.jpg"
+    },
+    {
+      "name": "黄山烧饼（蟹壳黄）& 刀板香",
+      "flavor_tags": [
+        "酥脆掉渣",
+        "伴手礼必买"
+      ],
+      "description": "炭炉现烤的梅干菜肥膘烧饼酥脆满口生香；香樟木板蒸制的徽州腌咸肉“刀板香”配春笋绝绝子。",
+      "where_to_eat": "屯溪老街、黎阳in巷、古村炭炉现烤铺",
+      "photo": "photos/06_美食_黄山烧饼.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "周五晚出发宿黄山屯溪/黟县 → 周六上午逛碧山村 & 碧山书局喝稻田咖啡 → 下午游宏村（或西递）看月沼夜景、吃毛豆腐与臭鳜鱼",
+    "day2": "上午自驾逛呈坎八卦古村（永兴湖+晒秋）→ 屯溪老街买现烤黄山烧饼 → 下午返沪（若3天小长假可加1天登黄山）"
+  },
+  "driving_tips": "单程约4.5-5小时，建议周五晚出发或配小长假出行；黟县各古村落之间开车仅15-30分钟，串联自驾非常舒服。",
+  "photos": [
+    {
+      "file": "photos/01_宏村月沼.jpg",
+      "source_title": "File:Yixian_Hongcun_2016.09.09_17-27-03.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_西递牌楼.jpg",
+      "source_title": "File:西递牌楼.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_呈坎八卦村.jpg",
+      "source_title": "File:Chengkan_5456.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_黄山云海奇松.jpg",
+      "source_title": "File:Huangshan_pic_4.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_徽州毛豆腐.jpg",
+      "source_title": "File:方鑫玉毛豆腐_2.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_黄山烧饼.jpg",
+      "source_title": "File:Shaobing5.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁+落地租车",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "黄山北站 / 黟县东站",
+    "duration": "约 2.3-2.8 小时",
+    "second_class_price_cny": "约 170-210 元",
+    "local_transit_tip": "高铁比自驾省2小时以上！到黄山北站或黟县东站后租车串宏村、呈坎、碧山书局体验最好。"
+  }
+}

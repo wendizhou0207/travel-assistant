@@ -1,0 +1,131 @@
+{
+  "folder": "19_南通",
+  "id": "nantong",
+  "tier": "小众宝藏",
+  "city": "南通（濠河·狼山·启东圆陀角）",
+  "province": "江苏",
+  "origin": "上海",
+  "drive_time": "约 1.5-2.0 小时",
+  "distance_km": 130,
+  "blindbox_slogan": "穿过崇启大桥一脚油门看江海交汇，白天启东赶海踩浪、晚上濠河吹风吃文蛤",
+  "tags": [
+    "江海赶海",
+    "近代第一城",
+    "人少车程短",
+    "吕四海鲜",
+    "亲子友好"
+  ],
+  "best_seasons": [
+    "春夏秋皆宜（夏季启东看日出赶海最佳）"
+  ],
+  "budget_per_person_cny": "500-900",
+  "attractions": [
+    {
+      "name": "启东圆陀角 & 碧海银沙（黄金海滩）",
+      "category": "网红打卡 / 赶海日出",
+      "highlights": "长江、黄海、东海三水交汇处，江苏最早看见海上日出的地方；退潮时可赤脚在万亩滩涂踩文蛤、挖小螃蟹。",
+      "photo_spot_tip": "恒大海上威尼斯碧海银沙椰林海滩、江海文化景观大道双色海。",
+      "ticket_info": "黄金海滩约30元；碧海银沙约50元。",
+      "photo": "photos/04_崇启大桥海岸.jpg"
+    },
+    {
+      "name": "濠河风景区 & 南通博物苑",
+      "category": "人文经典 / 夜游画舫",
+      "highlights": "中国保存最完整的古护城河之一，环绕百年老城；河畔的南通博物苑由张謇创办，是中国第一座公共博物馆。",
+      "photo_spot_tip": "傍晚乘濠河画舫看古城灯光倒影、博物苑中西合璧红砖洋楼。",
+      "ticket_info": "博物苑免费（需预约）；濠河陆域免费，夜游船约60元。",
+      "photo": "photos/01_濠河风景区.jpg"
+    },
+    {
+      "name": "狼山风景区",
+      "category": "人文经典 / 长江登高",
+      "highlights": "中国佛教八小名山之首，登支云塔俯瞰浩瀚长江奔流入海，山脚广教寺古韵清幽。",
+      "photo_spot_tip": "山顶观景台拍长江江轮与苏通大桥远景。",
+      "ticket_info": "旺季70元 / 淡季50元。",
+      "photo": "photos/02_狼山天宁古刹.jpg"
+    },
+    {
+      "name": "唐闸古镇（近代工业遗存）",
+      "category": "小众文艺 / 复古工业风",
+      "highlights": "大生纱厂钟楼、红砖老厂房与运河老街相伴，随手拍都是民国工业美学大片。",
+      "photo_spot_tip": "大生纱厂百年钟楼、北市街老戏台与咖啡馆。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/03_南通博物苑.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "铁板文蛤 & 吕四海鲜（小黄鱼/带鱼/梭子蟹）",
+      "flavor_tags": [
+        "天下第一鲜",
+        "江海现捞"
+      ],
+      "description": "南通文蛤肉质肥厚鲜甜，铁板干焗或清汤蒸蛋都鲜到极致；吕四渔港直供的东海小海鲜物美价廉。",
+      "where_to_eat": "四宜糕团店、启东吕四渔港排档、南通老城江海菜馆",
+      "photo": "photos/05_美食_吕四海鲜文蛤.jpg"
+    },
+    {
+      "name": "狼山白切鸡 & 曹公面 & 西亭脆饼",
+      "flavor_tags": [
+        "皮脆肉嫩",
+        "百年小吃"
+      ],
+      "description": "本地散养狼山鸡皮滑肉紧；清晨来碗鲜美鱼汤曹公面，返程带两盒28层酥脆的西亭脆饼。",
+      "where_to_eat": "寺街老巷、南大街老字号",
+      "photo": "photos/06_美食_狼山白切鸡.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海经崇启大桥出发 → 上午启东黄金海滩赶海踩文蛤 → 中午吃吕四海鲜 → 下午驱车至南通市区逛南通博物苑 → 夜游濠河",
+    "day2": "上午登狼山看长江入海 → 逛唐闸近代工业古镇喝咖啡 → 吃狼山鸡午餐后经苏通大桥返沪"
+  },
+  "driving_tips": "过崇明长江隧桥周五晚与周日下午易堵，建议周六清晨7点前出发或去程走苏通大桥、回程视实时路况灵活选择。",
+  "photos": [
+    {
+      "file": "photos/01_濠河风景区.jpg",
+      "source_title": "File:Hao_River_in_The_Evening.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_狼山天宁古刹.jpg",
+      "source_title": "File:Tianning_Temple_in_Nantong_14_2013-01.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_南通博物苑.jpg",
+      "source_title": "File:Nantong_Museum_01_2013-01.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_崇启大桥海岸.jpg",
+      "source_title": "File:Chongqi_Bridge.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_吕四海鲜文蛤.jpg",
+      "source_title": "File:Meretrix_lusoria.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_狼山白切鸡.jpg",
+      "source_title": "File:Whitecutchicken.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "自驾",
+    "高铁"
+  ],
+  "recommended_mode": "自驾/高铁皆宜",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海站"
+    ],
+    "arrival_station": "南通西站 / 南通站",
+    "duration": "约 1.2-1.5 小时",
+    "second_class_price_cny": "约 65-80 元",
+    "local_transit_tip": "逛南通市区濠河/狼山/博物苑坐高铁很省心；去启东圆陀角赶海看日出推荐自驾。"
+  }
+}

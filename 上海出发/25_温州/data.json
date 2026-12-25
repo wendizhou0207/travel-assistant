@@ -1,0 +1,131 @@
+{
+  "folder": "25_温州",
+  "id": "wenzhou",
+  "tier": "长线秘境",
+  "city": "温州（雁荡山·楠溪江·百丈漈·洞头）",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 4.5-5.0 小时",
+  "distance_km": 440,
+  "blindbox_slogan": "武侠感拉满的山海大城：打卡中华第一高瀑百丈漈、雁荡奇峰，狂炫糯米饭与江蟹生",
+  "tags": [
+    "武侠瀑布",
+    "东南第一山",
+    "楠溪江竹筏",
+    "糯米饭江湖",
+    "山海奇观"
+  ],
+  "best_seasons": [
+    "春季(4-6月水量充沛百丈漈最壮观)",
+    "秋季(9-11月)"
+  ],
+  "budget_per_person_cny": "850-1400",
+  "attractions": [
+    {
+      "name": "文成百丈漈（网红武侠第一瀑）",
+      "category": "网红打卡 / 武侠大片",
+      "highlights": "单级落差207米的“中华第一高瀑”，水雾奔腾配古亭石阶，穿汉服或斗笠拍武侠背影全网爆火。",
+      "photo_spot_tip": "一漈观瀑亭与石阶仰拍飞瀑水雾（记得带雨衣与手机防水袋）。",
+      "ticket_info": "门票约65元（建议北门进南门出，全程下坡不累）。",
+      "photo": "photos/03_百丈漈高瀑.jpg"
+    },
+    {
+      "name": "雁荡山（灵峰夜景 / 大龙湫 / 方洞悬崖栈道）",
+      "category": "自然奇观 / 东南第一山",
+      "highlights": "亿年前白垩纪火山喷发雕琢的奇峰怪石，方洞悬崖绝壁栈道配网红“悬崖咖啡”，灵峰剪影夜景独一无二。",
+      "photo_spot_tip": "方洞悬崖铁索桥、卧云栈道喝悬崖咖啡、大龙湫飞瀑。",
+      "ticket_info": "分景点购票（灵峰/大龙湫/方洞各约40-50元，可购联票）。",
+      "photo": "photos/01_雁荡山奇峰.jpg"
+    },
+    {
+      "name": "楠溪江（竹筏漂流 & 丽水街）",
+      "category": "人文山水 / 诗意慢漂",
+      "highlights": "“中国山水诗摇篮”，江水清澈见底，坐竹筏漂过狮子岩，傍晚逛300米红灯笼长廊丽水古街与苍坡古村。",
+      "photo_spot_tip": "狮子岩竹筏倒影、丽水街琴山戏台灯笼倒影。",
+      "ticket_info": "丽水街约15元；竹筏漂流按筏计费。",
+      "photo": "photos/02_楠溪江竹筏漂流.jpg"
+    },
+    {
+      "name": "江心屿 & 洞头七彩海岛",
+      "category": "人文地标 / 海岛自驾",
+      "highlights": "温州市区瓯江江心的千年诗之岛（东西双塔与百年英国领事馆旧址）；驱车跨海可直达洞头七彩小洱海渔村。",
+      "photo_spot_tip": "江心屿百年灯塔与双塔、洞头七彩渔村海堤。",
+      "ticket_info": "江心屿约30元（含往返渡船）；洞头免费。",
+      "photo": "photos/04_江心屿古灯塔.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "温州糯米饭（炊饭）& 猪脏粉",
+      "flavor_tags": [
+        "早餐封神",
+        "酥脆咸香"
+      ],
+      "description": "粒粒分明的蒸糯米浇上滚烫香菇肉末汤汁、撒满酥脆老油条碎，配一杯甜豆浆是温州人的早起执念。",
+      "where_to_eat": "五马街周边老店（如三姐妹糯米饭、守英猪脏粉、阿红糯米饭）",
+      "photo": "photos/05_美食_温州糯米饭.jpg"
+    },
+    {
+      "name": "灯盏糕 & 江蟹生 & 永嘉麦饼",
+      "flavor_tags": [
+        "海鲜生腌",
+        "街头金脆"
+      ],
+      "description": "现炸鼓包酥脆的萝卜丝猪肉鸡蛋灯盏糕；冰爽鲜甜如冰淇淋的冷拌生腌梭子蟹“江蟹生”配米饭一绝。",
+      "where_to_eat": "大王灯盏糕、五马街/纱帽河、本地排档与海鲜楼",
+      "photo": "photos/06_美食_温州灯盏糕小吃.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "周五晚出发宿温州/乐清 → 周六上午游雁荡山方洞悬崖栈道+大龙湫 → 下午驱车楠溪江坐竹筏、逛丽水街 → 宿温州市区逛五马街吃江蟹生与灯盏糕",
+    "day2": "早起吃一碗灵魂温州糯米饭 → 上午打卡文成百丈漈拍武侠高瀑大片（或游江心屿）→ 下午返沪"
+  },
+  "driving_tips": "单程约4.5-5小时，建议配周五晚出发或3天小长假；百丈漈距市区约1.5小时山路，建议早出发避开节假日上山排队。",
+  "photos": [
+    {
+      "file": "photos/01_雁荡山奇峰.jpg",
+      "source_title": "File:China2011_Zhejiang_YandangShan.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_楠溪江竹筏漂流.jpg",
+      "source_title": "File:楠溪江漂流_-_panoramio.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_百丈漈高瀑.jpg",
+      "source_title": "File:Baizhangji_waterfall_02.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_江心屿古灯塔.jpg",
+      "source_title": "File:Jiangxin_Lighthouse_and_English_Empire_consulat.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_温州糯米饭.jpg",
+      "source_title": "File:Chapssal_(glutinous_rice).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_温州灯盏糕小吃.jpg",
+      "source_title": "File:Fried dough foods, Huian.JPG",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁+落地租车",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "温州北站 / 温州南站 / 楠溪江站 / 雁荡山站",
+    "duration": "约 2.5-3.2 小时（杭温高铁提速）",
+    "second_class_price_cny": "约 190-230 元",
+    "local_transit_tip": "杭温高铁已贯通楠溪江与温州北，比自驾省2小时；去百丈漈和雁荡山建议高铁落地租车。"
+  }
+}

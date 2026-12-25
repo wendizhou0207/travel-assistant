@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>周末去哪儿？ · 撕开幸运盲盒</title>
+  <style>
+    :root {
+      --bg-stage: #F4ECE1;
+      --cream-bg: #FFF9EE;
+      --ink: #423229;
+      --ink-soft: #8A6552;
+      --butter: #FEE192;
+      --caramel: #C46A28;
+      --orange: #F28C38;
+      --coral: #FF7350;
+      --cherry: #E64B4B;
+      --mint: #8ED4C4;
+      --sky: #BCE5F9;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: "PingFang SC", "Yuanti SC", "Hiragino Maru Gothic ProN", "Noto Sans SC", -apple-system, sans-serif;
+      background: var(--bg-stage);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      line-height: 1.45;
+      user-select: none;
+    }
+
+    .stage-bar {
+      width: 100%;
+      max-width: 412px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .stage-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .stage-btn {
+      border: 1.5px solid #E4D2C2;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 120ms var(--ease-out);
+    }
+    .stage-btn:active { transform: scale(0.96); }
+
+    /* 手机画布 */
+    .phone-frame {
+      width: 100%;
+      max-width: 412px;
+      height: min(844px, calc(100dvh - 70px));
+      border-radius: 40px;
+      border: 8px solid #3D2820;
+      background: var(--cream-bg);
+      box-shadow: 0 24px 64px rgba(66, 50, 41, 0.16);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 放射状手绘感背景光芒（参考小红书盲盒图） */
+    .sunburst-bg {
+      position: absolute;
+      inset: -140px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 232, 194, 0.48) 0deg 14deg,
+        rgba(255, 251, 242, 0.1) 14deg 28deg
+      );
+      animation: slowRays 48s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes slowRays {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 顶部栏 */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 8px;
+    }
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.2px solid var(--ink);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 3px 0 rgba(66, 50, 41, 0.14);
+      transition: transform 110ms var(--ease-out);
+    }
+    .icon-pill:active { transform: translateY(2px) scale(0.97); }
+    .top-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+
+    /* 第一步：7城地标卡通单选区 */
+    .city-section {
+      position: relative;
+      z-index: 10;
+      padding: 4px 16px 6px;
+    }
+    .section-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #FFFDF8;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 10px;
+      box-shadow: 0 2px 0 rgba(66, 50, 41, 0.12);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .selected-readout {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--caramel);
+    }
+
+    .city-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+    .city-card {
+      width: 85px;
+      padding: 6px 4px 5px;
+      border-radius: 16px;
+      background: rgba(255, 253, 248, 0.92);
+      border: 2.2px solid rgba(66, 50, 41, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+      touch-action: manipulation;
+      transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .city-card:active { transform: scale(0.95); }
+    .city-card.active {
+      background: var(--butter);
+      border-color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      transform: translateY(-2px);
+    }
+    .city-card.active::after {
+      content: '✓';
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--cherry);
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .landmark-svg {
+      width: 40px;
+      height: 40px;
+      display: block;
+    }
+    .city-name {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .city-landmark-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      line-height: 1.1;
+    }
+    .city-card.active .city-landmark-sub {
+      color: var(--caramel);
+    }
+
+    /* 第二步：盲盒手绘舞台 */
+    .box-stage {
+      position: relative;
+      z-index: 8;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 16px 20px;
+      touch-action: none;
+    }
+
+    /* 顶部引导：沿着锯齿条从下往上撕开 */
+    .swipe-guide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 10px;
+      transition: opacity 220ms ease, transform 220ms var(--ease-out);
+    }
+    .swipe-guide.hidden {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+    .swipe-title {
+      font-family: "Yuanti SC", "Hiragino Maru Gothic ProN", "PingFang SC", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: #FFFDF8;
+      -webkit-text-stroke: 2.2px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 0 3px 0 #E4B88B;
+      letter-spacing: 0.06em;
+    }
+    .swipe-arrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hand-arrow-up {
+      width: 24px;
+      height: 28px;
+      animation: nudgeUp 1.05s ease-in-out infinite;
+    }
+    @keyframes nudgeUp {
+      0%, 100% { transform: translateY(4px); }
+      50% { transform: translateY(-5px); }
+    }
+    .swipe-sub {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--caramel);
+      background: rgba(255, 253, 248, 0.9);
+      border: 1.8px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+
+    /* 手绘 3D 盲盒本体容器 */
+    .blindbox-area {
+      position: relative;
+      width: 300px;
+      height: 288px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+    }
+    .blindbox-area:active { cursor: grabbing; }
+
+    /* 四角手绘爆发星 */
+    .corner-star {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 350ms var(--ease-pop), opacity 350ms ease;
+    }
+    .cs-tl { top: 24px; left: 4px; width: 54px; transform: rotate(-14deg); }
+    .cs-tr { top: 72px; right: 2px; width: 46px; transform: rotate(16deg); }
+    .cs-bl { bottom: 6px; left: 10px; width: 50px; transform: rotate(-22deg); }
+
+    .blindbox-area.opened .cs-tl { transform: translate(-24px, -24px) rotate(-35deg) scale(1.25); }
+    .blindbox-area.opened .cs-tr { transform: translate(24px, -16px) rotate(35deg) scale(1.25); }
+    .blindbox-area.opened .cs-bl { transform: translate(-18px, 18px) rotate(-40deg) scale(1.2); }
+
+    /* 盲盒整体 */
+    .box-rig {
+      position: relative;
+      width: 244px;
+      height: 242px;
+      z-index: 4;
+      transform-origin: 50% 85%;
+      transition: transform 240ms var(--ease-out);
+    }
+    .box-rig.dragging { transition: none; }
+    .box-rig.pop-open {
+      animation: boxPopBurst 460ms var(--ease-pop) forwards;
+    }
+    @keyframes boxPopBurst {
+      0%   { transform: scale(1, 1); }
+      30%  { transform: scale(1.07, 0.93); }
+      65%  { transform: scale(0.96, 1.06) translateY(-8px); }
+      100% { transform: scale(1, 1) translateY(6px); }
+    }
+
+    /* 撕开后从顶盖中间溢出的暖金光芒 */
+    .inner-glow {
+      position: absolute;
+      top: -6px;
+      left: 34px;
+      width: 170px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 224, 118, 0.96) 0%, rgba(255, 186, 84, 0.45) 48%, rgba(255, 186, 84, 0) 76%);
+      opacity: 0;
+      transform: scale(0.55);
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 200ms ease, transform 280ms var(--ease-out);
+    }
+
+    /* 顶盖双瓣 + 盒内腔 SVG */
+    .box-lid-svg {
+      position: absolute;
+      top: 0;
+      left: 6px;
+      width: 232px;
+      height: 86px;
+      z-index: 7;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .flap-left, .flap-right {
+      transition: transform 280ms var(--ease-out);
+    }
+    .box-rig.dragging .flap-left,
+    .box-rig.dragging .flap-right {
+      transition: none;
+    }
+    .flap-left { transform-origin: 26px 42px; }
+    .flap-right { transform-origin: 200px 48px; }
+
+    /* 盒身主体 */
+    .box-body-svg {
+      position: absolute;
+      top: 62px;
+      left: 6px;
+      width: 232px;
+      height: 172px;
+      z-index: 5;
+      overflow: visible;
+    }
+
+    /* 盒面云朵标签（动态显示出发城市） */
+    .box-cloud-badge {
+      position: absolute;
+      top: 82px;
+      left: 34px;
+      width: 124px;
+      height: 30px;
+      background: #FFFDF8;
+      border: 2.6px solid var(--ink);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--ink);
+      z-index: 8;
+      box-shadow: 0 2px 0 rgba(66, 50, 41, 0.15);
+      pointer-events: none;
+      transition: transform 200ms var(--ease-pop);
+    }
+    .box-cloud-badge.bump { transform: scale(1.1); }
+
+    /* 盒面中央：当前所选城市的卡通地标贴纸（替换掉布丁） */
+    .box-landmark-sticker {
+      position: absolute;
+      top: 118px;
+      left: 52px;
+      width: 88px;
+      height: 88px;
+      border-radius: 26px;
+      background: #FFFDF8;
+      border: 3px solid var(--ink);
+      box-shadow: 0 4px 0 rgba(66, 50, 41, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 8;
+      pointer-events: none;
+      transition: transform 240ms var(--ease-pop);
+    }
+    .box-landmark-sticker.bump {
+      transform: scale(1.12) rotate(-4deg);
+    }
+    .box-landmark-sticker svg {
+      width: 68px;
+      height: 68px;
+    }
+
+    /* 核心交互：沿顶盖中缝从下到上的锯齿撕拉条（复刻参考图） */
+    .zipper-overlay {
+      position: absolute;
+      top: 0;
+      left: 6px;
+      width: 232px;
+      height: 86px;
+      z-index: 12;
+      pointer-events: none;
+      overflow: visible;
+    }
+    /* 锯齿条本身轻微呼吸高亮，引导从下往上撕 */
+    #zipperStripGroup {
+      animation: zipperGlow 1.6s ease-in-out infinite alternate;
+    }
+    .box-rig.dragging #zipperStripGroup { animation: none; }
+    @keyframes zipperGlow {
+      from { filter: drop-shadow(0 0 0 rgba(242, 140, 56, 0)); }
+      to   { filter: drop-shadow(0 0 6px rgba(242, 140, 56, 0.55)); }
+    }
+
+    /* 底部进度提示条 */
+    .progress-pill {
+      margin-top: 8px;
+      width: 210px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.9);
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      transition: opacity 220ms ease;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #FFB347 0%, #FF7350 100%);
+      border-radius: 999px;
+      transition: width 70ms linear;
+    }
+    .progress-pill.hidden { opacity: 0; }
+
+    /* 粒子层 */
+    .fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+    .confetti {
+      position: absolute;
+      border-radius: 3px;
+      border: 1.8px solid var(--ink);
+      animation: confettiFly var(--dur, 900ms) var(--ease-out) forwards;
+    }
+    @keyframes confettiFly {
+      0%   { transform: translate(0, 0) rotate(0deg) scale(0.5); opacity: 1; }
+      75%  { opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1.05); opacity: 0; }
+    }
+
+    /* 拆开后的惊喜目的地卡片弹层 */
+    .reveal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(66, 50, 41, 0.42);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+    .reveal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .reveal-modal-col {
+      width: 100%;
+      max-width: 344px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transform: translateY(42px) scale(0.88);
+      transition: transform 380ms var(--ease-pop);
+    }
+    .reveal-overlay.show .reveal-modal-col {
+      transform: translateY(0) scale(1);
+    }
+    .reveal-flip-stage {
+      width: 100%;
+      perspective: 1100px;
+    }
+    .reveal-flipper {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-flipper.flipped {
+      transform: rotateY(180deg);
+    }
+    .reveal-card {
+      width: 100%;
+      background: #FFFDF8;
+      border: 3.5px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 0 10px 0 var(--ink), 0 24px 48px rgba(66, 50, 41, 0.28);
+      padding: 58px 20px 20px;
+      position: relative;
+      text-align: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .reveal-card-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #FFFBF0 0%, #FFF2D9 100%);
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .zen-seal {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 30px;
+      padding: 4px 0;
+      border-radius: 8px;
+      border: 2px solid #C84B3B;
+      color: #C84B3B;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+      background: rgba(255, 253, 248, 0.78);
+      transform: rotate(6deg);
+    }
+    .zen-header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFDF8;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--caramel);
+      box-shadow: 0 2px 0 rgba(66, 50, 41, 0.12);
+    }
+    .zen-landmark-frame {
+      width: 116px;
+      height: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 2px;
+      position: relative;
+    }
+    .zen-landmark-frame::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 225, 146, 0.75) 0%, rgba(254, 225, 146, 0) 72%);
+      z-index: 0;
+    }
+    .zen-landmark-frame img {
+      position: relative;
+      z-index: 1;
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(66, 50, 41, 0.2));
+    }
+    .zen-landmark-frame svg {
+      position: relative;
+      z-index: 1;
+      width: 82px;
+      height: 82px;
+    }
+    .zen-energy-title {
+      font-family: "Yuanti SC", "Hiragino Maru Gothic ProN", "PingFang SC", sans-serif;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+    }
+    .zen-energy-sub {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--caramel);
+      margin-top: 2px;
+    }
+    .zen-quote-box {
+      width: 100%;
+      background: rgba(255, 253, 248, 0.92);
+      border: 2px dashed rgba(196, 106, 40, 0.55);
+      border-radius: 18px;
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.68;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      margin: 6px 0 8px;
+    }
+    .flip-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--butter);
+      color: var(--ink);
+      border: 2.6px solid var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 var(--ink), 0 8px 20px rgba(66, 50, 41, 0.24);
+      cursor: pointer;
+      transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), background-color 140ms ease;
+    }
+    .flip-trigger-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .reveal-mascot {
+      position: absolute;
+      top: -64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 104px;
+      height: auto;
+      filter: drop-shadow(0 6px 12px rgba(66, 50, 41, 0.16));
+      animation: revealBounce 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes revealBounce {
+      from { transform: translateX(-50%) translateY(0) rotate(-3deg); }
+      to   { transform: translateX(-50%) translateY(-6px) rotate(3deg); }
+    }
+    .reveal-route {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--butter);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .reveal-dest {
+      font-family: "Yuanti SC", "Hiragino Maru Gothic ProN", "PingFang SC", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .reveal-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .r-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.8px solid var(--ink);
+      background: #FFF4E4;
+      color: var(--caramel);
+    }
+    .r-tag.transport {
+      background: #E8F8F4;
+      color: #267867;
+    }
+    .reveal-info {
+      background: #FFF7EB;
+      border: 2px solid rgba(66, 50, 41, 0.18);
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .info-row {
+      font-size: 13px;
+      color: var(--ink);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .info-label {
+      flex-shrink: 0;
+      font-weight: 900;
+      color: var(--caramel);
+    }
+    .reveal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .btn-primary {
+      width: 100%;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #FFFFFF;
+      border: 2.8px solid var(--ink);
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 110ms var(--ease-out), box-shadow 110ms var(--ease-out);
+    }
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .btn-secondary {
+      width: 100%;
+      height: 42px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2.2px solid var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 110ms var(--ease-out);
+    }
+    .btn-secondary:active { transform: scale(0.98); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sunburst-bg, .hand-arrow-up, #zipperStripGroup, .reveal-mascot { animation: none !important; }
+    }
+  
+    /* 高铁 / 自驾 / 轮渡 图标与配色区分 */
+    .mode-rail { background: #E3F6EE !important; color: #1E6B50 !important; border-color: #9ED9C0 !important; }
+    .mode-drive { background: #FFF0E0 !important; color: #A64B17 !important; border-color: #F2C199 !important; }
+    .mode-ship { background: #E4F2FC !important; color: #1F5E8C !important; border-color: #A5D2EE !important; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar">
+    <span>周末去哪儿？ · 先选城市，再沿锯齿条从下往上撕开</span>
+    <div class="stage-links">
+      <a class="stage-btn" href="./splash.html">← 返回进入页</a>
+    </div>
+  </div>
+
+  <div class="phone-frame">
+    <div class="sunburst-bg"></div>
+
+    <div class="top-bar">
+      <a class="icon-pill" href="./splash.html">← 返回</a>
+      <span class="top-title">周末盲盒抽签</span>
+      <button class="icon-pill" id="soundToggle" type="button">🔊 音效开</button>
+    </div>
+
+    <!-- 第一步：7大城市地标卡通造型单选 -->
+    <section class="city-section" aria-label="选择出发城市">
+      <div class="section-hint">
+        <span class="step-badge"><span class="step-num">1</span> 先选出发城市</span>
+        <span class="selected-readout" id="cityReadout">当前：上海 · 东方明珠</span>
+      </div>
+      <div class="city-grid" id="cityGrid"></div>
+    </section>
+
+    <!-- 第二步：沿锯齿条从下到上撕开盲盒 -->
+    <main class="box-stage">
+      <div class="swipe-guide" id="swipeGuide">
+        <div class="swipe-title">向上撕开盲盒</div>
+        <div class="swipe-arrow-row">
+          <svg class="hand-arrow-up" viewBox="0 0 28 32" fill="none">
+            <path d="M14 27 V7 M6 15 L14 6 L22 15" stroke="#423229" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M14 26 V8 M7 15 L14 7 L21 15" stroke="#FF8B4D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="swipe-sub">按住锯齿条从下往上滑</span>
+        </div>
+      </div>
+
+      <div class="blindbox-area" id="blindboxArea" role="slider" aria-label="沿锯齿条从下到上撕开盲盒" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <!-- 四角爆发星 -->
+        <svg class="corner-star cs-tl" viewBox="0 0 64 64" fill="none">
+          <path d="M32 5 L39 22 L58 21 L44 34 L50 53 L32 42 L15 53 L21 34 L6 21 L25 22 Z" fill="#FFFDF8" stroke="#423229" stroke-width="3.2" stroke-linejoin="round" />
+        </svg>
+        <svg class="corner-star cs-tr" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6 L40 23 L58 26 L44 38 L47 56 L32 46 L17 56 L20 38 L6 26 L24 23 Z" fill="#FEE192" stroke="#423229" stroke-width="3.2" stroke-linejoin="round" />
+        </svg>
+        <svg class="corner-star cs-bl" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6 L39 24 L57 24 L43 35 L48 54 L32 43 L16 54 L21 35 L7 24 L25 24 Z" fill="#FFFDF8" stroke="#423229" stroke-width="3.2" stroke-linejoin="round" />
+        </svg>
+
+        <div class="box-rig" id="boxRig">
+          <div class="inner-glow" id="innerGlow"></div>
+
+          <!-- 顶盖双瓣 + 内部暗金盒腔（沿中缝向左右翻开） -->
+          <svg class="box-lid-svg" viewBox="0 0 232 86" fill="none">
+            <!-- 盒内发光腔体（翻开顶盖时露出） -->
+            <path d="M46 20 L220 26 L180 68 L6 62 Z" fill="#F9C76B" stroke="#423229" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M46 20 L133 23 L133 56 L46 53 Z" fill="#E8A94A" opacity="0.55" />
+
+            <!-- 左顶盖瓣 -->
+            <g class="flap-left" id="flapLeft">
+              <path d="M46 20 L133 23 L93 65 L6 62 Z" fill="#FDE7C3" stroke="#423229" stroke-width="3.8" stroke-linejoin="round" />
+            </g>
+
+            <!-- 右顶盖瓣 -->
+            <g class="flap-right" id="flapRight">
+              <path d="M133 23 L220 26 L180 68 L93 65 Z" fill="#FAD9A4" stroke="#423229" stroke-width="3.8" stroke-linejoin="round" />
+            </g>
+          </svg>
+
+          <!-- 顶盖中缝精美拉链式撕拉条（精确对齐 3D 等轴中缝 (93,65)->(133,23)） -->
+          <svg class="zipper-overlay" viewBox="0 0 232 86" fill="none">
+            <defs>
+              <!-- 撕拉条本体渐变：暖奶油牛皮纸质感 -->
+              <linearGradient id="tearStripGrad" x1="-11" y1="0" x2="11" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F4BE72" />
+                <stop offset="24%" stop-color="#FFF4DC" />
+                <stop offset="50%" stop-color="#FBE0AC" />
+                <stop offset="76%" stop-color="#FFF4DC" />
+                <stop offset="100%" stop-color="#EEA954" />
+              </linearGradient>
+              <!-- 卷起撕拉条背面渐变 -->
+              <linearGradient id="peelBackGrad" x1="0" y1="0" x2="0" y2="16" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E8A658" />
+                <stop offset="45%" stop-color="#FFF7E6" />
+                <stop offset="100%" stop-color="#F5C984" />
+              </linearGradient>
+              <!-- 未撕开部分裁切框（局部坐标：x=0 为绝对中缝，y=0 底前缘 -> y=-58 后顶缘） -->
+              <clipPath id="zipperClip">
+                <rect id="zipperClipRect" x="-18" y="-60" width="36" height="74" />
+              </clipPath>
+              <!-- 已撕开露出的纸盒凹槽裁切框 -->
+              <clipPath id="tornSlotClip">
+                <rect id="tornSlotClipRect" x="-18" y="0" width="36" height="0" />
+              </clipPath>
+            </defs>
+
+            <!-- 统一 3D 仿射坐标系：+X 严格平行盒盖前缘，-Y 严格沿中缝 (93,65)->(133,23)，长度精确 58px -->
+            <g transform="matrix(0.9994, 0.0345, -0.6897, 0.7241, 93, 65)">
+              <!-- 1. 已撕开层：露出暖牛皮纸内槽 + 两侧残余锯齿纸边 + 暖金光芒裂口 -->
+              <g clip-path="url(#tornSlotClip)" id="tornSlotGroup">
+                <rect x="-10" y="-58" width="20" height="58" fill="#DF9B52" />
+                <!-- 撕开后两侧残余锯齿纸痕 -->
+                <path d="M-10 0 L-7.5 -3.5 L-10 -7 L-7.5 -10.5 L-10 -14 L-7.5 -17.5 L-10 -21 L-7.5 -24.5 L-10 -28 L-7.5 -31.5 L-10 -35 L-7.5 -38.5 L-10 -42 L-7.5 -45.5 L-10 -49 L-7.5 -52.5 L-10 -56" stroke="#423229" stroke-width="1.8" stroke-linejoin="round" fill="#FDE7C3" />
+                <path d="M10 0 L7.5 -3.5 L10 -7 L7.5 -10.5 L10 -14 L7.5 -17.5 L10 -21 L7.5 -24.5 L10 -28 L7.5 -31.5 L10 -35 L7.5 -38.5 L10 -42 L7.5 -45.5 L10 -49 L7.5 -52.5 L10 -56" stroke="#423229" stroke-width="1.8" stroke-linejoin="round" fill="#FAD9A4" />
+                <!-- 居中暖金溢光裂口 -->
+                <line x1="0" y1="0" x2="0" y2="-58" stroke="#FFF3A8" stroke-width="6" stroke-linecap="round" opacity="0.92" />
+                <line x1="0" y1="0" x2="0" y2="-58" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+              </g>
+
+              <!-- 2. 未撕开层：精美盲盒易拉锯齿撕拉条（左右 100% 轴对称，与白色虚线严丝合缝） -->
+              <g clip-path="url(#zipperClip)" id="zipperStripGroup">
+                <!-- 轻微立体投影 -->
+                <rect x="-11.2" y="-58" width="22.4" height="58" rx="1" fill="#8A5326" opacity="0.18" />
+
+                <!-- 锯齿模切外轮廓（左右对称 8 组斜齿，精致还原实体盲盒拉链条） -->
+                <path d="M-10.5 0 L-8.2 -3.5 L-10.5 -7 L-8.2 -10.5 L-10.5 -14 L-8.2 -17.5 L-10.5 -21 L-8.2 -24.5 L-10.5 -28 L-8.2 -31.5 L-10.5 -35 L-8.2 -38.5 L-10.5 -42 L-8.2 -45.5 L-10.5 -49 L-8.2 -52.5 L-10.5 -56 L-10.5 -58 L10.5 -58 L10.5 -56 L8.2 -52.5 L10.5 -49 L8.2 -45.5 L10.5 -42 L8.2 -38.5 L10.5 -35 L8.2 -31.5 L10.5 -28 L8.2 -24.5 L10.5 -21 L8.2 -17.5 L10.5 -14 L8.2 -10.5 L10.5 -7 L8.2 -3.5 L10.5 0 Z" fill="url(#tearStripGrad)" stroke="#423229" stroke-width="2.3" stroke-linejoin="round" />
+
+                <!-- 两侧对称拉链压痕斜齿（斜向上指向撕开方向，模拟实体盲盒易拉条刀线） -->
+                <path d="M-9.8 -2.8 L-5.8 -6.2 M-9.8 -9.8 L-5.8 -13.2 M-9.8 -16.8 L-5.8 -20.2 M-9.8 -23.8 L-5.8 -27.2 M-9.8 -30.8 L-5.8 -34.2 M-9.8 -37.8 L-5.8 -41.2 M-9.8 -44.8 L-5.8 -48.2 M-9.8 -51.8 L-5.8 -55.2" stroke="#423229" stroke-width="1.65" stroke-linecap="round" opacity="0.85" />
+                <path d="M9.8 -2.8 L5.8 -6.2 M9.8 -9.8 L5.8 -13.2 M9.8 -16.8 L5.8 -20.2 M9.8 -23.8 L5.8 -27.2 M9.8 -30.8 L5.8 -34.2 M9.8 -37.8 L5.8 -41.2 M9.8 -44.8 L5.8 -48.2 M9.8 -51.8 L5.8 -55.2" stroke="#423229" stroke-width="1.65" stroke-linecap="round" opacity="0.85" />
+
+                <!-- 居中焦糖压痕槽 + 严格居中的白色虚线（x=0 零误差对齐） -->
+                <line x1="0" y1="-2" x2="0" y2="-56" stroke="#C46A28" stroke-width="3.6" opacity="0.28" stroke-linecap="round" />
+                <line x1="0" y1="-2.5" x2="0" y2="-55.5" stroke="#FFFDF8" stroke-width="2.1" stroke-dasharray="3.5 3.5" stroke-linecap="round" />
+
+                <!-- 细节点缀：撕拉条中间 3 枚极细向上小箭头（真实盲盒包装印刷细节） -->
+                <path d="M-2.8 -14 L0 -17.2 L2.8 -14 M-2.8 -31 L0 -34.2 L2.8 -31 M-2.8 -48 L0 -51.2 L2.8 -48" stroke="#B55A1E" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" opacity="0.78" />
+
+                <!-- 底端纸盒原生半圆易拉小舌片（自然牛皮纸质感，无红三角标） -->
+                <path d="M-8.8 0 L-7.4 6.2 Q0 10.6 7.4 6.2 L8.8 0 Z" fill="#F5C478" stroke="#423229" stroke-width="2.3" stroke-linejoin="round" />
+                <path d="M-3.2 5.4 L0 2.5 L3.2 5.4" stroke="#423229" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- 3. 实时撕拉卷边：手指上滑时跟随撕开位置自然卷曲的纸带 -->
+              <g id="peelCurl" opacity="0">
+                <path d="M-9.6 0 C-10.2 6 -8.4 12 -4.8 14.5 L4.8 14.5 C8.4 12 10.2 6 9.6 0 Z" fill="url(#peelBackGrad)" stroke="#423229" stroke-width="2.1" stroke-linejoin="round" />
+                <line x1="-8.5" y1="0.6" x2="8.5" y2="0.6" stroke="#A65E24" stroke-width="1.6" opacity="0.55" />
+                <path d="M-4.5 7.5 Q0 9.5 4.5 7.5" stroke="#C46A28" stroke-width="1.4" stroke-linecap="round" opacity="0.6" />
+              </g>
+            </g>
+          </svg>
+
+          <!-- 盒身（正面格纹+小旅行涂鸦，右侧3x2问号格） -->
+          <svg class="box-body-svg" viewBox="0 0 232 172" fill="none">
+            <defs>
+              <pattern id="gingham" width="16" height="16" patternUnits="userSpaceOnUse">
+                <rect width="16" height="16" fill="#FFFBF2" />
+                <rect width="8" height="16" fill="#FCECCF" opacity="0.55" />
+                <rect width="16" height="8" fill="#FCECCF" opacity="0.55" />
+              </pattern>
+            </defs>
+
+            <!-- 正面格纹盒面 -->
+            <path d="M6 0 L180 6 L176 164 L8 156 Z" fill="url(#gingham)" stroke="#423229" stroke-width="4" stroke-linejoin="round" />
+
+            <!-- 右侧3D纸盒面 + 全6格问号 -->
+            <path d="M180 6 L220 -36 L216 120 L176 164 Z" fill="#F6DFB8" stroke="#423229" stroke-width="4" stroke-linejoin="round" />
+
+            <!-- 右侧面 6 个问号小卡片 -->
+            <g stroke="#423229" stroke-width="2.2" fill="#FFFDF8">
+              <polygon points="184,18 197,4 197,30 184,44" />
+              <polygon points="202,0 215,-14 215,12 202,26" />
+              <polygon points="183,56 196,42 196,68 183,82" />
+              <polygon points="201,38 214,24 214,50 201,64" />
+              <polygon points="182,94 195,80 195,106 182,120" />
+              <polygon points="200,76 213,62 213,88 200,102" />
+            </g>
+            <g fill="#C46A28" font-size="12" font-weight="900" font-family="Yuanti SC, PingFang SC, sans-serif">
+              <text x="187" y="32">?</text><text x="205" y="14">?</text>
+              <text x="186" y="70">?</text><text x="204" y="52">?</text>
+              <text x="185" y="108">?</text><text x="203" y="90">?</text>
+            </g>
+
+            <!-- 正面四周小涂鸦元素 -->
+            <g transform="translate(18, 66) rotate(-10)">
+              <rect x="0" y="3" width="20" height="14" rx="4" fill="#BCE5F9" stroke="#423229" stroke-width="2.2" />
+              <circle cx="10" cy="10" r="3.8" fill="#FFFDF8" stroke="#423229" stroke-width="2" />
+            </g>
+            <g transform="translate(20, 100)">
+              <circle cx="8" cy="8" r="7" fill="#FEE192" stroke="#423229" stroke-width="2" />
+              <circle cx="8" cy="8" r="2.6" fill="#FF7350" />
+            </g>
+            <g transform="translate(18, 130)">
+              <path d="M0 14 L9 2 L18 14 Z" fill="#98E2A8" stroke="#423229" stroke-width="2.2" stroke-linejoin="round" />
+            </g>
+            <g transform="translate(144, 66) rotate(12)">
+              <circle cx="8" cy="12" r="6" fill="#E64B4B" stroke="#423229" stroke-width="2.2" />
+              <path d="M8 6 Q10 0 15 1" stroke="#423229" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(144, 100)">
+              <rect x="2" y="4" width="14" height="13" rx="3" fill="#FFFDF8" stroke="#423229" stroke-width="2.2" />
+              <rect x="0" y="2" width="18" height="4" rx="2" fill="#C46A28" stroke="#423229" stroke-width="2" />
+            </g>
+            <g transform="translate(144, 130)">
+              <path d="M9 0 L11.5 6.5 L18 9 L11.5 11.5 L9 18 L6.5 11.5 L0 9 L6.5 6.5 Z" fill="#8ED4C4" stroke="#423229" stroke-width="2" stroke-linejoin="round" />
+            </g>
+          </svg>
+
+          <!-- 盒面云朵城市标 -->
+          <div class="box-cloud-badge" id="boxCloudBadge">上海出发 · 30城</div>
+
+          <!-- 盒面中央：当前所选城市的卡通地标贴纸（随单选动态切换） -->
+          <div class="box-landmark-sticker" id="boxLandmarkSticker"></div>
+
+
+        </div>
+      </div>
+
+      <div class="progress-pill" id="progressPill">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </main>
+
+    <!-- 粒子层 -->
+    <div class="fx-layer" id="fxLayer"></div>
+
+    <!-- 拆箱结果弹层（支持 3D 翻转查看禅意城市密语） -->
+    <div class="reveal-overlay" id="revealOverlay" role="dialog" aria-modal="true" aria-labelledby="revealDest">
+      <div class="reveal-modal-col">
+        <div class="reveal-flip-stage">
+          <div class="reveal-flipper" id="revealFlipper">
+            <!-- 正面：盲盒行程速览 -->
+            <div class="reveal-card reveal-card-front">
+              <img class="reveal-mascot" src="../assets/mascot_pudding_full.png" alt="焦糖布丁祝贺" />
+              <div class="reveal-route" id="revealRoute">上海出发 ➔ 苏州</div>
+              <h2 class="reveal-dest" id="revealDest">苏州 · 园林慢游</h2>
+              <div class="reveal-tags" id="revealTags"></div>
+              <div class="reveal-info" id="revealInfo"></div>
+              <div class="reveal-actions">
+                <button class="btn-primary" id="againBtn" type="button">再拆一个盲盒！</button>
+                <a class="btn-secondary" id="detailLink" href="./city.html?from=shanghai&dest=苏州">出发 苏州 →</a>
+              </div>
+            </div>
+            <!-- 背面：卡通地标 + 禅意城市密语（你与该城市的能量联系） -->
+            <div class="reveal-card reveal-card-back">
+              <div class="zen-seal">能<br/>量<br/>签</div>
+              <div class="zen-header-pill">✨ 城市密语 · 能量共振</div>
+              <div class="zen-landmark-frame" id="zenLandmarkFrame"></div>
+              <div>
+                <div class="zen-energy-title" id="zenTitle">苏州 · 润物归静</div>
+                <div class="zen-energy-sub" id="zenFreq">能量频率：水木清宁 · 慢息疗愈</div>
+              </div>
+              <div class="zen-quote-box" id="zenQuote"></div>
+              <a class="btn-primary" id="zenGoLink" href="./city.html?from=shanghai&dest=苏州" style="text-decoration:none;display:flex;align-items:center;justify-content:center;height:44px;font-size:15px;">带着密语出发 →</a>
+            </div>
+          </div>
+        </div>
+        <!-- 卡片框正下方的翻转按钮 -->
+        <button class="flip-trigger-btn" id="flipCardBtn" type="button">🔮 翻转卡片 · 查看城市密语</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./cities_data.js?v=20261223"></script>
+  <script>
+    /* 根据交通方式自动区分小图标：🚄 高铁/城铁/城轨 · 🚗 自驾 · ⛴️ 渡轮/船 */
+    function formatTransportTags(text, tagClass) {
+      const raw = String(text || '').trim();
+      const parts = raw.split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean);
+      if (parts.length <= 1) {
+        const icon = getTransportIcon(raw);
+        const cls = getTransportTone(raw, tagClass);
+        return `<span class="${cls}">${icon} ${raw}</span>`;
+      }
+      return parts.map(p => {
+        const icon = getTransportIcon(p);
+        const cls = getTransportTone(p, tagClass);
+        return `<span class="${cls}">${icon} ${p}</span>`;
+      }).join('');
+    }
+    function getTransportIcon(seg) {
+      if (/(高铁|城铁|城轨|动车|火车)/.test(seg)) return '🚄';
+      if (/自驾/.test(seg)) return '🚗';
+      if (/(船|渡轮|口岸)/.test(seg)) return '⛴️';
+      return '🧭';
+    }
+    function getTransportTone(seg, baseCls) {
+      if (/(高铁|城铁|城轨|动车|火车)/.test(seg)) return `${baseCls} mode-rail`;
+      if (/自驾/.test(seg)) return `${baseCls} mode-drive`;
+      if (/(船|渡轮|口岸)/.test(seg)) return `${baseCls} mode-ship`;
+      return baseCls;
+    }
+    function formatTransportPlain(text) {
+      const raw = String(text || '').trim();
+      const parts = raw.split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean);
+      return parts.map(p => `${getTransportIcon(p)} ${p}`).join(' / ');
+    }
+
+    /* ============================================================
+     * 1. 7大出发城市 + 专属手绘卡通地标 SVG + 周末盲盒目的地池
+     * ============================================================ */
+    const CITIES = [
+      {
+        id: 'shanghai',
+        name: '上海',
+        landmark: '东方明珠',
+        badge: '上海出发 · 30城',
+        hasFullGuide: true,
+        svg: `<svg class="landmark-svg" viewBox="0 0 48 48" fill="none">
+          <line x1="24" y1="3" x2="24" y2="11" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="24" cy="14" r="4.5" fill="#FF8DA1" stroke="#423229" stroke-width="2.4"/>
+          <rect x="21.5" y="18.5" width="5" height="9" fill="#FFFDF8" stroke="#423229" stroke-width="2.2"/>
+          <circle cx="24" cy="30" r="6.5" fill="#FF7350" stroke="#423229" stroke-width="2.5"/>
+          <path d="M19 35 L13 43 M29 35 L35 43 M24 36.5 L24 43" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="10" y1="43" x2="38" y2="43" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`,
+        destinations: [
+          { dest: '苏州', subtitle: '平江路园林慢游', transport: '高铁 25分钟 / 自驾 1.2h', vibe: '江南水乡', spot: '拙政园 + 平江路摇橹船 + 诚品书店', food: '哑巴生煎、三虾面、桂花糖粥', note: '不用请假，周六一早喝碗苏式头汤面，下午逛园林吹湖风。' },
+          { dest: '莫干山·德清', subtitle: '竹海民宿吸氧', transport: '高铁 1.5h / 自驾 2.5h', vibe: '山野治愈', spot: '庾村广场 + 义远有机农场 + 剑池竹林', food: '竹林土鸡煲、笋干烧肉、窑烤面包', note: '躲进满眼翠绿的竹海里，听风发呆就是最棒的周末。' },
+          { dest: '杭州', subtitle: '西湖早茶与法喜寺', transport: '高铁 45分钟 / 自驾 2h', vibe: '湖光山色', spot: '法喜寺 + 龙井村茶园 + 茅家埠秘境', food: '片儿川、葱包桧、龙井茶冰淇淋', note: '避开断桥人潮，去茅家埠和龙井茶山走一趟最舒服。' },
+          { dest: '丽水·松阳', subtitle: '最后的江南秘境', transport: '高铁 2.5h / 自驾 4.5h', vibe: '小众古村', spot: '杨家堂村 + 先锋陈家铺书局 + 松阳老街', food: '松阳煨盐鸡、清明粿、灰汁糕', note: '悬崖上的书店与金色夯土古村，像闯进宫崎骏画里。' },
+          { dest: '扬州', subtitle: '皮包水慢生活', transport: '高铁 1.8h / 自驾 3h', vibe: '早茶美食', spot: '瘦西湖 + 东关街 + 中国大运河博物馆', food: '蟹黄汤包、烫干丝、扬州炒饭', note: '早上皮包水吃遍百年茶社，晚上泡个澡彻底回血。' },
+          { dest: '舟山·东极岛', subtitle: '看海上日出蓝海', transport: '自驾+船 4h', vibe: '海岛放空', spot: '庙子湖灯塔 + 东福山环岛步道', food: '清蒸带鱼、海鲜面、葱油淡菜', note: '吹咸咸的海风，等一场中国最东端的橘子海日出。' }
+        ]
+      },
+      {
+        id: 'beijing',
+        name: '北京',
+        landmark: '天坛',
+        badge: '北京出发 · 精选',
+        svg: `<svg class="landmark-svg" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="7" r="2.6" fill="#FFD166" stroke="#423229" stroke-width="2"/>
+          <path d="M16 15 Q24 9 32 15 Z" fill="#5BA4E6" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M12 22 Q24 16 36 22 Z" fill="#468FD6" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M9 29 Q24 23 39 29 Z" fill="#3B7CC4" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="14" y="29" width="20" height="8" fill="#E64B4B" stroke="#423229" stroke-width="2.4"/>
+          <rect x="9" y="37" width="30" height="6" rx="2" fill="#FFFDF8" stroke="#423229" stroke-width="2.4"/>
+        </svg>`,
+        destinations: [
+          { dest: '秦皇岛·阿那亚', subtitle: '孤独图书馆看海', transport: '高铁 2h / 自驾 3.2h', vibe: '海边文艺', spot: '孤独图书馆 + 海边礼堂 + 沙丘美术馆', food: '第一食堂海鲜蒸饺、海肠捞饭', note: '北方最出片的治愈海滩，清晨在礼堂前等日出绝美。' },
+          { dest: '天津', subtitle: '五大道与相声茶馆', transport: '高铁 30分钟 / 自驾 1.5h', vibe: '松弛逛吃', spot: '五大道小洋楼 + 瓷房子 + 海河夜景', food: '煎饼果子、锅巴菜、老爆三', note: '半小时高铁直达快乐老家，听段相声吃顿碳水盛宴。' },
+          { dest: '承德·金山岭', subtitle: '长城云海与避暑山庄', transport: '高铁 1h / 自驾 2h', vibe: '山野古建', spot: '金山岭长城日落 + 避暑山庄', food: '杏仁露、驴打滚、手把羊肉', note: '人少景绝的野性长城，秋日红叶和云海堪称天花板。' },
+          { dest: '大同', subtitle: '千年悬空寺与云冈', transport: '高铁 1.8h / 自驾 3.5h', vibe: '人文震撼', spot: '云冈石窟 + 悬空寺 + 华严寺', food: '大同刀削面、浑源凉粉、烧麦', note: '周末两小时穿越北魏盛世，古建迷去了直接走不动道。' },
+          { dest: '古北水镇', subtitle: '司马台长城脚下泡汤', transport: '自驾 1.8h', vibe: '温泉夜景', spot: '司马台夜游长城 + 山顶教堂夜景', food: '桥头糕、萝卜丝饼、古关火锅', note: '提着灯笼夜登长城，回民宿泡一池暖呼呼的私汤。' }
+        ]
+      },
+      {
+        id: 'shenzhen',
+        name: '深圳',
+        landmark: '平安中心',
+        badge: '深圳出发 · 精选',
+        svg: `<svg class="landmark-svg" viewBox="0 0 48 48" fill="none">
+          <path d="M24 4 L29 14 L30 43 L18 43 L19 14 Z" fill="#9EE2F5" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/>
+          <line x1="24" y1="6" x2="24" y2="43" stroke="#423229" stroke-width="2"/>
+          <path d="M19 22 H29 M18.5 31 H29.5" stroke="#423229" stroke-width="1.8"/>
+          <path d="M9 43 C9 36 12 34 15 35" stroke="#423229" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="11" cy="34" rx="4.5" ry="2.5" transform="rotate(-20 11 34)" fill="#88D998" stroke="#423229" stroke-width="2"/>
+          <line x1="8" y1="43" x2="40" y2="43" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`,
+        destinations: [
+          { dest: '惠州·双月湾', subtitle: '礁石酒吧听浪', transport: '自驾 2h / 高铁+打车 1.8h', vibe: '海滨度假', spot: '礁石酒吧 + 海龟湾栈道 + 观景台', food: '海胆炒饭、盐焗鸡、生蚝烧烤', note: '海龟湾的栈道像极了小垦丁，随手一拍都是蓝白海景。' },
+          { dest: '香港·西贡/长洲', subtitle: '离岛海风与茶餐厅', transport: '高铁 14分钟 + 渡轮', vibe: '离岛慢逛', spot: '长洲岛环岛骑行 + 太平山顶日落', food: '大鱼蛋、芒果糯米糍、菠萝油', note: '说走就走的跨城离岛游，吃芒果糯米糍吹海风超惬意。' },
+          { dest: '顺德', subtitle: '世界美食之都逛吃', transport: '高铁 1h / 自驾 1.8h', vibe: '吃货天堂', spot: '清晖园 + 渔人码头 + 华盖路', food: '双皮奶、桑拿鸡、鱼生、煲仔饭', note: '空着肚子去就对了，从早茶吃到宵夜根本停不下来。' },
+          { dest: '汕尾·红海湾', subtitle: '海上古堡与落日', transport: '高铁 1h / 自驾 2.2h', vibe: '小众看海', spot: '海上古堡咖啡 + 风车岛 + 金町湾', food: '牛肉火锅、菜茶、生腌小海鲜', note: '1小时高铁直达果冻海，废墟古堡配海浪氛围感拉满。' },
+          { dest: '清远·英西峰林', subtitle: '广东小桂林吸氧', transport: '自驾 2.8h', vibe: '喀斯特秘境', spot: '峰林晓镇 + 洞天仙境 + 彭家祠', food: '清远白切鸡、九龙豆腐、竹筒饭', note: '群峰叠翠配田园稻浪，周末逃离写字楼的绝佳去处。' }
+        ]
+      },
+      {
+        id: 'guangzhou',
+        name: '广州',
+        landmark: '小蛮腰',
+        badge: '广州出发 · 精选',
+        svg: `<svg class="landmark-svg" viewBox="0 0 48 48" fill="none">
+          <line x1="24" y1="3" x2="24" y2="11" stroke="#423229" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M19 11 Q23 24 16 43 L32 43 Q25 24 29 11 Z" fill="#FF9E8A" stroke="#423229" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M20 17 H28 M21 24 H27 M19 33 H29" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="11" y1="43" x2="37" y2="43" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`,
+        destinations: [
+          { dest: '珠海·外伶仃岛', subtitle: '玻璃海与海鲜排档', transport: '城轨 1h + 船 70分钟', vibe: '海岛治愈', spot: '玉带环腰沿海栈道 + 伶仃峰看海', food: '将军帽、海胆蒸蛋、狗爪螺', note: '海水清澈见底，沿着礁石栈道走一圈烦恼全吹散。' },
+          { dest: '开平·碉楼古村', subtitle: '岭南洋楼与稻田', transport: '高铁 1h / 自驾 1.8h', vibe: '复古人文', spot: '自力村碉楼 + 赤坎华侨古镇', food: '黄鳝饭、马冈烧鹅、豆腐角', note: '《让子弹飞》同款百年碉楼群，坐铛铛车逛古镇超有味道。' },
+          { dest: '潮州', subtitle: '牌坊街与功夫茶', transport: '高铁 2.5h', vibe: '古城寻味', spot: '广济桥灯光秀 + 牌坊街 + 开元寺', food: '牛肉丸、鸭母捻、甘草水果、生腌', note: '一座为吃货而生的千年古城，慢悠悠喝茶逛老街最舒服。' },
+          { dest: '从化·溪头村', subtitle: '温泉竹林与瀑布', transport: '自驾 1.2h', vibe: '森系温泉', spot: '溪头古村 + 千泷沟大瀑布 + 温泉镇', food: '竹筒饭、吕田焖大肉、山水豆腐花', note: '1小时逃入山谷，白天溯溪吸氧，晚上泡天然苏打温泉。' },
+          { dest: '桂林·阳朔', subtitle: '漓江山水骑行', transport: '高铁 2.2h', vibe: '山水画卷', spot: '遇龙河竹筏 + 十里画廊骑行 + 兴坪古镇', food: '阳朔啤酒鱼、桂林米粉、桂花糕', note: '高铁2小时直达人民币20元背景地，骑电驴吹山风超爽。' }
+        ]
+      },
+      {
+        id: 'chengdu',
+        name: '成都',
+        landmark: '大熊猫',
+        badge: '成都出发 · 精选',
+        svg: `<svg class="landmark-svg" viewBox="0 0 48 48" fill="none">
+          <circle cx="14" cy="14" r="5" fill="#423229"/>
+          <circle cx="34" cy="14" r="5" fill="#423229"/>
+          <ellipse cx="24" cy="26" rx="15" ry="13.5" fill="#FFFDF8" stroke="#423229" stroke-width="2.6"/>
+          <ellipse cx="18" cy="25" rx="4.2" ry="3.4" transform="rotate(-18 18 25)" fill="#423229"/>
+          <ellipse cx="30" cy="25" rx="4.2" ry="3.4" transform="rotate(18 30 25)" fill="#423229"/>
+          <circle cx="18.6" cy="24.5" r="1.1" fill="#FFF"/>
+          <circle cx="29.4" cy="24.5" r="1.1" fill="#FFF"/>
+          <ellipse cx="13" cy="30" rx="2.6" ry="1.6" fill="#FF9FA8"/>
+          <ellipse cx="35" cy="30" rx="2.6" ry="1.6" fill="#FF9FA8"/>
+          <path d="M22 29 Q24 31.5 26 29" stroke="#423229" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="38" cy="10" rx="4" ry="2.2" transform="rotate(-30 38 10)" fill="#7ED996" stroke="#423229" stroke-width="1.8"/>
+        </svg>`,
+        destinations: [
+          { dest: '乐山', subtitle: '大佛与碳水天堂', transport: '高铁 48分钟 / 自驾 1.8h', vibe: '吃货必去', spot: '乐山大佛游船 + 张公桥 + 苏稽古镇', food: '翘脚牛肉、甜皮鸭、钵钵鸡、蛋烘糕', note: '不到1小时高铁直达，为了甜皮鸭和翘脚牛肉也值得冲！' },
+          { dest: '青城山·都江堰', subtitle: '问道吸氧看蓝眼泪', transport: '城铁 30分钟 / 自驾 1h', vibe: '森系古镇', spot: '青城后山 + 仰天窝大熊猫 + 南桥夜景', food: '白果炖鸡、葱葱卷、老腊肉', note: '半小时躲进20℃天然氧吧，晚上去南桥看绝美蓝眼泪。' },
+          { dest: '毕棚沟·理县', subtitle: '雪山彩林湖泊', transport: '自驾 3h', vibe: '川西入门', spot: '磐羊湖 + 龙王海 + 燕子岩窝', food: '藏式牦牛肉火锅、青稞饼、酥油茶', note: '离成都最近的川西雪山湖泊，周末两天就能看满眼仙境。' },
+          { dest: '峨眉山', subtitle: '金顶云海与温泉', transport: '高铁 1.2h / 自驾 2h', vibe: '云海祈福', spot: '峨眉金顶日出 + 清音阁 + 雷洞坪', food: '峨眉豆腐脑、叶儿粑、萝卜汤', note: '坐缆车冲上云端看佛光云海，下山泡个氡水温泉解乏。' },
+          { dest: '重庆', subtitle: '8D魔幻山城夜景', transport: '高铁 1.2h', vibe: '赛博烟火', spot: '洪崖洞 + 李子坝轻轨 + 山城步道', food: '老灶九宫格火锅、豌杂面、冰汤圆', note: '1小时跨省吃顿正宗老火锅，在嘉陵江边吹吹晚风。' }
+        ]
+      },
+      {
+        id: 'xian',
+        name: '西安',
+        landmark: '大雁塔',
+        badge: '西安出发 · 精选',
+        svg: `<svg class="landmark-svg" viewBox="0 0 48 48" fill="none">
+          <path d="M21 8 L24 4 L27 8 Z" fill="#E89A5D" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="19" y="8" width="10" height="7" fill="#F5C38A" stroke="#423229" stroke-width="2.2"/>
+          <path d="M16 15 H32 L30 23 H18 Z" fill="#F2B472" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M14 23 H34 L32 32 H16 Z" fill="#E8A25C" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M11 32 H37 L35 42 H13 Z" fill="#DC8F49" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/>
+          <rect x="21.5" y="35" width="5" height="7" rx="2" fill="#423229"/>
+          <line x1="8" y1="42" x2="40" y2="42" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`,
+        destinations: [
+          { dest: '华山', subtitle: '奇险天下第一山', transport: '高铁 30分钟 / 自驾 1.6h', vibe: '登高日出', spot: '西峰索道 + 长空栈道 + 东峰日出', food: '华阴大刀面、凉皮、潼关肉夹馍', note: '高铁半小时到山脚，乘西峰索道穿云破雾壮观到失语。' },
+          { dest: '汉中·留坝', subtitle: '秦岭深处绿野仙踪', transport: '高铁 1.2h + 自驾', vibe: '秦岭秘境', spot: '留坝老街 + 紫柏山草甸 + 狮子沟牧场', food: '汉中热面皮、菜豆腐、浆水面', note: '秦岭南麓的宝藏小城，高山草甸配木屋像极了阿勒泰。' },
+          { dest: '宝鸡·太白山', subtitle: '秦岭主峰看云海', transport: '高铁 1h / 自驾 1.8h', vibe: '山水避暑', spot: '太白山天圆地方 + 红河谷 + 青铜器博物院', food: '岐山臊子面、擀面皮、豆花泡馍', note: '一日历四季，下山炫一碗酸辣过瘾的正宗岐山臊子面。' },
+          { dest: '洛阳', subtitle: '神都盛唐与龙门', transport: '高铁 1.5h', vibe: '古都穿越', spot: '龙门石窟夜游 + 应天门 + 洛邑古城', food: '洛阳牛肉汤、牡丹燕菜、不翻汤', note: '高铁1.5小时跨越秦豫，换套汉服在洛邑古城拍夜景绝了。' },
+          { dest: '袁家村·咸阳', subtitle: '关中印象小吃天堂', transport: '自驾 1h', vibe: '民俗逛吃', spot: '关中老巷 + 康庄老街 + 咖啡酒馆', food: '现磨油泼辣子、驴肉火烧、醪糟酸奶', note: '1小时直达关中民俗村，上百种非遗小吃从街头吃到巷尾。' }
+        ]
+      },
+      {
+        id: 'zhengzhou',
+        name: '郑州',
+        landmark: '大玉米',
+        badge: '郑州出发 · 精选',
+        svg: `<svg class="landmark-svg" viewBox="0 0 48 48" fill="none">
+          <path d="M20 10 C20 5 28 5 28 10 L31 42 L17 42 Z" fill="#FFD166" stroke="#423229" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M19 16 H29 M18.5 22 H29.5 M18 28 H30 M17.5 34 H30.5" stroke="#C46A28" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="24" y1="8" x2="24" y2="42" stroke="#C46A28" stroke-width="1.6"/>
+          <path d="M8 42 Q24 39 40 42" stroke="#5AC4DE" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="10" y1="44" x2="38" y2="44" stroke="#423229" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`,
+        destinations: [
+          { dest: '开封', subtitle: '一朝步入清明上河', transport: '城铁 35分钟 / 自驾 1h', vibe: '宋韵夜市', spot: '清明上河园 + 万岁山武侠城 + 鼓楼夜市', food: '灌汤小笼包、炒凉粉、杏仁茶', note: '半小时直达大宋东京，白天看实景演艺晚上逛鼓楼夜市。' },
+          { dest: '洛阳·老君山', subtitle: '远赴人间惊鸿宴', transport: '高铁 40分钟 / 自驾 2.5h', vibe: '仙山云海', spot: '老君山金顶亮灯 + 十里画屏', food: '洛阳水席、浆面条、胡辣汤', note: '等傍晚金顶亮灯的一瞬，满山云雾像走进仙侠剧里。' },
+          { dest: '焦作·云台山', subtitle: '红石峡丹崖碧水', transport: '高铁 35分钟 / 自驾 1.5h', vibe: '山水峡谷', spot: '红石峡 + 潭瀑峡 + 茱萸峰', food: '武陟油茶、闹汤驴肉、铁棍山药', note: '高铁半小时直达北方最精致的红岩峡谷，溪水绿得像翡翠。' },
+          { dest: '登封·嵩山', subtitle: '中岳嵩山与少林', transport: '自驾 1.2h', vibe: '功夫名山', spot: '少林寺塔林 + 三皇寨悬空栈道 + 嵩阳书院', food: '登封焦盖烧饼、素斋、烩面', note: '走一趟震撼的三皇寨绝壁栈道，感受中岳嵩山的雄浑。' },
+          { dest: '安阳·林州太行', subtitle: '挂壁公路与大峡谷', transport: '高铁 1h / 自驾 2.5h', vibe: '太行壮景', spot: '太行大峡谷 + 桃花谷 + 殷墟博物馆', food: '安阳扁粉菜、道口烧鸡、皮渣', note: '太行绝壁配殷墟青铜文明，自然与历史双倍震撼。' }
+        ]
+      }
+    ];
+
+    /* ============================================================
+     * 2. Web Audio API 实时拆盲盒音效引擎
+     * ============================================================ */
+    let soundOn = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!soundOn) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playCityClick() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(560, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.065);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.075);
+    }
+
+    function playTearTick(progress) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const dur = 0.055;
+      const bufSize = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        const env = Math.pow(1 - i / bufSize, 1.5);
+        data[i] = (Math.random() * 2 - 1) * env;
+      }
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1400 + progress * 1500, now);
+      filter.Q.setValueAtTime(1.8, now);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.005, now + dur);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+    }
+
+    function playUnboxCelebration() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      const popOsc = ctx.createOscillator();
+      const popGain = ctx.createGain();
+      popOsc.type = 'sine';
+      popOsc.frequency.setValueAtTime(170, now);
+      popOsc.frequency.exponentialRampToValueAtTime(540, now + 0.09);
+      popGain.gain.setValueAtTime(0.32, now);
+      popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      popOsc.connect(popGain);
+      popGain.connect(ctx.destination);
+      popOsc.start(now);
+      popOsc.stop(now + 0.15);
+
+      playTearTick(1.0);
+
+      const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
+      notes.forEach((freq, idx) => {
+        const t = now + 0.08 + idx * 0.065;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.18, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.45);
+      });
+    }
+
+    /* ============================================================
+     * 3. 城市单选渲染 + 盒面云朵标签与地标贴纸同步更新
+     * ============================================================ */
+    const urlCity = new URLSearchParams(window.location.search).get('city');
+    let selectedCityId = CITIES.some(c => c.id === urlCity) ? urlCity : 'shanghai';
+    let lastDestIndexByCity = {};
+
+    const cityGrid = document.getElementById('cityGrid');
+    const cityReadout = document.getElementById('cityReadout');
+    const boxCloudBadge = document.getElementById('boxCloudBadge');
+    const boxLandmarkSticker = document.getElementById('boxLandmarkSticker');
+
+    function renderCities() {
+      cityGrid.innerHTML = CITIES.map(c => `
+        <button class="city-card ${c.id === selectedCityId ? 'active' : ''}" type="button" data-id="${c.id}" aria-pressed="${c.id === selectedCityId}">
+          ${c.svg}
+          <span class="city-name">${c.name}</span>
+          <span class="city-landmark-sub">${c.landmark}</span>
+        </button>
+      `).join('');
+
+      cityGrid.querySelectorAll('.city-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          if (id === selectedCityId) return;
+          selectedCityId = id;
+          playCityClick();
+          renderCities();
+          updateBoxCityLabel();
+        });
+      });
+    }
+
+    function updateBoxCityLabel() {
+      const city = CITIES.find(c => c.id === selectedCityId);
+      cityReadout.textContent = `当前：${city.name} · ${city.landmark}`;
+      boxCloudBadge.textContent = city.badge;
+      boxLandmarkSticker.innerHTML = city.svg;
+
+      boxCloudBadge.classList.remove('bump');
+      boxLandmarkSticker.classList.remove('bump');
+      void boxCloudBadge.offsetWidth;
+      boxCloudBadge.classList.add('bump');
+      boxLandmarkSticker.classList.add('bump');
+    }
+
+    /* ============================================================
+     * 4. 沿顶盖锯齿条「从下到上」撕开 + 左右双盖瓣对开交互
+     * ============================================================ */
+    const blindboxArea = document.getElementById('blindboxArea');
+    const boxRig = document.getElementById('boxRig');
+    const flapLeft = document.getElementById('flapLeft');
+    const flapRight = document.getElementById('flapRight');
+    const innerGlow = document.getElementById('innerGlow');
+    const zipperClipRect = document.getElementById('zipperClipRect');
+    const tornSlotClipRect = document.getElementById('tornSlotClipRect');
+    const peelCurl = document.getElementById('peelCurl');
+
+    const progressFill = document.getElementById('progressFill');
+    const progressPill = document.getElementById('progressPill');
+    const swipeGuide = document.getElementById('swipeGuide');
+    const fxLayer = document.getElementById('fxLayer');
+
+    let isDragging = false;
+    let isOpened = false;
+    let startY = 0;
+    let startTime = 0;
+    let currentProgress = 0;
+    let lastSoundStep = 0;
+    const DRAG_DISTANCE = 135; // 向上滑动撕开距离
+
+    function applyProgress(p) {
+      const clamped = Math.max(0, Math.min(1, p));
+      currentProgress = clamped;
+      blindboxArea.setAttribute('aria-valuenow', String(Math.round(clamped * 100)));
+
+      // 进度条
+      progressFill.style.width = `${clamped * 100}%`;
+
+      // 局部坐标沿中缝精确剥离（y=0 底前缘 -> y=-58 后顶缘）
+      const tearY = -clamped * 58;
+      if (clamped <= 0.005) {
+        zipperClipRect.setAttribute('height', '74');
+        tornSlotClipRect.setAttribute('y', '0');
+        tornSlotClipRect.setAttribute('height', '0');
+      } else {
+        zipperClipRect.setAttribute('height', String(Math.max(0, 60 + tearY)));
+        tornSlotClipRect.setAttribute('y', String(tearY));
+        tornSlotClipRect.setAttribute('height', String(Math.max(0, -tearY + 1)));
+      }
+
+      // 实时卷曲纸带：拖动过程中跟随撕裂线平滑卷起
+      if (clamped > 0.02 && clamped < 0.97) {
+        const curlScale = 0.72 + Math.sin(clamped * Math.PI) * 0.45;
+        peelCurl.setAttribute('opacity', '1');
+        peelCurl.setAttribute('transform', `translate(0, ${tearY.toFixed(2)}) scale(1, ${curlScale.toFixed(2)})`);
+      } else {
+        peelCurl.setAttribute('opacity', '0');
+      }
+
+
+
+      // 左右双瓣顶盖沿各自外缘缓缓向两侧翻开 + 盒内暖金光芒溢出
+      flapLeft.style.transform = `translate(${-clamped * 12}px, ${-clamped * 8}px) rotate(${-clamped * 26}deg)`;
+      flapRight.style.transform = `translate(${clamped * 12}px, ${-clamped * 8}px) rotate(${clamped * 24}deg)`;
+
+      innerGlow.style.opacity = String(Math.min(1, clamped * 1.3));
+      innerGlow.style.transform = `scale(${0.6 + clamped * 0.58})`;
+
+      // 盒身轻微张力晃动
+      const jitter = clamped > 0.12 ? Math.sin(clamped * 44) * (1.8 * clamped) : 0;
+      boxRig.style.transform = `rotate(${jitter}deg) scale(${1 + clamped * 0.025}, ${1 - clamped * 0.02})`;
+    }
+
+    function spawnPaperScrap(progress) {
+      const rect = blindboxArea.getBoundingClientRect();
+      const frameRect = document.querySelector('.phone-frame').getBoundingClientRect();
+      const baseX = rect.left - frameRect.left + 124 + progress * 40;
+      const baseY = rect.top - frameRect.top + 88 - progress * 42;
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.left = `${baseX}px`;
+      el.style.top = `${baseY}px`;
+      el.style.width = `${6 + Math.random() * 5}px`;
+      el.style.height = `${5 + Math.random() * 4}px`;
+      el.style.background = Math.random() > 0.5 ? '#FFDFB8' : '#FEE192';
+      el.style.setProperty('--dx', `${(Math.random() - 0.5) * 68}px`);
+      el.style.setProperty('--dy', `${-16 - Math.random() * 44}px`);
+      el.style.setProperty('--rot', `${(Math.random() - 0.5) * 320}deg`);
+      el.style.setProperty('--dur', '460ms');
+      fxLayer.appendChild(el);
+      setTimeout(() => el.remove(), 500);
+    }
+
+    function spawnBurstConfetti() {
+      const colors = ['#FEE192', '#FF7350', '#8ED4C4', '#BCE5F9', '#E64B4B', '#FFFFFF'];
+      const frameRect = document.querySelector('.phone-frame').getBoundingClientRect();
+      const rect = blindboxArea.getBoundingClientRect();
+      const cx = rect.left - frameRect.left + rect.width / 2;
+      const cy = rect.top - frameRect.top + 82;
+
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.25;
+        const dist = 75 + Math.random() * 125;
+        el.style.left = `${cx}px`;
+        el.style.top = `${cy}px`;
+        el.style.width = `${8 + Math.random() * 7}px`;
+        el.style.height = `${8 + Math.random() * 7}px`;
+        el.style.borderRadius = i % 2 === 0 ? '50%' : '3px';
+        el.style.background = colors[i % colors.length];
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 36}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 540}deg`);
+        el.style.setProperty('--dur', `${760 + Math.random() * 340}ms`);
+        fxLayer.appendChild(el);
+        setTimeout(() => el.remove(), 1150);
+      }
+    }
+
+    function triggerUnbox() {
+      if (isOpened) return;
+      isOpened = true;
+      isDragging = false;
+      boxRig.classList.remove('dragging');
+      applyProgress(1);
+
+      // 左右双瓣顶盖彻底向两侧大角度掀开！
+      flapLeft.style.transform = 'translate(-28px, -18px) rotate(-58deg)';
+      flapRight.style.transform = 'translate(28px, -16px) rotate(54deg)';
+
+      zipperClipRect.setAttribute('height', '0');
+      tornSlotClipRect.setAttribute('y', '-58');
+      tornSlotClipRect.setAttribute('height', '60');
+      peelCurl.setAttribute('opacity', '0');
+
+      blindboxArea.classList.add('opened');
+      boxRig.classList.add('pop-open');
+      swipeGuide.classList.add('hidden');
+      progressPill.classList.add('hidden');
+
+      playUnboxCelebration();
+      spawnBurstConfetti();
+
+      setTimeout(showRevealCard, 430);
+    }
+
+    function onDragStart(clientY) {
+      if (isOpened) return;
+      getAudioCtx();
+      isDragging = true;
+      startY = clientY;
+      startTime = performance.now();
+      lastSoundStep = Math.floor(currentProgress * 16);
+      boxRig.classList.add('dragging');
+    }
+
+    function onDragMove(clientY) {
+      if (!isDragging || isOpened) return;
+      // 从下向上滑动：startY - clientY 为正
+      const dy = startY - clientY;
+      const p = Math.max(0, Math.min(1, dy / DRAG_DISTANCE));
+      applyProgress(p);
+
+      const step = Math.floor(p * 16);
+      if (step > lastSoundStep) {
+        lastSoundStep = step;
+        playTearTick(p);
+        spawnPaperScrap(p);
+      }
+
+      if (p >= 0.96) {
+        triggerUnbox();
+      }
+    }
+
+    function onDragEnd(clientY) {
+      if (!isDragging || isOpened) return;
+      isDragging = false;
+      boxRig.classList.remove('dragging');
+
+      const dy = startY - clientY;
+      const elapsed = Math.max(1, performance.now() - startTime);
+      const velocity = dy / elapsed;
+
+      // 向上撕过 60% 或快速向上一划即掀开双盖！
+      if (currentProgress >= 0.60 || (currentProgress >= 0.28 && velocity > 0.45)) {
+        triggerUnbox();
+      } else {
+        applyProgress(0);
+      }
+    }
+
+    blindboxArea.addEventListener('pointerdown', (e) => {
+      blindboxArea.setPointerCapture(e.pointerId);
+      onDragStart(e.clientY);
+    });
+    blindboxArea.addEventListener('pointermove', (e) => {
+      onDragMove(e.clientY);
+    });
+    blindboxArea.addEventListener('pointerup', (e) => {
+      onDragEnd(e.clientY);
+    });
+    blindboxArea.addEventListener('pointercancel', (e) => {
+      onDragEnd(e.clientY);
+    });
+
+    /* ============================================================
+     * 5. 揭晓目的地结果卡片 & 重置盲盒
+     * ============================================================ */
+    const revealOverlay = document.getElementById('revealOverlay');
+    const revealFlipper = document.getElementById('revealFlipper');
+    /* 从 cities_data.js 同步全部 7 大出发城市 × 30 个目的地（共 210 城） */
+    if (window.WEEKEND_CITY_DB) {
+      CITIES.forEach(c => {
+        const entry = window.WEEKEND_CITY_DB[c.id];
+        if (entry && Array.isArray(entry.destinations) && entry.destinations.length > 0) {
+          c.destinations = entry.destinations;
+          c.badge = `${c.name}出发 · ${entry.destinations.length}城`;
+        }
+      });
+    }
+
+    const flipCardBtn = document.getElementById('flipCardBtn');
+    const zenLandmarkFrame = document.getElementById('zenLandmarkFrame');
+    const zenTitle = document.getElementById('zenTitle');
+    const zenFreq = document.getElementById('zenFreq');
+    const zenQuote = document.getElementById('zenQuote');
+    const zenGoLink = document.getElementById('zenGoLink');
+    const revealRoute = document.getElementById('revealRoute');
+    const revealDest = document.getElementById('revealDest');
+    const revealTags = document.getElementById('revealTags');
+    const revealInfo = document.getElementById('revealInfo');
+    const detailLink = document.getElementById('detailLink');
+
+    /* 36 座盲盒城市的禅意城市密语（你与该城市的能量联系）+ 专属地标配图 */
+    const ZEN_SECRETS = {
+      '苏州': { tag: '润物归静', freq: '水木清宁 · 慢息疗愈', img: '../assets/landmarks/lm_suzhou.png', quote: '此刻你心里藏着一丝未落定的微澜，而苏州的粉墙黛瓦与摇橹水声正与你同频。不必急着寻找答案，走进一扇月亮门，让慢下来的水汽替你把心绪轻轻熨平。' },
+      '莫干山·德清': { tag: '竹风归寂', freq: '林木生息 · 深层充能', img: '../assets/landmarks/lm_moganshan.png', quote: '你近来消耗了太多向外的力气，莫干山万顷竹海正把一股清冽的木系能量向你递来。听一整晚风过竹梢，什么也不必证明，空出来的心自然会重新长出枝芽。' },
+      '杭州': { tag: '湖镜照心', freq: '山水涵养 · 澄明回响', img: '../assets/landmarks/lm_hangzhou.png', quote: '西湖是一面不言不语的宽阔镜子，恰好接住你最近所有的奔忙。在茶山雾气与暮色钟声之间，你与杭州的能量悄然相扣：心静一寸，世界便宽一尺。' },
+      '丽水·松阳': { tag: '古村听光', freq: '厚土沉潜 · 返璞归真', img: '../assets/landmarks/lm_songyang.png', quote: '松阳的夯土老墙晒透了几百年的日光，正呼应着你内心深处对安稳的渴望。坐在悬崖书局看云雾漫过梯田，你会发现：慢到极致，时间反而站到了你这一边。' },
+      '扬州': { tag: '慢水养心', freq: '温润绵长 · 元气归拢', img: '../assets/landmarks/lm_yangzhou.png', quote: '这一程，运河的慢水正替你卸下肩头的急躁。早茶的一缕热气与暮色里的汤池，会悄悄把你散落的元气重新聚拢——此刻你与扬州同频：不追赶风，只等风来。' },
+      '舟山·东极岛': { tag: '海天初醒', freq: '蔚蓝开阔 · 破旧迎新', img: '../assets/landmarks/lm_dongjidao.png', quote: '当思绪开始打结，大海便会发出邀请。东极岛第一缕海面日出正与你的蜕变期共振：把多余的杂念交给咸湿海风，迎着光站一会儿，前方自会海阔天空。' },
+      '秦皇岛·阿那亚': { tag: '独处生光', freq: '海风澄澈 · 灵魂留白', quote: '你需要一段不被打扰的留白，阿那亚的礼堂与潮汐恰好为你留了一扇窗。在海声里与自己安静并肩，那些悬而未决的念头，会在日出时分自然松开。' },
+      '天津': { tag: '松弛生喜', freq: '烟火自在 · 轻盈解忧', quote: '紧绷太久的人，最需要天津骨子里的松弛感来中和。海河晚风与满堂笑声正为你打开一扇轻盈的门：事事不必太用力，笑着走，路反而更顺。' },
+      '承德·金山岭': { tag: '登高见远', freq: '山脊宏阔 · 格局舒展', quote: '眼前的琐碎让你略感局促，金山岭绵延的群山正借你一双更高的眼睛。立于云海与古砖之上，风吹过耳畔时，你会听见内心重新升起的笃定。' },
+      '大同': { tag: '千年定力', freq: '石窟沉静 · 厚积薄发', quote: '云冈千年不语的微笑，正与你内在沉稳的底色产生共振。不必被外界的喧嚣催促，像大同一棵守过风霜的古木，按自己的时节慢慢绽放就好。' },
+      '古北水镇': { tag: '灯火温心', freq: '暖泉安神 · 柔和收束', quote: '奔波之后，灵魂渴望一盏近在咫尺的暖灯。司马台脚下的灯笼与热泉正回应你的疲惫：这一晚只管卸甲安眠，把温柔重新还给自己。' },
+      '惠州·双月湾': { tag: '潮起舒怀', freq: '碧波流转 · 释放滞气', quote: '双月湾一静一动的两片海，像极了你内心平衡的密码。站在礁石边听浪拍岸，让每一次退潮带走积压的倦意，每一次涨潮为你蓄满新的勇气。' },
+      '香港·西贡/长洲': { tag: '渡海轻行', freq: '离岛随性 · 切换频率', quote: '当日常陷入重复，一趟短途渡轮便是绝佳的结界。长洲岛的慢风与市井茶香正在为你刷新磁场：换一片海看日落，归来时已是轻装上阵的自己。' },
+      '顺德': { tag: '烟火安身', freq: '丰盈滋养 · 踏实欢喜', quote: '身安则心安，顺德一碗温润的双皮奶与人间至味，正精准疗愈你近来的内耗。好好吃一顿饭、认真感受舌尖的甜，幸福原本就藏在最朴素的当下。' },
+      '汕尾·红海湾': { tag: '风过无痕', freq: '旷野海风 · 拂尘明心', quote: '红海湾转动的风车与废墟古堡，带着一种不被定义的自由能量。你正处在需要松绑的节点，去吹一场毫无遮拦的海风，让所有过时的执念随风而散。' },
+      '清远·英西峰林': { tag: '青峰入怀', freq: '田园生机 · 舒展筋骨', quote: '钢筋森林呆久了，山野便会召唤你。英西峰林的稻浪与群峰正把大地的绿意传给你：深吸一口泥土与青草的清香，你的节奏正在与自然重新对齐。' },
+      '珠海·外伶仃岛': { tag: '澄海洗心', freq: '玻璃清波 · 纯粹归零', quote: '外伶仃岛清澈见底的海水，正映照着你渴望回归纯粹的心境。沿着海岸栈道走一段无人催促的路，烦恼会在蔚蓝里被温柔稀释。' },
+      '开平·碉楼古村': { tag: '岁月生香', freq: '旧物沉淀 · 从容不迫', quote: '百年碉楼立于稻田之间，见证过风起云涌却依然安然。此刻它向你传递一份从容的能量：真正值得留下的东西，从来经得起时间慢慢打磨。' },
+      '潮州': { tag: '一茶见心', freq: '工夫慢火 · 细水长流', quote: '潮州的一杯工夫茶，讲究的是不疾不徐、恰到好处。这正是你此刻最需要的频率——把焦急放回壶里温着，用心过好眼前的每一盏茶时光。' },
+      '从化·溪头村': { tag: '山泉润泽', freq: '溪涧清泉 · 柔化疲惫', quote: '山谷里的瀑布与暖泉，是一场专门为你准备的能量净身。把紧绷的思绪泡进温热泉水里，听溪水叮咚，身心会在不知不觉间恢复柔软与通透。' },
+      '桂林·阳朔': { tag: '画中忘机', freq: '山水灵动 · 心无挂碍', quote: '遇龙河上的一叶竹筏，最懂如何让人放下执念。当你顺着青山倒影缓缓漂行，阳朔的灵气会轻轻告诉你：顺流而行，本身就是最省力的智慧。' },
+      '乐山': { tag: '佛光宽怀', freq: '慈悲丰盛 · 乐在当下', quote: '大佛静看三江汇流千年，自有笑纳百川的气度。乐山用宽阔的江风与满城热辣烟火接住你：把心放宽，把胃喂暖，人间值得你尽兴一程。' },
+      '青城山·都江堰': { tag: '问道清心', freq: '幽谷灵气 · 守中致和', quote: '青城幽深，都江堰顺势而为，一静一动皆是顺应天道的智慧。你与这方水土此刻缘分正深：不逆势强求，顺着内心的直觉走，一切自会水到渠成。' },
+      '毕棚沟·理县': { tag: '雪峰明志', freq: '高海拔澄净 · 焕然一新', quote: '雪山的冷冽与彩林的炽热在毕棚沟奇妙共生，正如你内心潜藏的爆发力。去仰望一次纯净的雪顶，清澈的空气会替你重启久违的灵感与热望。' },
+      '峨眉山': { tag: '云海见性', freq: '灵山祥云 · 照见本心', quote: '穿过层层云雾登上金顶的那一刻，你会忽然明白许多事本无须纠结。峨眉的云海与晨钟正为你加持一份清净定力：拨云见日，自有清风明月相随。' },
+      '重庆': { tag: '热浪焕活', freq: '火系炽烈 · 破局重启', quote: '如果你最近觉得生活缺了一点滚烫的火花，山城重庆正带着蓬勃的火系能量向你招手。在九宫格的沸腾与立体夜景里，把沉睡的热情重新点燃吧。' },
+      '华山': { tag: '凌云破障', freq: '险峰锐气 · 突破边界', quote: '华山的峻峭，总在呼唤准备迈出下一步的勇者。当你乘云而上、俯瞰群峰，山风会替你吹散迟疑：你比自己以为的，更有跨越山海的力量。' },
+      '汉中·留坝': { tag: '林深见鹿', freq: '秦岭秘境 · 静谧疗愈', quote: '留坝藏在秦岭温柔的褶皱里，像一处只为有缘人开放的秘密花园。在这里放慢脚步、听松涛看星河，你丢失的松弛感会悄悄回到掌心。' },
+      '宝鸡·太白山': { tag: '云端观照', freq: '天圆地方 · 平衡身心', quote: '一日历四季的太白山，藏着万物轮转的自然节律。走上云端回望来路，你会获得一份难得的抽离与平和：起落皆风景，内心自清明。' },
+      '洛阳': { tag: '盛唐回响', freq: '厚重华彩 · 自信丰盈', quote: '十三朝古都的月色，带着一种雍容笃定的气场。洛阳此刻与你共振的，是「允许自己闪耀」的能量——不必谦卑收敛，像盛放的牡丹一样舒展吧。' },
+      '袁家村·咸阳': { tag: '质朴生暖', freq: '关中厚土 · 烟火踏实', quote: '一碗热腾腾的关中老味，最能安抚漂浮的心。袁家村质朴滚烫的烟火气正为你补足接地气的底气：回归简单，快乐其实触手可及。' },
+      '开封': { tag: '梦华寻趣', freq: '宋韵风雅 · 鲜活自在', quote: '大宋夜市的万盏灯火，藏着千年不熄的生活趣味。开封给你的能量提示是「保留好奇」：像初入画卷的旅人一样，对平凡日子保持一点惊喜感。' },
+      '洛阳·老君山': { tag: '仙山涤尘', freq: '云顶金光 · 清净升华', quote: '远赴人间惊鸿宴，实则是赴一场与高维自我的重逢。当老君山金顶在暮色云雾中亮起，所有俗世尘埃都将退场，只留满心澄澈与欢喜。' },
+      '焦作·云台山': { tag: '丹崖碧水', freq: '刚柔并济 · 疏通心结', quote: '红岩的刚毅与翡翠溪水的柔韧在云台山相拥，恰好映照你此刻的成长课题。听飞瀑击石，让清冽水汽冲刷疲惫，刚柔并济便是最好的状态。' },
+      '登封·嵩山': { tag: '中岳立心', freq: '禅武合一 · 稳若磐石', quote: '天地之中，嵩山自带一股沉静而强大的中正能量。在古刹钟声与悬崖栈道之间，找回内心的定海神针——心若笃定，外境便再难动摇你。' },
+      '安阳·林州太行': { tag: '绝壁生路', freq: '太行筋骨 · 柳暗花明', quote: '太行绝壁上的挂壁公路，是大写加粗的「山重水复疑无路，柳暗花明又一村」。这片雄浑山河正为你注入破局的韧劲：坚持向前，前方自有宽途。' }
+    };
+
+    let isCardFlipped = false;
+    function setCardFlipped(flipped) {
+      isCardFlipped = flipped;
+      revealFlipper.classList.toggle('flipped', flipped);
+      flipCardBtn.textContent = flipped ? '↩ 翻回正面 · 查看行程速览' : '🔮 翻转卡片 · 查看城市密语';
+    }
+    flipCardBtn.addEventListener('click', () => {
+      playCityClick();
+      setCardFlipped(!isCardFlipped);
+    });
+
+    function pickDestination(city) {
+      const list = city.destinations;
+      const last = lastDestIndexByCity[city.id];
+      let idx = Math.floor(Math.random() * list.length);
+      if (list.length > 1 && idx === last) {
+        idx = (idx + 1) % list.length;
+      }
+      lastDestIndexByCity[city.id] = idx;
+      return list[idx];
+    }
+
+    function showRevealCard() {
+      const city = CITIES.find(c => c.id === selectedCityId);
+      const item = pickDestination(city);
+      const destHref = `./city.html?from=${encodeURIComponent(city.id)}&dest=${encodeURIComponent(item.dest)}`;
+
+      setCardFlipped(false);
+
+      revealRoute.textContent = `${city.name}出发 ➔ ${item.dest}`;
+      revealDest.textContent = `${item.dest} · ${item.subtitle}`;
+      revealTags.innerHTML = `
+        ${formatTransportTags(item.transport, 'r-tag transport')}
+        <span class="r-tag">✨ ${item.vibe}</span>
+      `;
+      revealInfo.innerHTML = `
+        <div class="info-row"><span class="info-label">必打卡</span><span>${item.spot}</span></div>
+        <div class="info-row"><span class="info-label">必吃味</span><span>${item.food}</span></div>
+        <div class="info-row"><span class="info-label">种草话</span><span>${item.note}</span></div>
+      `;
+
+      detailLink.textContent = `出发 ${item.dest} →`;
+      detailLink.href = destHref;
+
+      /* 填充背面：卡通/3D 地标配图 + 禅意城市密语 */
+      const ZEN_ALIAS = { '湖州': '莫干山·德清', '丽水松阳': '丽水·松阳', '舟山': '舟山·东极岛' };
+      const zen = ZEN_SECRETS[item.dest] || ZEN_SECRETS[ZEN_ALIAS[item.dest]] || {
+        tag: item.vibe || '顺心而行',
+        freq: `${item.vibe || '山水同频'} · 自在欢喜`,
+        quote: item.zen_secret || `此刻你与${item.dest}正悄然同频。放下手头多余的纷扰，去见一阵未曾谋面的风，心安之处便是归途。`
+      };
+      if (zen.img) {
+        zenLandmarkFrame.innerHTML = `<img src="${zen.img}" alt="${item.dest}立体地标" />`;
+      } else {
+        zenLandmarkFrame.innerHTML = city.svg;
+      }
+      zenTitle.textContent = `${item.dest} · ${zen.tag}`;
+      zenFreq.textContent = `能量频率：${zen.freq}`;
+      zenQuote.textContent = `「${zen.quote}」`;
+      zenGoLink.textContent = `带着密语出发 ${item.dest} →`;
+      zenGoLink.href = destHref;
+
+      revealOverlay.classList.add('show');
+    }
+
+    function resetBlindbox() {
+      playCityClick();
+      setCardFlipped(false);
+      revealOverlay.classList.remove('show');
+      isOpened = false;
+      currentProgress = 0;
+      blindboxArea.classList.remove('opened');
+      boxRig.classList.remove('pop-open');
+      boxRig.style.transform = '';
+      flapLeft.style.transform = '';
+      flapRight.style.transform = '';
+
+      zipperClipRect.setAttribute('height', '74');
+      tornSlotClipRect.setAttribute('y', '0');
+      tornSlotClipRect.setAttribute('height', '0');
+      peelCurl.setAttribute('opacity', '0');
+      swipeGuide.classList.remove('hidden');
+      progressPill.classList.remove('hidden');
+      applyProgress(0);
+    }
+
+    document.getElementById('againBtn').addEventListener('click', resetBlindbox);
+    revealOverlay.addEventListener('click', (e) => {
+      if (e.target === revealOverlay) resetBlindbox();
+    });
+
+    const soundToggle = document.getElementById('soundToggle');
+    soundToggle.addEventListener('click', () => {
+      soundOn = !soundOn;
+      soundToggle.textContent = soundOn ? '🔊 音效开' : '🔇 已静音';
+      if (soundOn) playCityClick();
+    });
+
+    renderCities();
+    updateBoxCityLabel();
+  </script>
+</body>
+</html>

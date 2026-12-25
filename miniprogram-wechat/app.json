@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/index/index",
+    "pages/explore/explore",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "沪上周末盲盒",
+    "navigationBarBackgroundColor": "#F4F6F9",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F6F9",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#64748B",
+    "selectedColor": "#1B3B8C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "抽盲盒"
+      },
+      {
+        "pagePath": "pages/explore/explore",
+        "text": "30城图鉴"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

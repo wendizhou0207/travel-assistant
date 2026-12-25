@@ -1,0 +1,141 @@
+{
+  "folder": "04_嘉兴",
+  "id": "jiaxing",
+  "city": "嘉兴（乌镇·濮院·西塘）",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 1.5-2.0 小时",
+  "distance_km": 115,
+  "blindbox_slogan": "距离最近的江南水乡盲盒：夜游乌镇、打卡新晋宋韵濮院，顺路炫肉粽羊肉面",
+  "tags": [
+    "水乡夜游",
+    "宋韵网红",
+    "艺术美术馆",
+    "古镇慢旅",
+    "碳水天堂"
+  ],
+  "best_seasons": [
+    "四季皆宜（秋季银杏与冬季羊肉季尤佳）"
+  ],
+  "budget_per_person_cny": "500-950",
+  "attractions": [
+    {
+      "name": "乌镇西栅",
+      "category": "人文经典 / 水乡夜游",
+      "highlights": "江南水乡管理与夜景的天花板，白墙黛瓦、染坊蓝印花布、水上集市与灯火摇橹船氛围拉满。",
+      "photo_spot_tip": "蓝印花布草木本色染坊、白莲塔夜景、清晨未开园前（住景区内可享）的无人水巷。",
+      "ticket_info": "西栅门票150元，东西栅联票190元。",
+      "photo": "photos/01_乌镇西栅.jpg"
+    },
+    {
+      "name": "木心美术馆 & 濮院时尚古镇",
+      "category": "网红打卡 / 艺术宋韵",
+      "highlights": "乌镇西栅内的木心美术馆建筑极简克制；车程20分钟外的濮院时尚古镇是近年爆火新晋打卡地，漱芳禅园水雾仙境与福善寺千年银杏美出圈。",
+      "photo_spot_tip": "木心美术馆阶梯图书馆与水上倒影；濮院漱芳禅园喷雾时刻、北更楼俯瞰全景。",
+      "ticket_info": "木心美术馆20元（需在西栅内，周一闭馆）；濮院古镇门票约120元（常有优惠活动）。",
+      "photo": "photos/02_木心美术馆乌镇水乡.jpg"
+    },
+    {
+      "name": "西塘古镇",
+      "category": "人文水乡 / 汉服打卡",
+      "highlights": "拥有绵延数公里的临河烟雨长廊，雨天不打伞也能慢逛，傍晚红灯笼映水极具江南风情。",
+      "photo_spot_tip": "永宁桥俯拍烟雨长廊、送子来凤桥与石皮弄。",
+      "ticket_info": "门票95元（部分时段/早晚免票政策以景区公告为准）。",
+      "photo": "photos/03_西塘古镇.jpg"
+    },
+    {
+      "name": "嘉兴南湖 & 月河历史街区",
+      "category": "人文历史 / 老城烟火",
+      "highlights": "嘉兴市区老街月河保留完整水乡格局与粽子文化博物馆，逛完顺路去南湖湖心岛漫步。",
+      "photo_spot_tip": "月河花鸟市场、古桥河道夜景与南湖烟雨楼。",
+      "ticket_info": "月河街区与南湖陆域免费（登湖心岛需船票约20元）。",
+      "photo": "photos/04_南湖.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "嘉兴鲜肉粽（蛋黄肉粽）",
+      "flavor_tags": [
+        "江南招牌",
+        "糯香流油"
+      ],
+      "description": "肥瘦相间的腌制五花肉在高温焖煮中融化渗入糯米，咸香扑鼻，配一碗老鸭粉丝汤绝配。",
+      "where_to_eat": "真真老老、五芳斋总店、月河街区手工粽铺",
+      "photo": "photos/05_美食_嘉兴肉粽.jpg"
+    },
+    {
+      "name": "桐乡红烧羊肉面 & 桐乡煲",
+      "flavor_tags": [
+        "冬日必吃",
+        "酥烂浓香"
+      ],
+      "description": "桐乡湖羊肉大锅柴火慢焖至酥而不膻，盖在细面上热气腾腾；黑鱼煲、明虾煲也是本地夜宵王牌。",
+      "where_to_eat": "桐乡咬强羊肉面、阿能面、三珍斋酱鸭、海宁/桐乡老牌煲店",
+      "photo": "photos/06_美食_红烧羊肉面.jpg"
+    },
+    {
+      "name": "定胜糕 & 萝卜丝饼 & 姑嫂饼",
+      "flavor_tags": [
+        "古镇小吃",
+        "边逛边吃"
+      ],
+      "description": "乌镇与濮院街巷现蒸定胜糕松软微甜，滋啦冒油的萝卜丝饼外酥内鲜。",
+      "where_to_eat": "乌镇西栅大街、濮院四湾街",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 中午桐乡吃一碗红烧羊肉面 → 下午逛乌镇西栅 & 木心美术馆 → 宿西栅看绝美夜景",
+    "day2": "清晨感受无人水乡 → 驱车20分钟逛濮院时尚古镇（拍漱芳禅园/福善寺）→ 买嘉兴肉粽与酱鸭返沪"
+  },
+  "driving_tips": "上海走沪昆高速直达，路况极佳且车程短，非常适合临时起意的盲盒出行；古镇均配有大型地上/地下停车场。",
+  "photos": [
+    {
+      "file": "photos/01_乌镇西栅.jpg",
+      "source_title": "File:1 wuzhen aerial 2023.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_木心美术馆乌镇水乡.jpg",
+      "source_title": "File:Mu Xin Art Museum Wuzhen.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_西塘古镇.jpg",
+      "source_title": "File:1 xitang zhejiang 2023.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_南湖.jpg",
+      "source_title": "File:Zhejiang Jiaxing Nanhu - Daqiao - Zujiadou IMG 8606.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_嘉兴肉粽.jpg",
+      "source_title": "File:Collections in Jiaxing Zongzi Culture Museum 01 2013-11.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_红烧羊肉面.jpg",
+      "source_title": "File:20240205 Set-meal served at Songhelou.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "tier": "热门经典",
+  "transport_modes": [
+    "自驾",
+    "高铁"
+  ],
+  "recommended_mode": "自驾/高铁皆宜",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海南站"
+    ],
+    "arrival_station": "桐乡站 / 嘉善南站 / 嘉兴南站",
+    "duration": "约 30-45 分钟",
+    "second_class_price_cny": "约 38-55 元",
+    "local_transit_tip": "高铁至桐乡站打车25分钟即达乌镇/濮院，至嘉善南站打车25分钟达西塘；串联多个古镇自驾更灵活。"
+  }
+}

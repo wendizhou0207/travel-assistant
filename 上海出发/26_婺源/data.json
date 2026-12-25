@@ -1,0 +1,131 @@
+{
+  "folder": "26_婺源",
+  "id": "wuyuan",
+  "tier": "长线秘境",
+  "city": "婺源（篁岭晒秋·婺女洲·江岭梯田）",
+  "province": "江西",
+  "origin": "上海",
+  "drive_time": "约 5.0 小时",
+  "distance_km": 460,
+  "blindbox_slogan": "中国最美乡村盲盒：悬崖古村篁岭晒秋、万亩梯田花海，晚上看婺女洲漫天打铁花",
+  "tags": [
+    "中国最美乡村",
+    "悬崖晒秋",
+    "万亩油菜花",
+    "打铁花夜景",
+    "徽派秘境"
+  ],
+  "best_seasons": [
+    "春季(3月中旬-4月上旬油菜花)",
+    "秋季(9-11月篁岭晒秋与红枫)"
+  ],
+  "budget_per_person_cny": "900-1500",
+  "attractions": [
+    {
+      "name": "篁岭古村（悬崖晒秋）",
+      "category": "网红天花板 / 徽派古村",
+      "highlights": "挂在山崖上的500年徽派古村，家家户户木窗伸出竹晒匾晾晒红辣椒、金玉米、皇菊，四季皆有“晒秋”景观与梯田花海。",
+      "photo_spot_tip": "爱国墙、晒工坊三楼观景台、摄影吧俯瞰层叠马头墙与五彩晒匾。",
+      "ticket_info": "门票+往返索道约145元（住景区内晒秋美宿体验清晨无人古村最佳）。",
+      "photo": "photos/01_篁岭晒秋.jpg"
+    },
+    {
+      "name": "婺女洲度假区（打铁花夜景）",
+      "category": "网红夜游 / 徽韵仙境",
+      "highlights": "以婺女飞天传说打造的徽派水乡夜景度假区，夜晚抱玉塔灯光秀、非遗打铁花与水上烟花秀美到失语。",
+      "photo_spot_tip": "金阁水中倒影、晚间非遗打铁花演出、摇橹船夜游。",
+      "ticket_info": "门票约110元（夜场约60-80元）。",
+      "photo": "photos/04_徽派马头墙古村.jpg"
+    },
+    {
+      "name": "江岭梯田 & 思溪延村",
+      "category": "自然奇观 / 乡村花海",
+      "highlights": "中国四大油菜花海之一，十万亩梯田从山顶铺向山谷；思溪延村则是《聊斋》取景地，徽商古宅幽静雅致。",
+      "photo_spot_tip": "江岭1号观景台清晨云雾梯田日出。",
+      "ticket_info": "婺源通票（含江岭/思溪延村/李坑/彩虹桥等）约180元（5日有效）。",
+      "photo": "photos/02_婺源梯田古村.jpg"
+    },
+    {
+      "name": "彩虹桥（800年宋代廊桥）",
+      "category": "人文经典 / 古桥水车",
+      "highlights": "中国最美古廊桥之一，桥下清溪石墩与古老水车相映，青山绿水极具田园诗意。",
+      "photo_spot_tip": "溪边石墩步汀拍彩虹桥全貌与水中倒影。",
+      "ticket_info": "含在婺源通票内（单买约60元）。",
+      "photo": "photos/03_彩虹桥水车古韵.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "婺源粉蒸肉 & 糊豆腐",
+      "flavor_tags": [
+        "赣徽融合",
+        "软糯鲜辣"
+      ],
+      "description": "五花肉裹炒香米粉配芋头/南瓜蒸至油润不腻；细切嫩豆腐配虾米香菇肉末勾芡的糊豆腐鲜香烫口。",
+      "where_to_eat": "篁岭天街食府、婺源县城口碑赣菜馆（如赋春猪脚馆、老牌徽菜馆）",
+      "photo": "photos/05_美食_婺源粉蒸肉.jpg"
+    },
+    {
+      "name": "荷包红鲤鱼 & 婺源汽糕 & 清明粿",
+      "flavor_tags": [
+        "地方特产",
+        "街头小吃"
+      ],
+      "description": "红亮饱满的婺源特产荷包红鲤鱼清蒸或红烧皆鲜嫩；米浆发酵蒸制的汽糕松软微辣是当地招牌早餐。",
+      "where_to_eat": "县城老街早点铺、各古村农家乐",
+      "photo": "photos/06_美食_荷包红鲤鱼.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "周五晚出发宿婺源县城 → 周六全天游篁岭古村（上午拍晒秋与梯田、下午喝山顶咖啡）→ 晚上冲婺女洲看震撼打铁花与金阁夜景",
+    "day2": "上午自驾逛彩虹桥 + 思溪延村（春季必冲江岭万亩梯田）→ 吃粉蒸肉与糊豆腐午餐 → 下午返沪"
+  },
+  "driving_tips": "沪昆高速转德婺高速约5小时，适合周五晚出发或小长假；春季3月下旬油菜花旺季务必提前预订篁岭门票与住宿。",
+  "photos": [
+    {
+      "file": "photos/01_篁岭晒秋.jpg",
+      "source_title": "File:Huangling_Village.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_婺源梯田古村.jpg",
+      "source_title": "File:Wuyuan_huangling_scenery.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_彩虹桥水车古韵.jpg",
+      "source_title": "File:Old Waterwheel- Rainbow Bridge - panoramio.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_徽派马头墙古村.jpg",
+      "source_title": "File:Yixian_Hongcun_2016.09.09_17-27-03.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_婺源粉蒸肉.jpg",
+      "source_title": "File:粉蒸肉.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_荷包红鲤鱼.jpg",
+      "source_title": "File:Squirrel fish.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "婺源站",
+    "duration": "约 3.0-3.5 小时",
+    "second_class_price_cny": "约 210-250 元",
+    "local_transit_tip": "婺源站出站有景区直通车/网约车直达篁岭与婺女洲，旺季坐高铁还能避开高速与景区进山大堵车。"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "folder": "13_溧阳",
+  "id": "liyang",
+  "tier": "小众宝藏",
+  "city": "溧阳（1号公路·南山竹海·天目湖）",
+  "province": "江苏",
+  "origin": "上海",
+  "drive_time": "约 2.5 小时",
+  "distance_km": 225,
+  "blindbox_slogan": "驰骋彩虹1号公路，白天去竹海看大熊猫、晚上泡山野温泉喝奶白砂锅鱼头汤",
+  "tags": [
+    "网红彩虹公路",
+    "竹海熊猫",
+    "山野温泉",
+    "亲子友好",
+    "鱼头天花板"
+  ],
+  "best_seasons": [
+    "四季皆宜（春夏竹海避暑、秋冬泡温泉喝鱼头汤）"
+  ],
+  "budget_per_person_cny": "700-1300",
+  "attractions": [
+    {
+      "name": "溧阳1号公路（神女湖驿站 / 爱情的套路）",
+      "category": "网红打卡 / 最美自驾路",
+      "highlights": "全长365公里的红黄蓝三色彩虹沥青公路，串联茶园、水库、山丘与民宿村落，被誉为“江苏最美自驾公路”。",
+      "photo_spot_tip": "神女湖彩虹波浪坡道、瓦屋山“爱情的套路”心形路标、别桥原乡霍比特人小屋。",
+      "ticket_info": "全程免费开放。",
+      "photo": "photos/03_静湖与一号公路.jpg"
+    },
+    {
+      "name": "南山竹海 & 熊猫馆（鸡鸣村）",
+      "category": "自然风光 / 网红萌宠",
+      "highlights": "3.5万亩连绵竹海，坐小火车穿林而过、乘地面缆车上山看两只大熊猫“华丽”“星安”，还能在吴越第一峰一脚跨苏浙皖三省。",
+      "photo_spot_tip": "静湖竹筏倒影、复古小火车穿梭竹林隧道、山顶大熊猫啃竹子。",
+      "ticket_info": "门票约90元（小火车、缆车按需另购）。",
+      "photo": "photos/02_南山竹海.jpg"
+    },
+    {
+      "name": "天目湖山水园 & 御水温泉 / 美岕山野温泉",
+      "category": "度假疗愈 / 湖景温泉",
+      "highlights": "湖水澄澈、群岛星罗，适合乘船游湖；秋冬必体验竹海怀抱中的露天竹尖温泉，边看山景边泡汤。",
+      "photo_spot_tip": "天目湖龙兴岛木栈道、山顶无边温泉池日落。",
+      "ticket_info": "天目湖山水园约120元；御水温泉门票约200元左右。",
+      "photo": "photos/01_天目湖.jpg"
+    },
+    {
+      "name": "南山竹海大熊猫馆（延伸萌宠打卡）",
+      "category": "亲子/网红打卡",
+      "highlights": "不用飞成都也能在长三角竹海深处近距离看大熊猫，适合亲子与情侣盲盒。",
+      "photo_spot_tip": "上午9:30-11:00大熊猫最活跃，隔着竹林拍憨态可掬的日常。",
+      "ticket_info": "包含在南山竹海景区内（需乘地面缆车上山）。",
+      "photo": "photos/04_大熊猫竹林.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "天目湖砂锅鱼头",
+      "flavor_tags": [
+        "必吃招牌",
+        "汤白如奶"
+      ],
+      "description": "天目湖天然大花鲢鱼头配本地山泉水砂锅慢煨数小时，不加牛奶却汤色乳白、鲜香醇厚毫无土腥味。",
+      "where_to_eat": "天目湖宾馆（发源地）、潘记匠兴宴、南山竹海周边口碑农家菜馆",
+      "photo": "photos/05_美食_天目湖鱼头汤.jpg"
+    },
+    {
+      "name": "溧阳扎肝 & 雁来蕈 & 乌米饭",
+      "flavor_tags": [
+        "江南非遗土菜",
+        "时令山珍"
+      ],
+      "description": "五花肉、猪肝、油豆腐、笋干用猪小肠捆扎卤制的溧阳扎肝香浓下饭；秋季限定的野生雁来蕈鲜美无比。",
+      "where_to_eat": "天目湖镇、戴埠镇本地土菜馆",
+      "photo": "photos/06_美食_江南竹笋土菜.jpg"
+    },
+    {
+      "name": "天目湖白茶 & 桂花板栗",
+      "flavor_tags": [
+        "伴手礼",
+        "清香回甘"
+      ],
+      "description": "汤色清亮的溧阳白茶与秋冬现炒糖炒板栗，适合沿1号公路边开边吃。",
+      "where_to_eat": "1号公路沿线茶园驿站、南山竹海街区",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 中午抵达天目湖喝砂锅鱼头汤 → 下午自驾溧阳1号公路（神女湖驿站+乡村咖啡）→ 晚上泡竹海山野温泉",
+    "day2": "上午游南山竹海（坐小火车、看大熊猫、登鸡鸣村）→ 吃溧阳扎肝农家菜 → 下午轻松返沪"
+  },
+  "driving_tips": "沪渝高速转长深高速约2.5小时，全程高速路况极好；1号公路拍照务必停在正规驿站/观景台，切勿在彩虹路面违停。",
+  "photos": [
+    {
+      "file": "photos/01_天目湖.jpg",
+      "source_title": "File:天目湖大門.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_南山竹海.jpg",
+      "source_title": "File:南山竹海景区大门_(20250518).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_静湖与一号公路.jpg",
+      "source_title": "File:南山竹海之静湖.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_竹海大熊猫馆.jpg",
+      "source_title": "File:Grosser_Panda.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_天目湖鱼头汤.jpg",
+      "source_title": "File:Fish Head Noodle in Malaysia.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_江南竹笋土菜.jpg",
+      "source_title": "File:I-Toq_Si_(20141106190320).JPG",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "自驾",
+    "高铁"
+  ],
+  "recommended_mode": "自驾优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "溧阳站",
+    "duration": "约 1.5-2.0 小时",
+    "second_class_price_cny": "约 115-135 元",
+    "local_transit_tip": "溧阳核心乐趣是开1号彩虹公路串联竹海与温泉，若坐高铁到溧阳站强烈建议站口租车。"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "folder": "14_台州",
+  "id": "taizhou",
+  "city": "台州（临海·神仙居·温岭）",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 3.5-4.0 小时",
+  "distance_km": 350,
+  "blindbox_slogan": "长三角终极“糯叽叽”碳水王国：逛千年江南长城、走神仙居高空如意桥",
+  "tags": [
+    "糯叽叽天花板",
+    "江南长城",
+    "仙山云海",
+    "彩色渔村",
+    "美食特种兵"
+  ],
+  "best_seasons": [
+    "春季(3-5月)",
+    "秋季(9-11月)"
+  ],
+  "budget_per_person_cny": "700-1200",
+  "attractions": [
+    {
+      "name": "台州府城墙（江南长城）& 东湖",
+      "category": "人文经典 / 古城奇观",
+      "highlights": "始建于东晋、戚继光抗倭加固的“江南八达岭”，城墙依山起伏气势壮观；城脚下的临海东湖被誉为“小西湖”，亭台水榭雅致非凡。",
+      "photo_spot_tip": "揽胜门198级好汉坡俯拍古城屋顶、东湖九曲桥倒影。",
+      "ticket_info": "台州府城墙约60元；东湖约15元。",
+      "photo": "photos/01_临海东湖江南长城.jpg"
+    },
+    {
+      "name": "紫阳古街（临海千年宋街）",
+      "category": "网红打卡 / 美食碳水街",
+      "highlights": "活着的千年古城商业街，没有义乌小商品，满街都是排长队的海苔饼、蛋清羊尾、乌饭麻糍与梅花糕，烟火气拉满。",
+      "photo_spot_tip": "千佛井老巷、王天顺海苔饼出炉热气、傍晚古街灯笼。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/02_临海灵湖紫阳街区.jpg"
+    },
+    {
+      "name": "神仙居（网红如意桥）",
+      "category": "网红打卡 / 仙山云海",
+      "highlights": "李白《梦游天姥吟留別》灵感地之一，火山流纹岩奇峰环列，横跨深谷的双层弯曲“如意桥”极具视觉冲击力，全程索道+自动扶梯无痛爬山！",
+      "photo_spot_tip": "如意桥全景、佛影莲韵雾森水镜倒影（最佳网红机位）、南天顶玻璃观景台。",
+      "ticket_info": "门票约110元，往返索道约120元（建议南上南下或南上北下）。",
+      "photo": "photos/03_神仙居如意桥.jpg"
+    },
+    {
+      "name": "温岭石塘彩色小箬村（延伸海滨）",
+      "category": "小众海岛 / 彩色渔村",
+      "highlights": "东海之滨的“中国五渔村”，依山而建的糖果色石头房面朝大海，日落时分海面金光闪烁。",
+      "photo_spot_tip": "麒麟山俯瞰七彩小箬村与渔港日落、对戒观景平台。",
+      "ticket_info": "渔村免费开放。",
+      "photo": "photos/04_温岭山海渔村.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "台州海鲜姜汤面 & 沙蒜豆面",
+      "flavor_tags": [
+        "暖胃鲜香",
+        "米其林同款"
+      ],
+      "description": "老姜熬出微辣驱寒的浓汤，铺满大虾、蛤蜊、黄鱼、肉丝与煎蛋；沙蒜（海葵）烧红薯豆面更是台州菜封神之作。",
+      "where_to_eat": "临海/椒江老字号姜汤面馆、新荣记发源地台州本地海鲜酒楼",
+      "photo": "photos/05_美食_台州海鲜姜汤面.jpg"
+    },
+    {
+      "name": "海苔饼 & 蛋清羊尾 & 嵌糕 / 乌饭麻糍",
+      "flavor_tags": [
+        "糯叽叽天堂",
+        "排队必吃"
+      ],
+      "description": "现烤酥脆咸香的王天顺/九九海苔饼、打发蛋清裹豆沙炸得像云朵般的非遗蛋清羊尾、塞满卤肉油条汤汁的年糕皮嵌糕，一口沦陷。",
+      "where_to_eat": "临海紫阳古街（王天顺海苔饼、白塔桥饭店、街头嵌糕摊）",
+      "photo": "photos/06_美食_糯叽叽小吃.jpg"
+    },
+    {
+      "name": "麦虾 & 泡虾",
+      "flavor_tags": [
+        "临海独有",
+        "鲜脆过瘾"
+      ],
+      "description": "形似弯虾的手工面疙瘩配海鲜萝卜丝煮成一锅滚烫麦虾；油炸泡虾外皮酥脆鼓泡、内藏鲜虾肉馅。",
+      "where_to_eat": "紫阳街、府城周边老店",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "周五晚或周六早上海出发 → 中午抵达临海逛紫阳古街暴风炫海苔饼/嵌糕/蛋清羊尾 → 下午登江南长城 + 逛东湖 → 晚上吃姜汤面与台州海鲜",
+    "day2": "上午驱车约1小时去神仙居无痛索道打卡如意桥与佛影莲韵 → 下午返沪（若时间充裕3天可加温岭石塘小箬村）"
+  },
+  "driving_tips": "单程约3.5-4小时，强烈建议周五晚下班出发宿临海，周末两天时间充裕不赶路；紫阳街周边停车可停府城游客中心停车场。",
+  "photos": [
+    {
+      "file": "photos/01_临海东湖江南长城.jpg",
+      "source_title": "File:东湖_-_panoramio.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_临海灵湖紫阳街区.jpg",
+      "source_title": "File:浙江临海市灵湖景区_-_2.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_神仙居如意桥.jpg",
+      "source_title": "File:浙江台州神仙居天桥.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_温岭山海渔村.jpg",
+      "source_title": "File:温岭城市一景-1.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_台州海鲜姜汤面.jpg",
+      "source_title": "File:Nabeyaku_ramen_(cropped).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_糯叽叽小吃.jpg",
+      "source_title": "File:Mochi_002.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "tier": "小众宝藏",
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁+落地租车",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "临海站 / 台州站 / 仙居站",
+    "duration": "约 2.5-3.0 小时",
+    "second_class_price_cny": "约 170-210 元",
+    "local_transit_tip": "只逛临海紫阳街+江南长城可直接高铁至临海站打车；若串联神仙居与温岭石塘，推荐高铁落地租车或自驾。"
+  }
+}

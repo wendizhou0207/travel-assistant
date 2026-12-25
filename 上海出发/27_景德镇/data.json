@@ -1,0 +1,130 @@
+{
+  "folder": "27_景德镇",
+  "id": "jingdezhen",
+  "tier": "长线秘境",
+  "city": "景德镇（御窑博物馆·陶溪川·三宝村·瑶里）",
+  "province": "江西",
+  "origin": "上海",
+  "drive_time": "约 5.0-5.5 小时",
+  "distance_km": 490,
+  "blindbox_slogan": "全网年轻人最爱的千年瓷都！骑小电驴逛三宝村淘瓷器、拍网红红砖御窑、炫江西辣",
+  "tags": [
+    "千年瓷都",
+    "网红博物馆",
+    "周末创意市集",
+    "淘瓷手作",
+    "江西美食"
+  ],
+  "best_seasons": [
+    "四季皆宜（春秋逛市集与淘瓷最惬意）"
+  ],
+  "budget_per_person_cny": "850-1400",
+  "attractions": [
+    {
+      "name": "景德镇御窑博物馆 & 中国陶瓷博物馆",
+      "category": "网红打卡 / 顶流展馆",
+      "highlights": "以传统蛋形柴窑为灵感建造的红砖双曲面拱券建筑，夜晚亮灯美出天际；中国陶瓷博物馆里还能打卡爆火表情包“无语菩萨”罗汉雕塑！",
+      "photo_spot_tip": "御窑博物馆地下拱门倒影（蓝调时刻最绝）、中国陶瓷博物馆6楼打卡“无语菩萨”。",
+      "ticket_info": "中国陶瓷博物馆免费需预约；陶阳里御窑景区门票约53元。",
+      "photo": "photos/01_中国陶瓷博物馆.jpg"
+    },
+    {
+      "name": "陶溪川文创街区（周末创意市集）",
+      "category": "网红市集 / 工业美学",
+      "highlights": "百年老国营宇宙瓷厂改造的红砖艺术街区，每周五至周日晚间数百位“景漂”青年艺术家摆摊，原创手工瓷器买到手软。",
+      "photo_spot_tip": "老烟囱红砖厂房灯光倒影、周末夜市淘孤品咖啡杯。",
+      "ticket_info": "免费开放（市集仅周五/六/日晚开放）。",
+      "photo": "photos/02_昌江瓷都风光.jpg"
+    },
+    {
+      "name": "三宝国际陶艺村 & 雕塑瓷厂",
+      "category": "网红打卡 / 淘瓷圣地",
+      "highlights": "租一辆小电驴沿着山谷溪流逛三宝村的网红咖啡馆、瓷片墙与美术馆；周六上午冲雕塑瓷厂“乐天市集”体验全国最高水准手工陶艺市集。",
+      "photo_spot_tip": "三宝村受气牛肉旁“景德镇”瓷墙、9494美学空间、雕塑瓷厂淘十元手串。",
+      "ticket_info": "三宝村与雕塑瓷厂免费（乐天市集门票约50元）。",
+      "photo": "photos/04_景德镇青花瓷艺.jpg"
+    },
+    {
+      "name": "瑶里古镇（“天青色等烟雨”）",
+      "category": "小众古镇 / 水墨秘境",
+      "highlights": "景德镇陶瓷发源地，距市区约1小时车程，远山如黛、溪水绕村，保留着最原始静谧的江南烟雨画境。",
+      "photo_spot_tip": "瑶河明清古街石桥、梅岭古村瀑布。",
+      "ticket_info": "古镇免费进入（内部展馆另计）。",
+      "photo": "photos/03_瑶里水墨古镇.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "景德镇冷粉 & 牛骨粉 & 碱水粑",
+      "flavor_tags": [
+        "鲜辣上头",
+        "碳水王炸"
+      ],
+      "description": "粗如筷子的爽滑冷粉拌上橘子皮、萝卜丁与红油辣椒；啃大块入味牛骨配米粉、炒鸡蛋碱水粑，爱吃辣星人的天堂。",
+      "where_to_eat": "抚州弄美食街、樊氏正宗牛骨粉、回家吃饭、欧记大排档",
+      "photo": "photos/05_美食_景德镇冷粉拌粉.jpg"
+    },
+    {
+      "name": "油条包麻糍 & 饺子粑",
+      "flavor_tags": [
+        "糯叽叽脆香",
+        "街头必排队"
+      ],
+      "description": "滚烫脆油条裹进软糯白麻糍，滚满黑芝麻白糖，外酥里糯甜香爆表！",
+      "where_to_eat": "抚州弄口油条包麻糍摊、浙江路夜市",
+      "photo": "photos/06_美食_油条包麻糍.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "周五晚出发宿景德镇 → 周六上午冲雕塑瓷厂乐天市集 + 抚州弄吃冷粉与油条包麻糍 → 下午逛中国陶瓷博物馆（看无语菩萨）+ 陶阳里御窑博物馆拍蓝调夜景 → 晚上逛陶溪川周末创意市集",
+    "day2": "上午租小电驴悠闲逛三宝村拍瓷墙喝咖啡、体验亲手拉坯 → 吃一顿赣菜小炒 → 下午返沪（3天行程可加瑶里古镇）"
+  },
+  "driving_tips": "单程约5-5.5小时，强烈建议配3天小长假或周五下班错峰出发；市区景点间停车难，强烈建议把车停酒店后骑共享电单车穿梭最自由。",
+  "photos": [
+    {
+      "file": "photos/01_中国陶瓷博物馆.jpg",
+      "source_title": "File:Jingdezhen China Ceramics Museum 20231020 12.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_昌江瓷都风光.jpg",
+      "source_title": "File:景德镇市昌江东岸.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_瑶里水墨古镇.jpg",
+      "source_title": "File:Fuliang_Yaoli_2018.01.01_08-27-56.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_景德镇青花瓷艺.jpg",
+      "source_title": "File:清康熙_景德鎮窯青花五倫圖煨瓷瓶-Vase_with_auspicious_animals_MET_DP-14359-001.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_景德镇冷粉拌粉.jpg",
+      "source_title": "File:Spicy Minced Pork Rice Noodle.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_油条包麻糍.jpg",
+      "source_title": "File:Youtiao.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "景德镇北站",
+    "duration": "约 3.0-3.5 小时",
+    "second_class_price_cny": "约 210-250 元",
+    "local_transit_tip": "强烈推荐高铁！景德镇市区停车难、小巷窄，高铁直达后租小电驴逛三宝村/陶溪川/御窑最自由。"
+  }
+}

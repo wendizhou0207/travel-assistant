@@ -1,0 +1,142 @@
+{
+  "folder": "07_南京",
+  "id": "nanjing",
+  "city": "南京",
+  "province": "江苏",
+  "origin": "上海",
+  "drive_time": "约 3.0-3.5 小时",
+  "distance_km": 300,
+  "blindbox_slogan": "一城半部民国史，开进钟山梧桐项链，把六朝古都的厚重与烟火鸭都吃遍",
+  "tags": [
+    "六朝古都",
+    "梧桐大道",
+    "博物馆控",
+    "网红书店",
+    "金陵小吃"
+  ],
+  "best_seasons": [
+    "春季(3-4月樱花海棠)",
+    "秋季(10-12月梧桐银杏红枫)"
+  ],
+  "budget_per_person_cny": "700-1200",
+  "attractions": [
+    {
+      "name": "钟山风景区（陵园路梧桐大道 & 美龄宫 & 音乐台）",
+      "category": "网红打卡 / 民国人文",
+      "highlights": "南京最具代表性的法桐林荫大道，空中俯瞰如“宝石项链”的美龄宫，以及白鸽成群飞舞的中山陵音乐台。",
+      "photo_spot_tip": "清晨7点拍无人陵园路梧桐光影、美龄宫二楼廊柱、音乐台喂鸽子抓拍。",
+      "ticket_info": "中山陵免费需预约；美龄宫30元、明孝陵70元、音乐台10元（可购套票）。",
+      "photo": "photos/01_美龄宫梧桐.jpg"
+    },
+    {
+      "name": "南京博物院",
+      "category": "人文经典 / 网红民国馆",
+      "highlights": "中国三大博物馆之一，镇馆之宝云集，地下“民国馆”1:1复原民国街景、邮局与蒸汽火车头，沉浸感满分。",
+      "photo_spot_tip": "历史馆大殿、民国馆复古霓虹灯街景与老邮局。",
+      "ticket_info": "免费，需提前7天在官方小程序预约（周一闭馆）。",
+      "photo": "photos/02_南京博物院.jpg"
+    },
+    {
+      "name": "老门东 & 夫子庙秦淮河",
+      "category": "人文夜游 / 美食街区",
+      "highlights": "青砖黛瓦马头墙的老门东比夫子庙更清雅好拍，网红先锋书店骏惠书屋藏身明清古宅，晚上乘秦淮画舫看金陵灯火。",
+      "photo_spot_tip": "老门东明城墙脚下、先锋书店（五台山总店十字架坡道同样必打卡）、秦淮河游船。",
+      "ticket_info": "街区免费，秦淮游船约80-100元。",
+      "photo": "photos/03_秦淮河夫子庙.jpg"
+    },
+    {
+      "name": "鸡鸣寺 & 玄武湖城墙",
+      "category": "网红打卡 / 古刹湖景",
+      "highlights": "南朝第一寺，春有鸡鸣寺路绝美樱花大道，走出寺门即可登台城明城墙，一览玄武湖与紫峰大厦古今同框。",
+      "photo_spot_tip": "鸡鸣寺药师佛塔与紫峰大厦古今同框机位、玄武湖落日游船。",
+      "ticket_info": "鸡鸣寺香花券10元，玄武湖免费，明城墙30元。",
+      "photo": "photos/04_鸡鸣寺玄武湖.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "南京盐水鸭 & 烤鸭",
+      "flavor_tags": [
+        "没有一只鸭子能游过长江",
+        "咸香皮脆"
+      ],
+      "description": "皮白肉嫩、肥而不腻的桂花盐水鸭，搭配浇满卤汁的南京斩鸭子（烤鸭），买半只回酒店慢慢啃。",
+      "where_to_eat": "章云板鸭、金宏兴鸭子店、韩复兴、老街菜场卤菜摊",
+      "photo": "photos/05_美食_南京盐水鸭.jpg"
+    },
+    {
+      "name": "鸭血粉丝汤 & 牛肉锅贴",
+      "flavor_tags": [
+        "金陵碳水灵魂",
+        "鲜香酥脆"
+      ],
+      "description": "老鸭汤底滚烫鲜香，配鸭血、鸭肝、鸭肠、油豆腐；咬开会爆汁的月牙形清真牛肉锅贴绝配。",
+      "where_to_eat": "小潘记鸭血粉丝汤、李记清真馆牛肉锅贴、草桥清真牛肉锅贴",
+      "photo": "photos/06_美食_鸭血粉丝汤.jpg"
+    },
+    {
+      "name": "皮肚面 & 梅花糕 & 桂花糖芋苗",
+      "flavor_tags": [
+        "老城烟火",
+        "甜糯暖胃"
+      ],
+      "description": "料足到看不见面的大碗皮肚面，外加老门东现烤拉丝梅花糕与香甜藕粉桂花糖芋苗。",
+      "where_to_eat": "科巷美食街、红庙、老门东小吃街",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "周五晚或周六早上海出发 → 上午南京博物院 → 下午逛钟山梧桐大道+美龄宫+音乐台 → 晚上老门东逛吃+秦淮河夜游",
+    "day2": "上午鸡鸣寺祈福+登明城墙看玄武湖 → 科巷吃牛肉锅贴与鸭血粉丝汤 → 打卡先锋书店五台山总店 → 斩半只烤鸭返沪"
+  },
+  "driving_tips": "单程约3-3.5小时，建议周五晚下班错峰出发宿南京，周六周日玩足整两天；市区地铁极其发达，车停酒店即可。",
+  "photos": [
+    {
+      "file": "photos/01_美龄宫梧桐.jpg",
+      "source_title": "File:Sun Yat-sen Mausoleum - 54400198691.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_南京博物院.jpg",
+      "source_title": "File:Nanjing Museum - main building.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_秦淮河夫子庙.jpg",
+      "source_title": "File:Aerial panorama of Nanjing South and the Qinhuai River. December 2023.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_鸡鸣寺玄武湖.jpg",
+      "source_title": "File:Jiming Temple Nanjing - 南京 鸡鸣寺 (2024) - img 01.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_南京盐水鸭.jpg",
+      "source_title": "File:A salted duck shop in Nanjing.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_鸭血粉丝汤.jpg",
+      "source_title": "File:Xiaolongbao & Duck blood and vermicelli soup.JPG",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "tier": "热门经典",
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海站"
+    ],
+    "arrival_station": "南京南站 / 南京站",
+    "duration": "约 1.0-1.5 小时",
+    "second_class_price_cny": "约 135-160 元",
+    "local_transit_tip": "高铁1小时极速直达且南京地铁覆盖全部核心景点（钟山/南博/老门东/鸡鸣寺），远比自驾省力。"
+  }
+}

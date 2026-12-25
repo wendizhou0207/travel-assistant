@@ -1,0 +1,141 @@
+{
+  "folder": "05_绍兴",
+  "id": "shaoxing",
+  "city": "绍兴",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 2.5 小时",
+  "distance_km": 205,
+  "blindbox_slogan": "坐乌篷船穿进语文课本，左手黄酒棒冰、右手臭豆腐，感受最鲜活的江南烟火",
+  "tags": [
+    "千年文脉",
+    "乌篷船",
+    "黄酒微醺",
+    "腊味古镇",
+    "高性价比"
+  ],
+  "best_seasons": [
+    "春季(3-5月)",
+    "秋季(10-12月，安昌灌腊肠季)"
+  ],
+  "budget_per_person_cny": "450-800",
+  "attractions": [
+    {
+      "name": "鲁迅故里 & 沈园",
+      "category": "人文经典 / 课本打卡",
+      "highlights": "从百草园到三味书屋、咸亨酒店孔乙己雕像，一秒穿越童年语文课本；旁边的沈园是陆游与唐婉《钗头凤》故事发生地。",
+      "photo_spot_tip": "三味书屋早字书桌、鲁迅祖居石板巷、沈园夜间《沈园之夜》越剧实景演出。",
+      "ticket_info": "鲁迅故里免费（需公众号提前预约）；沈园白天40元/夜游约80元起。",
+      "photo": "photos/01_鲁迅故里.jpg"
+    },
+    {
+      "name": "书圣故里 & 仓桥直街",
+      "category": "网红打卡 / 烟火老街",
+      "highlights": "王羲之题扇桥、墨池、蔡元培故居所在的原住民历史街区，没有过度商业化，满是晒被子、摇乌篷船与网红书法墙。",
+      "photo_spot_tip": "题扇桥网红老爷爷书店、书法白墙打卡点、仓桥直街灯笼河道。",
+      "ticket_info": "街区免费开放，乌篷船按船收费。",
+      "photo": "photos/02_乌篷船水乡.jpg"
+    },
+    {
+      "name": "安昌古镇",
+      "category": "人文古镇 / 腊味烟火",
+      "highlights": "《舌尖上的中国》取景地，河岸廊棚挂满油亮腊肠、酱鸭、酱鹌鹑，手工扯白糖香气飘满青石板路。",
+      "photo_spot_tip": "河岸整排酱鸭腊肠配乌篷船过桥，秋冬阳光下最具电影感。",
+      "ticket_info": "古镇免费进入，展馆联票约50元。",
+      "photo": "photos/03_安昌古镇.jpg"
+    },
+    {
+      "name": "东湖风景区",
+      "category": "特色奇观 / 乌篷船秘境",
+      "highlights": "汉代采石留下的悬崖峭壁与碧绿深潭，坐乌篷船钻进陶公洞、仙桃洞，宛如江南水上大峡谷（86版《西游记》女儿国取景地）。",
+      "photo_spot_tip": "坐乌篷船穿过仙桃洞石拱桥的绝美仰拍视角。",
+      "ticket_info": "门票约50元，乌篷船另计。",
+      "photo": "photos/04_东湖.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "绍兴黄酒 & 黄酒奶茶 / 黄酒棒冰",
+      "flavor_tags": [
+        "微醺网红",
+        "地方灵魂"
+      ],
+      "description": "来碗温热太雕配茴香豆，再打卡年轻人最爱的黄酒棒冰、黄酒拿铁与酒酿奶茶。",
+      "where_to_eat": "咸亨酒店、绘璟轩、仓桥直街文创饮品铺",
+      "photo": "photos/05_美食_绍兴黄酒.jpg"
+    },
+    {
+      "name": "绍兴臭豆腐 & 奶油小攀",
+      "flavor_tags": [
+        "街头必吃",
+        "酥脆甜香"
+      ],
+      "description": "苋菜梗卤发酵的绍兴臭豆腐金黄酥脆、蘸甜面酱辣酱；奶油小攀则是绍兴独有的老式蛋奶甜点。",
+      "where_to_eat": "越香王老汉臭豆腐、仓桥直街奶油小攀、老街摊位",
+      "photo": "photos/06_美食_绍兴臭豆腐.jpg"
+    },
+    {
+      "name": "绍三鲜 & 梅干菜扣肉 & 醉蟹",
+      "flavor_tags": [
+        "经典越菜",
+        "下饭神器"
+      ],
+      "description": "绍三鲜汇聚鱼圆、肉皮、河虾鲜味十足；梅干菜吸饱五花肉油脂咸香软糯，配黄酒一绝。",
+      "where_to_eat": "寻宝记、孔乙己酒家、老胡子饭店",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 鲁迅故里打卡 → 午餐吃越菜喝黄酒 → 下午逛书圣故里坐乌篷船 → 傍晚仓桥直街吃小吃看夜景",
+    "day2": "上午东湖坐乌篷船穿岩洞 → 中午驱车去安昌古镇吃腊肠酱鸭、扯白糖 → 买伴手礼返沪"
+  },
+  "driving_tips": "绍兴越城区景点非常集中，建议住古城附近，第一天步行+共享单车最惬意；第二天自驾去东湖与安昌古镇停车都很方便。",
+  "photos": [
+    {
+      "file": "photos/01_鲁迅故里.jpg",
+      "source_title": "File:Luxun native place.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_乌篷船水乡.jpg",
+      "source_title": "File:Black-Awning (Wupeng) Boat.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_安昌古镇.jpg",
+      "source_title": "File:Anchang.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_东湖.jpg",
+      "source_title": "File:Immortality Peach Cave of East Lake 02 2024-03.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_绍兴黄酒.jpg",
+      "source_title": "File:ShaoxingwinefromXianHengInn.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_绍兴臭豆腐.jpg",
+      "source_title": "File:Stinkender Tofu 1.JPG",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "tier": "热门经典",
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "绍兴北站",
+    "duration": "约 1.2-1.5 小时",
+    "second_class_price_cny": "约 95-115 元",
+    "local_transit_tip": "绍兴北站有地铁/网约车直达鲁迅故里与书圣故里，古城步行逛吃比开车找车位轻松很多。"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "folder": "11_宁波",
+  "id": "ningbo",
+  "tier": "小众宝藏",
+  "city": "宁波（四明山·东钱湖·象山）",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 2.5-3.0 小时",
+  "distance_km": 220,
+  "blindbox_slogan": "一半盘山秋名山公路，一半东钱湖小镰仓与渔港海鲜，自驾体验封神",
+  "tags": [
+    "盘山公路",
+    "小镰仓环湖",
+    "藏书阁人文",
+    "东海海鲜",
+    "自驾天花板"
+  ],
+  "best_seasons": [
+    "春季(4月四明山樱花)",
+    "秋季(10-11月红枫水杉)"
+  ],
+  "budget_per_person_cny": "650-1100",
+  "attractions": [
+    {
+      "name": "天一阁博物院 & 月湖公园",
+      "category": "人文经典 / 藏书文化",
+      "highlights": "亚洲现存最古老的私家藏书楼，明代江南书香园林气韵十足，出门即是免费且清雅的月湖公园。",
+      "photo_spot_tip": "天一阁古书楼与假山池塘、月湖荷花与白墙黑瓦。",
+      "ticket_info": "天一阁门票30元；月湖免费。",
+      "photo": "photos/01_天一阁.jpg"
+    },
+    {
+      "name": "东钱湖（韩岭老街 & 利民村“小镰仓”）",
+      "category": "网红打卡 / 环湖自驾",
+      "highlights": "浙江第一大天然淡水湖，环湖骑行/自驾绝美；韩岭老街藏着隈研吾设计的韩岭美术馆，利民村湖畔转角被称为“宁波小镰仓”。",
+      "photo_spot_tip": "利民村网红孤树与湖畔坡道、韩岭老街水街咖啡、小普陀长堤日落。",
+      "ticket_info": "东钱湖环湖与韩岭老街免费开放。",
+      "photo": "photos/02_东钱湖.jpg"
+    },
+    {
+      "name": "宁波老外滩 & 四明山盘山公路",
+      "category": "网红自驾 / 复古夜景",
+      "highlights": "比上海外滩还早20年的宁波老外滩适合傍晚吹三江口晚风；自驾发烧友必冲四明山“浙东秋名山”发卡弯与四明湖水上红杉林。",
+      "photo_spot_tip": "老外滩哥特式天主教堂夜景、四明山观景台S弯发卡弯、四明湖红杉倒影。",
+      "ticket_info": "老外滩与四明山公路免费开放。",
+      "photo": "photos/03_老外滩三江口.jpg"
+    },
+    {
+      "name": "象山石浦渔港古城 & 东旦沙滩",
+      "category": "小众海岛 / 渔港烟火",
+      "highlights": "拥有600余年历史的活态渔港古城，穿行拾级而上的明清老巷，傍晚看满港渔船灯火、吃现捞东海小海鲜。",
+      "photo_spot_tip": "石浦古城碗行街灯笼、松兰山沿海礁石步道。",
+      "ticket_info": "石浦古城门票约60元；松兰山等海滨免费。",
+      "photo": "photos/04_象山石浦渔港.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "宁波猪油黑芝麻汤圆 & 油赞子",
+      "flavor_tags": [
+        "糯香流心",
+        "百年甜点"
+      ],
+      "description": "水磨糯米皮软糯Q弹，咬开流淌滚烫猪油黑芝麻馅；鼓楼现炸海苔油赞子酥脆掉渣。",
+      "where_to_eat": "缸鸭狗、南塘老街、鼓楼矮子馅饼与油赞子铺",
+      "photo": "photos/05_美食_宁波汤圆.jpg"
+    },
+    {
+      "name": "雪菜大黄鱼 & 红膏呛蟹 & 葱油蛏子",
+      "flavor_tags": [
+        "鲜咸下饭",
+        "甬帮海鲜"
+      ],
+      "description": "“三天不吃咸齑汤，脚骨有点酸汪汪”，雪菜配鲜嫩东海大黄鱼汤汁奶白，再配生腌红膏呛蟹鲜到灵魂出窍。",
+      "where_to_eat": "宁海食府、贴阁碧、象山石浦海鲜排档、老城甬菜馆",
+      "photo": "photos/06_美食_东海大黄鱼.jpg"
+    },
+    {
+      "name": "仓桥面结面 & 灰汁团",
+      "flavor_tags": [
+        "本地早餐",
+        "市井小食"
+      ],
+      "description": "百叶包肉馅的油豆腐面结配大骨汤碱水面，是老宁波人私藏的清晨碳水。",
+      "where_to_eat": "仓桥面结店、老城区巷子早点铺",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海经杭州湾跨海大桥出发 → 下午逛天一阁 + 月湖 → 鼓楼/南塘老街吃小吃 → 傍晚老外滩看三江口夜景吃甬菜海鲜",
+    "day2": "方案A（轻松环湖）：东钱湖环湖自驾、逛韩岭老街喝咖啡；方案B（山野发烧友）：自驾四明山盘山公路看四明湖红杉 → 下午返沪"
+  },
+  "driving_tips": "上海走杭州湾跨海大桥直达宁波约2.5小时；四明山盘山公路弯急坡陡，切忌弯道超车，雨雾天慎行。",
+  "photos": [
+    {
+      "file": "photos/01_天一阁.jpg",
+      "source_title": "File:Tian_Yi_Chamber.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_东钱湖.jpg",
+      "source_title": "File:A_dock_besides_Dongqian_Lake.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_老外滩三江口.jpg",
+      "source_title": "File:Ningbo_Jiangbei_Foreign_District.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_象山石浦渔港.jpg",
+      "source_title": "File:Shipu_Fishing_Harbor,_2014-10-06_01.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_宁波汤圆.jpg",
+      "source_title": "File:Pumpkin_tangyuan_(汤圆)_with_red_bean_baste_and_black_sesame_fillings.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_东海大黄鱼.jpg",
+      "source_title": "File:东海大黄鱼.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "自驾",
+    "高铁"
+  ],
+  "recommended_mode": "自驾/高铁皆宜",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "宁波站",
+    "duration": "约 1.8-2.0 小时",
+    "second_class_price_cny": "约 140-155 元",
+    "local_transit_tip": "逛天一阁、老外滩、东钱湖坐高铁+地铁很方便；若冲四明山盘山路或象山石浦渔港必须自驾或落地租车。"
+  }
+}

@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>周末去哪儿？ · 目的地周末手账</title>
+  <style>
+    :root {
+      --bg-stage: #F4ECE1;
+      --cream-bg: #FFF9EE;
+      --card-bg: #FFFDF8;
+      --ink: #423229;
+      --ink-soft: #8A6552;
+      --butter: #FEE192;
+      --caramel: #C46A28;
+      --orange: #F28C38;
+      --coral: #FF7350;
+      --cherry: #E64B4B;
+      --mint: #8ED4C4;
+      --sky: #BCE5F9;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: "PingFang SC", "Yuanti SC", "Hiragino Maru Gothic ProN", "Noto Sans SC", -apple-system, sans-serif;
+      background: var(--bg-stage);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .stage-bar {
+      width: 100%;
+      max-width: 412px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .stage-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .stage-btn {
+      border: 1.5px solid #E4D2C2;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 120ms var(--ease-out);
+    }
+    .stage-btn:active { transform: scale(0.96); }
+
+    /* 手机画布（与 splash.html / unbox.html 完全一致） */
+    .phone-frame {
+      width: 100%;
+      max-width: 412px;
+      height: min(844px, calc(100dvh - 70px));
+      border-radius: 40px;
+      border: 8px solid #3D2820;
+      background: var(--cream-bg);
+      box-shadow: 0 24px 64px rgba(66, 50, 41, 0.16);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sunburst-bg {
+      position: absolute;
+      inset: -140px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 232, 194, 0.42) 0deg 14deg,
+        rgba(255, 251, 242, 0.08) 14deg 28deg
+      );
+      animation: slowRays 56s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes slowRays {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 顶部导航栏 */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px 10px;
+      background: rgba(255, 249, 238, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px dashed rgba(66, 50, 41, 0.14);
+      flex-shrink: 0;
+    }
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 33px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: #FFFDF8;
+      border: 2.2px solid var(--ink);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 3px 0 rgba(66, 50, 41, 0.14);
+      transition: transform 110ms var(--ease-out);
+      white-space: nowrap;
+    }
+    .icon-pill:active { transform: translateY(2px) scale(0.97); }
+    .route-pill {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+      background: var(--butter);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 12px;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 可滚动内容区 */
+    .scroll-body {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scroll-body::-webkit-scrollbar { display: none; }
+
+    /* 可左右滑动的目的地手账卡片组（封面 + 景点/美食实拍划着看） */
+    .hero-deck-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .hero-carousel {
+      display: flex;
+      align-items: stretch;
+      height: 274px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: 0 6px 0 var(--ink);
+      background: #2C211B;
+      cursor: grab;
+      user-select: none;
+    }
+    .hero-carousel:active { cursor: grabbing; }
+    .hero-carousel::-webkit-scrollbar { display: none; }
+
+    .hero-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 第1张：格纹手账明信片封面 */
+    .hero-card {
+      background-color: #FFFBF2;
+      background-image:
+        linear-gradient(90deg, rgba(252, 236, 207, 0.48) 50%, transparent 50%),
+        linear-gradient(rgba(252, 236, 207, 0.48) 50%, transparent 50%);
+      background-size: 20px 20px;
+      padding: 15px 15px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .swipe-photo-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-end;
+      margin-top: 6px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--caramel);
+      background: rgba(255, 253, 248, 0.9);
+      border: 1.6px dashed var(--caramel);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    /* 第2~N张：实拍景点/美食照片卡（100% 铺满无留白） */
+    .photo-slide {
+      background: #2C211B;
+      height: 100%;
+    }
+    .photo-slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      pointer-events: none;
+    }
+    .photo-overlay-top {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      right: 11px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .photo-kind-pill {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--butter);
+      color: var(--ink);
+      box-shadow: 0 2px 0 rgba(66, 50, 41, 0.25);
+    }
+    .photo-kind-pill.food {
+      background: #FFD8C9;
+      color: #8A2E14;
+    }
+    .photo-counter {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(66, 50, 41, 0.72);
+      color: #FFFDF8;
+      border: 1.6px solid rgba(255, 253, 248, 0.6);
+    }
+    .photo-caption-bar {
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 11px;
+      background: rgba(255, 253, 248, 0.94);
+      border: 2.2px solid var(--ink);
+      border-radius: 14px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 3px 0 rgba(66, 50, 41, 0.2);
+    }
+    .photo-caption-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .photo-caption-sub {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--caramel);
+      white-space: nowrap;
+    }
+
+    /* 无本地实拍图城市的插画明信片卡 */
+    .illus-slide {
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #FFF5DE 0%, #FFE4C4 100%);
+    }
+    .illus-slide.food-bg {
+      background: linear-gradient(135deg, #FFF0E6 0%, #FFD6C4 100%);
+    }
+    .illus-body {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 10px 0;
+    }
+    .illus-badge-big {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: #FFFDF8;
+      border: 2.6px solid var(--ink);
+      box-shadow: 0 4px 0 rgba(66, 50, 41, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .illus-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .illus-desc {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* 卡片下方分页点 + 快捷左右切换小按钮 */
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 9px;
+      padding: 0 4px;
+    }
+    .deck-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFDF8;
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 rgba(66, 50, 41, 0.14);
+      transition: transform 100ms var(--ease-out), opacity 140ms ease;
+    }
+    .deck-arrow:active { transform: scale(0.92); }
+    .deck-arrow:disabled { opacity: 0.35; cursor: default; }
+    .deck-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .deck-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 1.8px solid var(--ink);
+      background: #FFFDF8;
+      cursor: pointer;
+      padding: 0;
+      transition: width 180ms var(--ease-out), background-color 180ms ease;
+    }
+    .deck-dot.active {
+      width: 20px;
+      background: var(--orange);
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .from-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFDF8;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--ink);
+      box-shadow: 0 2px 0 rgba(66, 50, 41, 0.12);
+    }
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFE7C4;
+      border: 2px dashed var(--caramel);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--caramel);
+      transform: rotate(2deg);
+    }
+    .hero-title-row {
+      padding-right: 104px;
+    }
+    .dest-name {
+      font-family: "Yuanti SC", "Hiragino Maru Gothic ProN", "PingFang SC", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+    .dest-sub {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--caramel);
+      margin-top: 3px;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-right: 98px;
+    }
+    .h-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.8px solid var(--ink);
+      background: #FFFDF8;
+      color: var(--ink);
+    }
+    .h-tag.mint { background: #E6F7F2; color: #226F5E; }
+    .h-tag.butter { background: var(--butter); color: var(--ink); }
+    .h-tag.sky { background: #E9F6FD; color: #276487; }
+
+    .hero-note {
+      margin-top: 10px;
+      background: rgba(255, 253, 248, 0.94);
+      border: 2px solid rgba(66, 50, 41, 0.22);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      position: relative;
+      z-index: 2;
+    }
+    .hero-landmark-sticker {
+      position: absolute;
+      right: 12px;
+      top: 48px;
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: #FFFDF8;
+      border: 2.8px solid var(--ink);
+      box-shadow: 0 4px 0 rgba(66, 50, 41, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      pointer-events: none;
+      transform: rotate(5deg);
+      z-index: 2;
+    }
+    .hero-landmark-sticker.is-3d {
+      right: 6px;
+      top: 38px;
+      width: 114px;
+      height: 114px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      transform: rotate(3deg);
+    }
+    .lm-3d-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 6px 8px rgba(66, 50, 41, 0.2));
+    }
+    .hero-landmark-sticker svg {
+      width: 56px;
+      height: 56px;
+      display: block;
+    }
+    .hero-landmark-cap {
+      font-size: 9px;
+      font-weight: 900;
+      color: var(--caramel);
+      line-height: 1;
+      margin-top: 1px;
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 快捷指标 3 格 */
+    .quick-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .metric-box {
+      background: var(--card-bg);
+      border: 2.2px solid var(--ink);
+      border-radius: 16px;
+      padding: 9px 8px;
+      text-align: center;
+      box-shadow: 0 3px 0 rgba(66, 50, 41, 0.14);
+    }
+    .metric-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+    .metric-val {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* 分段切换胶囊 */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(255, 253, 248, 0.85);
+      border: 2.4px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 0 rgba(66, 50, 41, 0.12);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 7px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, transform 110ms var(--ease-out);
+    }
+    .tab-btn.active {
+      background: var(--butter);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 2px var(--ink);
+    }
+    .tab-btn:active { transform: scale(0.96); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* 手账卡片通用 */
+    .journal-card {
+      background: var(--card-bg);
+      border: 2.4px solid var(--ink);
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 0 rgba(66, 50, 41, 0.14);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .day-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+      background: var(--butter);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 11px;
+    }
+    .day-badge.day2 { background: #DFF5EE; }
+    .day-badge.food { background: #FFE6DA; }
+    .day-badge.tips { background: #E6F4FC; }
+    .card-sub {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    /* 时间轴 */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      padding-left: 16px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--ink) 0 5px,
+        transparent 5px 10px
+      );
+      opacity: 0.35;
+    }
+    .tl-item {
+      position: relative;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 5px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 2.2px solid var(--ink);
+    }
+    .tl-time {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--caramel);
+      margin-bottom: 1px;
+    }
+    .tl-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .tl-desc {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* 打卡与美食清单 */
+    .chip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .spot-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFF8EC;
+      border: 2px solid rgba(66, 50, 41, 0.18);
+      border-radius: 14px;
+      padding: 9px 11px;
+    }
+    .spot-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      background: var(--butter);
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .spot-ico.food { background: #FFDCD1; }
+    .spot-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .spot-tip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    /* 交通与打包清单 */
+    .tip-row {
+      display: flex;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 7px 0;
+      border-bottom: 1.5px dashed rgba(66, 50, 41, 0.14);
+    }
+    .tip-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .tip-k {
+      font-weight: 900;
+      color: var(--caramel);
+      min-width: 58px;
+      flex-shrink: 0;
+    }
+    .tip-v { font-weight: 700; color: var(--ink); }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 12px;
+      background: #FFF8EC;
+      border: 2px solid rgba(66, 50, 41, 0.22);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+    }
+    .check-item.done {
+      background: #E8F8F2;
+      border-color: var(--ink);
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+    .check-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 2px solid var(--ink);
+      background: #FFFDF8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .check-item.done .check-box {
+      background: var(--mint);
+      color: var(--ink);
+    }
+
+    /* 底部固定操作栏 */
+    .bottom-dock {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 9px;
+      padding: 10px 16px 16px;
+      background: rgba(255, 249, 238, 0.94);
+      backdrop-filter: blur(8px);
+      border-top: 2px dashed rgba(66, 50, 41, 0.14);
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      flex: 1;
+      height: 44px;
+      border-radius: 999px;
+      background: #FFFDF8;
+      color: var(--ink);
+      border: 2.4px solid var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 110ms var(--ease-out), box-shadow 110ms var(--ease-out);
+    }
+    .btn-ghost:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .btn-coral {
+      flex: 1.25;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #FFFFFF;
+      border: 2.4px solid var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 110ms var(--ease-out), box-shadow 110ms var(--ease-out);
+    }
+    .btn-coral:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* 轻提示 */
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--ink);
+      color: #FFFDF8;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity 200ms ease, transform 200ms var(--ease-out);
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sunburst-bg { animation: none !important; }
+    }
+  
+    /* 高铁 / 自驾 / 轮渡 图标与配色区分 */
+    .mode-rail { background: #E3F6EE !important; color: #1E6B50 !important; border-color: #9ED9C0 !important; }
+    .mode-drive { background: #FFF0E0 !important; color: #A64B17 !important; border-color: #F2C199 !important; }
+    .mode-ship { background: #E4F2FC !important; color: #1F5E8C !important; border-color: #A5D2EE !important; }
+
+    /* 右上角好评星星按钮 & 登录入口 & 评分弹窗 */
+    .icon-pill.is-rated {
+      background: var(--butter);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .icon-pill .star-ico {
+      font-size: 13px;
+      line-height: 1;
+    }
+    .stage-user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid #423229;
+      background: #FFF9EE;
+      color: #423229;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px 3px 4px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 2px 0 rgba(66, 50, 41, 0.12);
+    }
+    .stage-user-chip.guest {
+      padding: 4px 11px;
+      background: #FFFFFF;
+      border-color: #E4D2C2;
+    }
+    .stage-user-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #423229;
+      background: var(--butter);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .stage-user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rate-modal-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      background: rgba(43, 27, 21, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      backdrop-filter: blur(2px);
+    }
+    .rate-modal-mask.show {
+      display: flex;
+    }
+    .rate-sheet {
+      width: 100%;
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      padding: 16px 16px 15px;
+      box-shadow: 0 12px 28px rgba(43, 27, 21, 0.28);
+      animation: ratePopUp 220ms var(--ease-pop);
+    }
+    @keyframes ratePopUp {
+      from { transform: translateY(20px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .rate-sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rate-sheet-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .rate-sheet-sub {
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .rate-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #FFF8EC;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .rate-user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFF6E6;
+      border: 1.8px dashed #D8B494;
+      border-radius: 14px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .rate-user-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .rate-user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--butter);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .rate-user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rate-login-link {
+      color: var(--caramel);
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 11.5px;
+    }
+    .rate-stars-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 4px 0 6px;
+    }
+    .rate-star-btn {
+      background: none;
+      border: none;
+      font-size: 34px;
+      line-height: 1;
+      cursor: pointer;
+      color: #E2D2C0;
+      transition: transform 160ms var(--ease-pop), color 120ms ease;
+      padding: 2px;
+    }
+    .rate-star-btn.active {
+      color: #FFB400;
+      text-shadow: 0 2px 0 rgba(66, 50, 41, 0.16);
+      transform: scale(1.08);
+    }
+    .rate-star-btn:active {
+      transform: scale(0.92);
+    }
+    .rate-score-label {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--caramel);
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+    .rate-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .rate-tag-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      background: #FFF8EC;
+      border: 1.8px solid #DFCBB7;
+      border-radius: 999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: all 140ms var(--ease-out);
+    }
+    .rate-tag-btn.selected {
+      background: var(--butter);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .rate-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--cream-bg);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 9px 11px;
+      resize: none;
+      height: 68px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .rate-textarea:focus {
+      box-shadow: 0 0 0 3px rgba(254, 225, 146, 0.7);
+    }
+    .rate-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .rate-clear-btn {
+      flex: 0 0 82px;
+      height: 40px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #F4EDE2;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rate-submit-btn {
+      flex: 1;
+      height: 40px;
+      border-radius: 999px;
+      border: 2.2px solid var(--ink);
+      background: var(--coral);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+    }
+    .rate-submit-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* 城市页内展示：旅友星级好评与评论区 */
+    .reviews-card {
+      background: var(--card-bg);
+      border: 2.4px solid var(--ink);
+      border-radius: 22px;
+      padding: 14px;
+      margin-top: 2px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 0 rgba(66, 50, 41, 0.14);
+    }
+    .reviews-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reviews-avg {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--caramel);
+    }
+    .reviews-write-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--ink);
+      background: var(--butter);
+      border: 1.8px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(66, 50, 41, 0.14);
+    }
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .review-empty {
+      text-align: center;
+      padding: 16px 10px;
+      background: #FFF8EC;
+      border: 1.8px dashed rgba(66, 50, 41, 0.22);
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .review-item {
+      background: #FFF9EE;
+      border: 2px solid rgba(66, 50, 41, 0.2);
+      border-radius: 16px;
+      padding: 11px 12px;
+    }
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .review-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .review-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--butter);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .review-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .review-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .review-name {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .review-plat {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1.2px solid currentColor;
+    }
+    .review-plat.wx { color: #097A3E; background: #E2F8EB; }
+    .review-plat.xhs { color: #C91A34; background: #FFE8EC; }
+    .review-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+    .review-stars {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #F5A623;
+      line-height: 1;
+    }
+    .review-time {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .review-del-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+    .review-del-btn:hover {
+      background: rgba(66, 50, 41, 0.08);
+      color: var(--cherry);
+    }
+    .review-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .review-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--caramel);
+      background: #FFF2D6;
+      border: 1.4px solid #E5C294;
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+    .review-comment {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .rate-login-action {
+      color: #FFFFFF;
+      background: var(--coral);
+      border: 1.6px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-bar">
+    <span>周末去哪儿？ · 盲盒目的地手账</span>
+    <div class="stage-links">
+      <a class="stage-btn" href="./splash.html">← 返回进入页</a>
+      <a class="stage-btn" id="stageBackUnbox" href="./unbox.html">重新拆盲盒</a>
+    </div>
+  </div>
+
+  <div class="phone-frame">
+    <div class="sunburst-bg"></div>
+
+    <header class="top-bar">
+      <a class="icon-pill" id="backUnboxBtn" href="./unbox.html">← 换盲盒</a>
+      <span class="route-pill" id="routePill">上海 ➔ 苏州</span>
+      <button class="icon-pill" id="rateTopBtn" type="button"><span class="star-ico">⭐</span> <span id="rateTopText">好评</span></button>
+    </header>
+
+    <main class="scroll-body">
+      <!-- 可左右滑动的手账明信片 + 实拍景点/美食照片卡 -->
+      <section class="hero-deck-wrap" aria-label="目的地卡片与实拍图集">
+        <div class="hero-carousel" id="heroCarousel">
+          <!-- Slide 1: 目的地手账封面卡 -->
+          <div class="hero-slide hero-card">
+            <div>
+              <div class="hero-top">
+                <span class="from-badge" id="fromBadge">📍 上海出发</span>
+                <span class="stamp-tag">盲盒已解锁 ✨</span>
+              </div>
+              <div class="hero-title-row">
+                <h1 class="dest-name" id="destName">苏州</h1>
+                <div class="dest-sub" id="destSub">平江路园林慢游</div>
+              </div>
+              <div class="hero-tags" id="heroTags"></div>
+            </div>
+            <div>
+              <p class="hero-note" id="destNote"></p>
+              <div style="display:flex;justify-content:flex-end;">
+                <span class="swipe-photo-hint" id="swipePhotoHint">👈 左右滑看景点&美食实拍</span>
+              </div>
+            </div>
+            <div class="hero-landmark-sticker" id="heroLandmarkSticker" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="deck-controls">
+          <button class="deck-arrow" id="deckPrev" type="button" aria-label="上一张">‹</button>
+          <div class="deck-dots" id="deckDots"></div>
+          <button class="deck-arrow" id="deckNext" type="button" aria-label="下一张">›</button>
+        </div>
+      </section>
+
+      <!-- 3 项速览指标 -->
+      <section class="quick-metrics">
+        <div class="metric-box">
+          <div class="metric-label">建议时长</div>
+          <div class="metric-val">2天1晚</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">人均预算</div>
+          <div class="metric-val" id="metricBudget">¥600-900</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">推荐住宿区</div>
+          <div class="metric-val" id="metricStay">平江路周边</div>
+        </div>
+      </section>
+
+      <!-- 分段切换 -->
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="plan">2天1晚行程</button>
+        <button class="tab-btn" type="button" data-tab="spots">必打卡&美食</button>
+        <button class="tab-btn" type="button" data-tab="tips">交通&清单</button>
+      </nav>
+
+      <!-- Panel 1: 2天1晚行程 -->
+      <section class="tab-panel active" id="panel-plan">
+        <div class="journal-card">
+          <div class="card-head">
+            <span class="day-badge">☀️ Day 1 · 周六出发</span>
+            <span class="card-sub">轻松抵达 · 精华慢逛</span>
+          </div>
+          <div class="timeline" id="day1List"></div>
+        </div>
+
+        <div class="journal-card">
+          <div class="card-head">
+            <span class="day-badge day2">🌿 Day 2 · 周日返程</span>
+            <span class="card-sub">睡到自然醒 · 满血回家</span>
+          </div>
+          <div class="timeline" id="day2List"></div>
+        </div>
+      </section>
+
+      <!-- Panel 2: 必打卡 & 美食 -->
+      <section class="tab-panel" id="panel-spots">
+        <div class="journal-card">
+          <div class="card-head">
+            <span class="day-badge">📸 必打卡地标</span>
+            <span class="card-sub">按顺路排好</span>
+          </div>
+          <div class="chip-list" id="spotList"></div>
+        </div>
+
+        <div class="journal-card">
+          <div class="card-head">
+            <span class="day-badge food">🍜 必吃地道风味</span>
+            <span class="card-sub">跟着吃不踩雷</span>
+          </div>
+          <div class="chip-list" id="foodList"></div>
+        </div>
+      </section>
+
+      <!-- Panel 3: 交通 & 打包清单 -->
+      <section class="tab-panel" id="panel-tips">
+        <div class="journal-card">
+          <div class="card-head">
+            <span class="day-badge tips" id="tipsBadge">🚄 交通与住宿贴士</span>
+            <span class="card-sub" id="tipsFromSub">出发指南</span>
+          </div>
+          <div id="tipsRows"></div>
+        </div>
+
+        <div class="journal-card">
+          <div class="card-head">
+            <span class="day-badge">🎒 周末打包清单</span>
+            <span class="card-sub">点击打勾</span>
+          </div>
+          <div class="checklist" id="checklist"></div>
+        </div>
+      </section>
+
+      <!-- 城市页星级好评与评论展示区 -->
+      <section class="reviews-card" id="reviewsSection" aria-label="旅友星级好评">
+        <div class="card-head">
+          <span class="day-badge">⭐ 旅友真实好评</span>
+          <div class="reviews-head-right">
+            <span class="reviews-avg" id="reviewsAvgText">暂无评分</span>
+            <button class="reviews-write-btn" id="openRateFromListBtn" type="button">✍️ 写好评</button>
+          </div>
+        </div>
+        <div class="reviews-list" id="reviewsList"></div>
+      </section>
+    </main>
+
+    <footer class="bottom-dock">
+      <a class="btn-ghost" id="bottomReunbox" href="./unbox.html">🎲 再抽一个</a>
+      <button class="btn-coral" id="shareBtn" type="button">📤 复制给旅行搭子</button>
+    </footer>
+
+    <div class="rate-modal-mask" id="rateModal" role="dialog" aria-modal="true" aria-labelledby="rateSheetTitle">
+      <div class="rate-sheet">
+        <div class="rate-sheet-head">
+          <div>
+            <div class="rate-sheet-title" id="rateSheetTitle">给这趟盲盒打个星 ⭐</div>
+            <div class="rate-sheet-sub" id="rateSheetSub">你的好评会保存在本地手账</div>
+          </div>
+          <button class="rate-close-btn" id="rateCloseBtn" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="rate-user-bar">
+          <div class="rate-user-left">
+            <span class="rate-user-avatar" id="rateUserAvatar"><img src="../assets/avatars/pudding_travel.png" alt="头像" /></span>
+            <span id="rateUserLabel">游客模式（未登录）</span>
+          </div>
+          <span class="rate-login-link" id="rateLoginStatus">本地手账</span>
+        </div>
+        <div class="rate-stars-row" id="rateStarsRow">
+          <button class="rate-star-btn" type="button" data-star="1" aria-label="1星">★</button>
+          <button class="rate-star-btn" type="button" data-star="2" aria-label="2星">★</button>
+          <button class="rate-star-btn" type="button" data-star="3" aria-label="3星">★</button>
+          <button class="rate-star-btn" type="button" data-star="4" aria-label="4星">★</button>
+          <button class="rate-star-btn" type="button" data-star="5" aria-label="5星">★</button>
+        </div>
+        <div class="rate-score-label" id="rateScoreLabel">点亮星星，收藏这次周末灵感</div>
+        <div class="rate-tags-wrap" id="rateTagsWrap">
+          <button class="rate-tag-btn" type="button" data-tag="出片率超高">出片率超高</button>
+          <button class="rate-tag-btn" type="button" data-tag="美食踩雷零">美食踩雷零</button>
+          <button class="rate-tag-btn" type="button" data-tag="交通超省心">交通超省心</button>
+          <button class="rate-tag-btn" type="button" data-tag="松弛感拉满">松弛感拉满</button>
+          <button class="rate-tag-btn" type="button" data-tag="适合带搭子">适合带搭子</button>
+        </div>
+        <textarea class="rate-textarea" id="rateCommentInput" maxlength="140" placeholder="写一句打卡心得或想安利给搭子的理由（选填）"></textarea>
+        <div class="rate-actions">
+          <button class="rate-clear-btn" id="rateClearBtn" type="button">清空草稿</button>
+          <button class="rate-submit-btn" id="rateSubmitBtn" type="button">保存好评 ⭐</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">已复制周末攻略给搭子！</div>
+  </div>
+
+  <script src="./cities_data.js?v=20261223"></script>
+  <script>
+    /* ============================================================
+     * 全 7 城出发 · 36 个盲盒目的地完整数据（与 unbox.html 保持同步）
+     * ============================================================ */
+    const CITY_DB = window.WEEKEND_CITY_DB || {};
+
+    /* 读取 URL 参数：?from=shanghai&dest=苏州 */
+    const params = new URLSearchParams(window.location.search);
+    const fromId = CITY_DB[params.get('from')] ? params.get('from') : 'shanghai';
+    const fromCity = CITY_DB[fromId];
+    const destParam = params.get('dest');
+    const item = fromCity.destinations.find(d => d.dest === destParam) || fromCity.destinations[0];
+
+    const spots = item.spot.split('+').map(s => s.trim()).filter(Boolean);
+    const foods = item.food.split('、').map(f => f.trim()).filter(Boolean);
+
+    /* 更新页面标题与返回链接（带上原出发城市） */
+    document.title = `周末去哪儿？ · ${fromCity.name}出发去${item.dest}`;
+    const unboxHref = `./unbox.html?city=${encodeURIComponent(fromId)}`;
+    document.getElementById('stageBackUnbox').href = unboxHref;
+    document.getElementById('backUnboxBtn').href = unboxHref;
+    document.getElementById('bottomReunbox').href = unboxHref;
+
+    /* 渲染头部手账明信片 */
+    document.getElementById('routePill').textContent = `${fromCity.name} ➔ ${item.dest}`;
+    document.getElementById('fromBadge').textContent = `📍 ${fromCity.name}出发`;
+    document.getElementById('destName').textContent = item.dest;
+    document.getElementById('destSub').textContent = item.subtitle;
+    document.getElementById('destNote').textContent = `“${item.note}”`;
+    document.getElementById('metricBudget').textContent = item.budget;
+    document.getElementById('metricStay').textContent = item.stay;
+    document.getElementById('tipsFromSub').textContent = `${fromCity.name} ➔ ${item.dest}`;
+    const tipsEl = document.getElementById('tipsBadge');
+    if (tipsEl) { const hasR = /(高铁|城铁|城轨|动车|火车)/.test(item.transport); const hasD = /自驾/.test(item.transport); const icon = (hasR && hasD) ? '🚄🚗' : (hasD ? '🚗' : (/(船|渡轮)/.test(item.transport) ? '⛴️' : '🚄')); tipsEl.textContent = `${icon} 交通与住宿贴士`; }
+
+    /* 根据交通方式自动区分小图标：🚄 高铁/城铁/城轨 · 🚗 自驾 · ⛴️ 渡轮/船 */
+    function formatTransportTags(text, tagClass) {
+      const raw = String(text || '').trim();
+      const parts = raw.split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean);
+      if (parts.length <= 1) {
+        const icon = getTransportIcon(raw);
+        const cls = getTransportTone(raw, tagClass);
+        return `<span class="${cls}">${icon} ${raw}</span>`;
+      }
+      return parts.map(p => {
+        const icon = getTransportIcon(p);
+        const cls = getTransportTone(p, tagClass);
+        return `<span class="${cls}">${icon} ${p}</span>`;
+      }).join('');
+    }
+    function getTransportIcon(seg) {
+      if (/(高铁|城铁|城轨|动车|火车)/.test(seg)) return '🚄';
+      if (/自驾/.test(seg)) return '🚗';
+      if (/(船|渡轮|口岸)/.test(seg)) return '⛴️';
+      return '🧭';
+    }
+    function getTransportTone(seg, baseCls) {
+      if (/(高铁|城铁|城轨|动车|火车)/.test(seg)) return `${baseCls} mode-rail`;
+      if (/自驾/.test(seg)) return `${baseCls} mode-drive`;
+      if (/(船|渡轮|口岸)/.test(seg)) return `${baseCls} mode-ship`;
+      return baseCls;
+    }
+    function formatTransportPlain(text) {
+      const raw = String(text || '').trim();
+      const parts = raw.split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean);
+      return parts.map(p => `${getTransportIcon(p)} ${p}`).join(' / ');
+    }
+
+    document.getElementById('heroTags').innerHTML = `
+      ${formatTransportTags(item.transport, 'h-tag')}
+      <span class="h-tag butter">✨ ${item.vibe}</span>
+      <span class="h-tag sky">🗓️ 周末 2天1晚</span>
+    `;
+
+    /* 36 个盲盒目的地的专属手绘 Q 版地标贴纸（与整体手绘粗描边风格 100% 统一） */
+    const DEST_LANDMARKS = {
+      '苏州': { label: '园林月亮门', svg: `<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="13" width="32" height="26" rx="4" fill="#FFFDF8" stroke="#423229" stroke-width="2.4"/><path d="M6 15 Q24 6 42 15" fill="#6B7D8C" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="28" r="9" fill="#BCE5F9" stroke="#423229" stroke-width="2.4"/><path d="M16 32 Q24 29 32 32" stroke="#423229" stroke-width="2" stroke-linecap="round"/><path d="M19 30 Q24 26 29 30 Z" fill="#F2B472" stroke="#423229" stroke-width="1.8"/><path d="M33 17 Q37 22 35 27" stroke="#62B878" stroke-width="2.2" stroke-linecap="round"/></svg>` },
+      '莫干山·德清': { label: '竹海小洋楼', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M11 41 V10 M16 41 V16 M37 41 V11" stroke="#56B06E" stroke-width="3" stroke-linecap="round"/><path d="M11 18 L6 15 M11 26 L6 23 M37 19 L42 16 M37 27 L42 24" stroke="#56B06E" stroke-width="2.2" stroke-linecap="round"/><path d="M16 24 L26 16 L36 24 Z" fill="#FF8B64" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><rect x="19" y="24" width="14" height="16" rx="2" fill="#FFFDF8" stroke="#423229" stroke-width="2.3"/><rect x="24" y="31" width="4" height="9" rx="1.5" fill="#F2B472" stroke="#423229" stroke-width="1.8"/><line x1="7" y1="41" x2="41" y2="41" stroke="#423229" stroke-width="2.4" stroke-linecap="round"/></svg>` },
+      '杭州': { label: '雷峰塔西湖', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M24 5 V10" stroke="#423229" stroke-width="2.4" stroke-linecap="round"/><path d="M18 14 L24 9 L30 14 Z" fill="#E89A5D" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 21 L24 16 L33 21 Z" fill="#F5C38A" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 28 L24 23 L35 28 Z" fill="#E89A5D" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><rect x="16" y="28" width="16" height="9" fill="#FBE0AC" stroke="#423229" stroke-width="2.2"/><path d="M8 39 Q16 36 24 39 Q32 42 40 39" stroke="#62BEE3" stroke-width="2.8" stroke-linecap="round"/></svg>` },
+      '丽水·松阳': { label: '悬崖夯土村', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M6 40 Q20 26 42 36 L42 42 L6 42 Z" fill="#8ED4A4" stroke="#423229" stroke-width="2.2"/><rect x="14" y="22" width="13" height="12" rx="1.5" fill="#F5C478" stroke="#423229" stroke-width="2.2"/><path d="M12 23 L20.5 16 L29 23 Z" fill="#6B7D8C" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><rect x="27" y="26" width="10" height="9" rx="1.5" fill="#F9D59B" stroke="#423229" stroke-width="2.2"/><path d="M25 27 L32 21 L39 27 Z" fill="#6B7D8C" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><circle cx="36" cy="12" r="4" fill="#FEE192" stroke="#423229" stroke-width="2"/></svg>` },
+      '扬州': { label: '瘦西湖五亭桥', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M18 17 L24 11 L30 17 Z" fill="#FFD166" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><rect x="20" y="17" width="8" height="7" fill="#E64B4B" stroke="#423229" stroke-width="2"/><path d="M9 21 L14 16 L19 21 Z M29 21 L34 16 L39 21 Z" fill="#FFD166" stroke="#423229" stroke-width="2" stroke-linejoin="round"/><path d="M8 24 H40 V35 H35 A4 4 0 0 0 27 35 H21 A4 4 0 0 0 13 35 H8 Z" fill="#FFFDF8" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><path d="M7 39 Q16 36 24 39 Q32 42 41 39" stroke="#62BEE3" stroke-width="2.8" stroke-linecap="round"/></svg>` },
+      '舟山·东极岛': { label: '海岛红白灯塔', svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="36" cy="13" r="5" fill="#FF9E64" stroke="#423229" stroke-width="2"/><path d="M19 16 L24 10 L29 16 Z" fill="#E64B4B" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><rect x="20" y="16" width="8" height="5" fill="#FEE192" stroke="#423229" stroke-width="2"/><path d="M18 21 H30 L32 37 H16 Z" fill="#FFFDF8" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><path d="M17.5 27 H30.5 M17 32 H31" stroke="#E64B4B" stroke-width="3.2"/><path d="M7 39 Q15 35 24 39 Q33 43 41 39" stroke="#5BB8E0" stroke-width="2.8" stroke-linecap="round"/></svg>` },
+      '秦皇岛·阿那亚': { label: '海边白色礼堂', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M24 8 L37 31 H11 Z" fill="#FFFDF8" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/><line x1="24" y1="5" x2="24" y2="10" stroke="#423229" stroke-width="2.2" stroke-linecap="round"/><rect x="22" y="21" width="4" height="10" rx="2" fill="#BCE5F9" stroke="#423229" stroke-width="1.8"/><path d="M14 31 V37 M34 31 V37" stroke="#423229" stroke-width="2.4" stroke-linecap="round"/><path d="M7 39 Q16 35 24 39 Q32 43 41 39" stroke="#62BEE3" stroke-width="2.8" stroke-linecap="round"/></svg>` },
+      '天津': { label: '天津之眼', svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="21" r="13" fill="#FFFDF8" stroke="#423229" stroke-width="2.5"/><circle cx="24" cy="21" r="5" fill="#FEE192" stroke="#423229" stroke-width="2"/><path d="M24 8 V34 M11 21 H37 M15 12 L33 30 M33 12 L15 30" stroke="#8A6552" stroke-width="1.4"/><path d="M15 38 L24 25 L33 38" stroke="#423229" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40 Q16 37 24 40 Q32 43 40 40" stroke="#62BEE3" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+      '承德·金山岭': { label: '金山岭长城', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M7 39 Q18 25 41 35 L41 41 L7 41 Z" fill="#98D6A4" stroke="#423229" stroke-width="2.2"/><path d="M12 31 L12 18 H15 V21 H19 V18 H23 V21 H27 V18 H30 V31 Z" fill="#EBC493" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><rect x="19" y="25" width="4" height="6" rx="2" fill="#423229"/><path d="M29 27 L40 23 V30 L29 33" fill="#F5D6A8" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/></svg>` },
+      '大同': { label: '千年悬空寺', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M8 41 L12 10 L38 10 L35 41 Z" fill="#D9B28C" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 21 L24 14 L34 21 Z" fill="#E64B4B" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><rect x="16" y="21" width="16" height="9" fill="#FEE192" stroke="#423229" stroke-width="2.2"/><path d="M18 30 V41 M24 30 V41 M30 30 V41" stroke="#423229" stroke-width="2.2" stroke-linecap="round"/></svg>` },
+      '古北水镇': { label: '水镇红灯笼', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M10 18 L24 10 L38 18 Z" fill="#6B7D8C" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><rect x="13" y="18" width="22" height="18" fill="#FFFDF8" stroke="#423229" stroke-width="2.3"/><ellipse cx="24" cy="27" rx="6" ry="5" fill="#E64B4B" stroke="#423229" stroke-width="2"/><line x1="24" y1="18" x2="24" y2="22" stroke="#423229" stroke-width="2"/><path d="M8 39 Q16 36 24 39 Q32 42 40 39" stroke="#62BEE3" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+      '惠州·双月湾': { label: '双月海湾', svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="35" cy="13" r="5" fill="#FFD166" stroke="#423229" stroke-width="2.2"/><path d="M16 37 Q18 24 14 17" stroke="#8A5A36" stroke-width="2.8" stroke-linecap="round"/><path d="M14 17 Q8 14 7 19 M14 17 Q17 11 22 14 M14 17 Q20 17 21 22" stroke="#56B06E" stroke-width="2.4" stroke-linecap="round"/><path d="M8 36 Q16 31 24 36 Q32 41 40 36" stroke="#5BB8E0" stroke-width="3" stroke-linecap="round"/><path d="M10 41 Q18 37 26 41 Q34 44 40 41" stroke="#8ED4C4" stroke-width="2.4" stroke-linecap="round"/></svg>` },
+      '香港·西贡/长洲': { label: '港风叮叮车', svg: `<svg viewBox="0 0 48 48" fill="none"><rect x="13" y="11" width="22" height="27" rx="5" fill="#56B06E" stroke="#423229" stroke-width="2.4"/><rect x="16" y="15" width="16" height="8" rx="2" fill="#BCE5F9" stroke="#423229" stroke-width="2"/><rect x="16" y="26" width="16" height="7" rx="2" fill="#FEE192" stroke="#423229" stroke-width="2"/><line x1="24" y1="6" x2="24" y2="11" stroke="#423229" stroke-width="2.4" stroke-linecap="round"/><circle cx="18" cy="39" r="2.5" fill="#423229"/><circle cx="30" cy="39" r="2.5" fill="#423229"/></svg>` },
+      '顺德': { label: '双皮奶甜品', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M18 16 Q18 11 21 10 M25 15 Q25 10 28 9" stroke="#F28C38" stroke-width="2.2" stroke-linecap="round"/><path d="M10 23 H38 C38 33 32 39 24 39 C16 39 10 33 10 23 Z" fill="#FFFDF8" stroke="#423229" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="24" cy="23" rx="14" ry="4" fill="#FEE192" stroke="#423229" stroke-width="2.3"/><circle cx="21" cy="23" r="1.8" fill="#C46A28"/><circle cx="26" cy="24" r="1.8" fill="#C46A28"/><line x1="15" y1="41" x2="33" y2="41" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+      '汕尾·红海湾': { label: '风车海湾', svg: `<svg viewBox="0 0 48 48" fill="none"><line x1="24" y1="19" x2="24" y2="38" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/><path d="M24 19 L24 8 M24 19 L34 25 M24 19 L14 25" stroke="#FF7350" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="19" r="3" fill="#FFFDF8" stroke="#423229" stroke-width="2.2"/><path d="M8 39 Q16 35 24 39 Q32 43 40 39" stroke="#5BB8E0" stroke-width="2.8" stroke-linecap="round"/></svg>` },
+      '清远·英西峰林': { label: '峰林热气球', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M7 40 Q14 22 21 40 M18 40 Q27 18 36 40 M31 40 Q37 26 42 40" fill="#8ED4A4" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><circle cx="33" cy="14" r="6" fill="#FF8B64" stroke="#423229" stroke-width="2.2"/><rect x="31" y="21" width="4" height="3" fill="#C46A28" stroke="#423229" stroke-width="1.6"/></svg>` },
+      '珠海·外伶仃岛': { label: '玻璃海帆船', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M24 9 L24 31 L13 31 Z" fill="#FFFDF8" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><path d="M24 12 L35 31 L24 31 Z" fill="#FEE192" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><path d="M10 31 H38 L34 37 H14 Z" fill="#FF7350" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><path d="M7 40 Q16 37 24 40 Q32 43 41 40" stroke="#5BB8E0" stroke-width="2.8" stroke-linecap="round"/></svg>` },
+      '开平·碉楼古村': { label: '岭南碉楼', svg: `<svg viewBox="0 0 48 48" fill="none"><rect x="15" y="14" width="18" height="26" rx="2" fill="#F5D6A8" stroke="#423229" stroke-width="2.4"/><path d="M12 14 H36 V18 H12 Z" fill="#E89A5D" stroke="#423229" stroke-width="2.2"/><path d="M19 14 Q24 6 29 14 Z" fill="#FEE192" stroke="#423229" stroke-width="2.2"/><rect x="19" y="22" width="3.5" height="5" rx="1" fill="#423229"/><rect x="25.5" y="22" width="3.5" height="5" rx="1" fill="#423229"/><rect x="21.5" y="32" width="5" height="8" rx="2" fill="#C46A28" stroke="#423229" stroke-width="1.8"/><line x1="9" y1="40" x2="39" y2="40" stroke="#423229" stroke-width="2.5" stroke-linecap="round"/></svg>` },
+      '潮州': { label: '广济桥牌坊', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M8 15 Q24 9 40 15 L37 19 H11 Z" fill="#E64B4B" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><rect x="16" y="19" width="16" height="5" fill="#FEE192" stroke="#423229" stroke-width="2"/><path d="M13 19 V40 M20 24 V40 M28 24 V40 M35 19 V40" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/><line x1="8" y1="40" x2="40" y2="40" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+      '从化·溪头村': { label: '山谷暖温泉', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M17 20 Q15 14 19 11 M24 19 Q22 13 26 10 M31 20 Q29 14 33 11" stroke="#FF7350" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="24" cy="32" rx="16" ry="8" fill="#BCE5F9" stroke="#423229" stroke-width="2.5"/><path d="M14 33 Q24 29 34 33" stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round"/></svg>` },
+      '桂林·阳朔': { label: '漓江山水筏', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M8 35 Q15 11 22 35 M19 35 Q28 8 37 35 M31 35 Q37 18 42 35" fill="#8ED4C4" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><path d="M12 36 H36" stroke="#C46A28" stroke-width="3.2" stroke-linecap="round"/><path d="M7 40 Q16 37 24 40 Q32 43 41 40" stroke="#62BEE3" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+      '乐山': { label: '萌系乐山大佛', svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="10" r="4" fill="#F5C478" stroke="#423229" stroke-width="2.2"/><ellipse cx="24" cy="23" rx="11" ry="10" fill="#FBE0AC" stroke="#423229" stroke-width="2.4"/><path d="M11 22 V28 M37 22 V28" stroke="#423229" stroke-width="2.6" stroke-linecap="round"/><path d="M19 22 Q21 20 23 22 M25 22 Q27 20 29 22" stroke="#423229" stroke-width="2" stroke-linecap="round"/><path d="M21 27 Q24 29 27 27" stroke="#423229" stroke-width="2" stroke-linecap="round"/><path d="M12 39 Q24 31 36 39" fill="#E89A5D" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/></svg>` },
+      '青城山·都江堰': { label: '南桥蓝眼泪', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M10 19 Q24 10 38 19 Z" fill="#62B878" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><rect x="12" y="19" width="24" height="11" fill="#FEE192" stroke="#423229" stroke-width="2.3"/><path d="M16 19 V30 M24 19 V30 M32 19 V30" stroke="#423229" stroke-width="2"/><path d="M8 35 Q16 31 24 35 Q32 39 40 35" stroke="#38B6FF" stroke-width="3.2" stroke-linecap="round"/><path d="M10 40 Q18 37 26 40 Q34 43 40 40" stroke="#8ED4C4" stroke-width="2.4" stroke-linecap="round"/></svg>` },
+      '毕棚沟·理县': { label: '雪山彩林', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M6 39 L19 12 L32 39 Z" fill="#9CC8E8" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 22 L19 12 L24 22 L21 20 L19 23 L17 20 Z" fill="#FFFDF8" stroke="#423229" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 39 L33 20 L42 39 Z" fill="#F2B472" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/><path d="M29 28 L33 20 L37 28 Z" fill="#FFFDF8" stroke="#423229" stroke-width="1.8" stroke-linejoin="round"/></svg>` },
+      '峨眉山': { label: '峨眉金顶', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M11 23 L24 13 L37 23 Z" fill="#FFD166" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/><rect x="15" y="23" width="18" height="11" fill="#FFFDF8" stroke="#423229" stroke-width="2.3"/><circle cx="24" cy="9" r="3" fill="#FF8B64" stroke="#423229" stroke-width="2"/><path d="M7 38 Q13 33 19 37 Q25 32 31 37 Q37 33 42 38" stroke="#BCE5F9" stroke-width="3.5" stroke-linecap="round"/></svg>` },
+      '重庆': { label: '洪崖洞轻轨', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M11 16 L24 9 L37 16 Z" fill="#E64B4B" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><rect x="13" y="16" width="22" height="10" fill="#FEE192" stroke="#423229" stroke-width="2.2"/><rect x="10" y="26" width="28" height="13" fill="#F5C478" stroke="#423229" stroke-width="2.3"/><rect x="15" y="29" width="18" height="6" rx="3" fill="#62BEE3" stroke="#423229" stroke-width="2"/><circle cx="19" cy="32" r="1.2" fill="#FFF"/><circle cx="24" cy="32" r="1.2" fill="#FFF"/><circle cx="29" cy="32" r="1.2" fill="#FFF"/></svg>` },
+      '华山': { label: '华山险峰缆车', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M6 40 L17 11 L26 29 L33 16 L42 40 Z" fill="#E2C3A3" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/><line x1="7" y1="13" x2="41" y2="8" stroke="#423229" stroke-width="2"/><rect x="25" y="11" width="8" height="6" rx="2" fill="#FF7350" stroke="#423229" stroke-width="2"/></svg>` },
+      '汉中·留坝': { label: '秦岭小木屋', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M12 39 L12 24 M8 31 L12 21 L16 31 Z" fill="#62B878" stroke="#423229" stroke-width="2" stroke-linejoin="round"/><path d="M19 25 L29 16 L39 25 Z" fill="#C46A28" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><rect x="21" y="25" width="16" height="14" fill="#F5C478" stroke="#423229" stroke-width="2.3"/><rect x="27" y="31" width="4" height="8" fill="#FFFDF8" stroke="#423229" stroke-width="1.8"/><line x1="6" y1="39" x2="42" y2="39" stroke="#423229" stroke-width="2.4" stroke-linecap="round"/></svg>` },
+      '宝鸡·太白山': { label: '太白云海峰', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M8 38 L24 10 L40 38 Z" fill="#9CC8E8" stroke="#423229" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 21 L24 10 L30 21 Z" fill="#FFFDF8" stroke="#423229" stroke-width="2" stroke-linejoin="round"/><path d="M7 39 Q15 34 24 38 Q33 34 41 39" stroke="#FEE192" stroke-width="3.2" stroke-linecap="round"/></svg>` },
+      '洛阳': { label: '应天门牡丹', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M10 19 L24 11 L38 19 Z" fill="#E64B4B" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><rect x="13" y="19" width="22" height="8" fill="#FEE192" stroke="#423229" stroke-width="2.2"/><path d="M9 27 H39 V39 H29 V33 A5 5 0 0 0 19 33 V39 H9 Z" fill="#C46A28" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><circle cx="37" cy="11" r="4" fill="#FF8DA1" stroke="#423229" stroke-width="2"/></svg>` },
+      '袁家村·咸阳': { label: '关中民俗牌楼', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M9 17 L24 10 L39 17 Z" fill="#8A6552" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><rect x="14" y="17" width="20" height="6" fill="#FEE192" stroke="#423229" stroke-width="2"/><path d="M14 23 V40 M34 23 V40" stroke="#423229" stroke-width="2.8" stroke-linecap="round"/><circle cx="20" cy="28" r="3.5" fill="#E64B4B" stroke="#423229" stroke-width="1.8"/><circle cx="28" cy="28" r="3.5" fill="#E64B4B" stroke="#423229" stroke-width="1.8"/></svg>` },
+      '开封': { label: '宋韵虹桥', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M8 34 Q24 14 40 34" stroke="#E64B4B" stroke-width="4.5" stroke-linecap="round"/><path d="M8 34 Q24 14 40 34" stroke="#423229" stroke-width="1.8" stroke-dasharray="4 4"/><path d="M15 24 V14 L21 17 L15 20" fill="#FEE192" stroke="#423229" stroke-width="2" stroke-linejoin="round"/><path d="M7 39 Q16 36 24 39 Q32 42 41 39" stroke="#62BEE3" stroke-width="2.8" stroke-linecap="round"/></svg>` },
+      '洛阳·老君山': { label: '金顶仙宫', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M13 21 L24 11 L35 21 Z" fill="#FFD166" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><rect x="16" y="21" width="16" height="8" fill="#FF9E64" stroke="#423229" stroke-width="2.2"/><path d="M11 39 L16 29 H32 L37 39 Z" fill="#9CC8E8" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.6" fill="#FFFDF8" stroke="#423229" stroke-width="1.8"/></svg>` },
+      '焦作·云台山': { label: '红石峡飞瀑', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M8 40 V12 H20 L18 40 Z" fill="#E07A5F" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><path d="M40 40 V14 H28 L30 40 Z" fill="#E07A5F" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><path d="M21 15 V38 M24 13 V38 M27 15 V38" stroke="#62BEE3" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="24" cy="39" rx="10" ry="3" fill="#8ED4C4" stroke="#423229" stroke-width="2"/></svg>` },
+      '登封·嵩山': { label: '少林塔林', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M24 6 V11" stroke="#423229" stroke-width="2.4" stroke-linecap="round"/><path d="M18 16 L24 10 L30 16 Z" fill="#E89A5D" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 24 L24 18 L33 24 Z" fill="#F5C38A" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 32 L24 26 L36 32 Z" fill="#E89A5D" stroke="#423229" stroke-width="2.2" stroke-linejoin="round"/><rect x="16" y="32" width="16" height="8" fill="#FBE0AC" stroke="#423229" stroke-width="2.3"/><line x1="9" y1="40" x2="39" y2="40" stroke="#423229" stroke-width="2.5" stroke-linecap="round"/></svg>` },
+      '安阳·林州太行': { label: '太行大峡谷', svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M7 40 L12 12 L23 14 L19 40 Z" fill="#D98A63" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><path d="M41 40 L37 10 L26 16 L29 40 Z" fill="#E8A27A" stroke="#423229" stroke-width="2.3" stroke-linejoin="round"/><path d="M21 40 Q24 28 27 40" stroke="#FEE192" stroke-width="3" stroke-linecap="round"/></svg>` }
+    };
+
+    /* 高精 3D 立体微缩地标透明贴纸（深圳 & 广州 30/30 全覆盖 + 其他城市核心 26 城） */
+    const LANDMARK_3D_IMG = {
+      '苏州': '../assets/landmarks/lm_suzhou.png',
+      '杭州': '../assets/landmarks/lm_hangzhou.png',
+      '莫干山·德清': '../assets/landmarks/lm_moganshan.png',
+      '嘉兴': '../assets/landmarks/lm_jiaxing.png',
+      '绍兴': '../assets/landmarks/lm_shaoxing.png',
+      '无锡': '../assets/landmarks/lm_wuxi.png',
+      '南京': '../assets/landmarks/lm_nanjing.png',
+      '舟山·东极岛': '../assets/landmarks/lm_dongjidao.png',
+      '扬州': '../assets/landmarks/lm_yangzhou.png',
+      '镇江': '../assets/landmarks/lm_zhenjiang.png',
+      '宁波': '../assets/landmarks/lm_ningbo.png',
+      '桐庐': '../assets/landmarks/lm_tonglu.png',
+      '溧阳': '../assets/landmarks/lm_liyang.png',
+      '台州': '../assets/landmarks/lm_taizhou_linhai.png',
+      '宣城': '../assets/landmarks/lm_xuancheng.png',
+      '黄山': '../assets/landmarks/lm_huangshan.png',
+      '丽水·松阳': '../assets/landmarks/lm_songyang.png',
+      '衢州': '../assets/landmarks/lm_quzhou.png',
+      '南通': '../assets/landmarks/lm_nantong.png',
+      '常州': '../assets/landmarks/lm_changzhou.png',
+      '泰州': '../assets/landmarks/lm_taizhou_xinghua.png',
+      '金华': '../assets/landmarks/lm_jinhua.png',
+      '千岛湖': '../assets/landmarks/lm_qiandaohu.png',
+      '盐城': '../assets/landmarks/lm_yancheng.png',
+      '温州': '../assets/landmarks/lm_wenzhou.png',
+      '婺源': '../assets/landmarks/lm_wuyuan.png',
+      '景德镇': '../assets/landmarks/lm_jingdezhen.png',
+      '池州': '../assets/landmarks/lm_chizhou.png',
+      '芜湖': '../assets/landmarks/lm_wuhu.png',
+      '连云港': '../assets/landmarks/lm_lianyungang.png',
+      '秦皇岛·阿那亚': '../assets/landmarks/lm_aranya.png',
+      '天津': '../assets/landmarks/lm_tianjin.png',
+      '承德·金山岭': '../assets/landmarks/lm_jinshanling.png',
+      '大同': '../assets/landmarks/lm_datong.png',
+      '古北水镇': '../assets/landmarks/lm_gubei.png',
+      '北戴河': '../assets/landmarks/lm_beidaihe.png',
+      '保定·白洋淀': '../assets/landmarks/lm_baiyangdian.png',
+      '张家口·崇礼': '../assets/landmarks/lm_chongli.png',
+      '坝上草原': '../assets/landmarks/lm_bashang.png',
+      '延庆·百里山水画廊': '../assets/landmarks/lm_yanqing_hualang.png',
+      '野三坡·百里峡': '../assets/landmarks/lm_yesanpo.png',
+      '蔚县·暖泉古镇': '../assets/landmarks/lm_nuanquan.png',
+      '唐山·河头老街': '../assets/landmarks/lm_tangshan_hetou.png',
+      '石家庄·正定': '../assets/landmarks/lm_zhengding.png',
+      '济南': '../assets/landmarks/lm_jinan.png',
+      '淄博': '../assets/landmarks/lm_zibo.png',
+      '泰安·泰山': '../assets/landmarks/lm_taishan.png',
+      '曲阜': '../assets/landmarks/lm_qufu.png',
+      '青岛': '../assets/landmarks/lm_qingdao.png',
+      '太原·晋祠': '../assets/landmarks/lm_jinci.png',
+      '平遥古城': '../assets/landmarks/lm_pingyao.png',
+      '五台山': '../assets/landmarks/lm_wutaishan.png',
+      '赤峰·乌兰布统': '../assets/landmarks/lm_wulanbutong.png',
+      '木兰围场': '../assets/landmarks/lm_mulanweichang.png',
+      '盘山·蓟州': '../assets/landmarks/lm_panshan.png',
+      '邯郸·广府古城': '../assets/landmarks/lm_guangfu.png',
+      '衡水湖': '../assets/landmarks/lm_hengshuihu.png',
+      '兴隆山·雾灵山': '../assets/landmarks/lm_wulingshan.png',
+      '廊坊·只有红楼梦': '../assets/landmarks/lm_hongloumeng.png',
+      '沧州·南大港': '../assets/landmarks/lm_nandagang.png',
+      '惠州·双月湾': '../assets/landmarks/lm_shuangyuewan.png',
+      '香港·西贡/长洲': '../assets/landmarks/lm_hongkong.png',
+      '顺德': '../assets/landmarks/lm_shunde.png',
+      '汕尾·红海湾': '../assets/landmarks/lm_shanwei.png',
+      '清远·英西峰林': '../assets/landmarks/lm_qingyuan_fenglin.png',
+      '珠海·情侣路': '../assets/landmarks/lm_zhuhai_qinglvlu.png',
+      '珠海·外伶仃岛': '../assets/landmarks/lm_zhuhai_wailingding.png',
+      '珠海·东澳岛': '../assets/landmarks/lm_zhuhai_dongao.png',
+      '广州': '../assets/landmarks/lm_guangzhou.png',
+      '惠州·巽寮湾': '../assets/landmarks/lm_huizhou_xunliao.png',
+      '惠州·罗浮山': '../assets/landmarks/lm_huizhou_luofu.png',
+      '东莞·松山湖': '../assets/landmarks/lm_dongguan_songshanhu.png',
+      '中山·孙文西路': '../assets/landmarks/lm_zhongshan_sunwen.png',
+      '江门·赤坎古镇': '../assets/landmarks/lm_jiangmen_chikan.png',
+      '潮州': '../assets/landmarks/lm_chaozhou.png',
+      '汕头': '../assets/landmarks/lm_shantou.png',
+      '汕头·南澳岛': '../assets/landmarks/lm_nanao.png',
+      '佛山·祖庙岭南天地': '../assets/landmarks/lm_foshan_zumiao.png',
+      '河源·万绿湖': '../assets/landmarks/lm_heyuan_wanlvhu.png',
+      '阳江·海陵岛': '../assets/landmarks/lm_yangjiang_hailing.png',
+      '肇庆·七星岩': '../assets/landmarks/lm_zhaoqing_qixingyan.png',
+      '从化·溪头村': '../assets/landmarks/lm_conghua_xitou.png',
+      '增城·白水寨': '../assets/landmarks/lm_zengcheng_baishui.png',
+      '韶关·丹霞山': '../assets/landmarks/lm_shaoguan_danxia.png',
+      '梅州·雁南飞': '../assets/landmarks/lm_meizhou_yannanfei.png',
+      '厦门': '../assets/landmarks/lm_xiamen.png',
+      '桂林·阳朔': '../assets/landmarks/lm_guilin.png',
+      '南宁·青秀山': '../assets/landmarks/lm_nanning_qingxiushan.png',
+      '澳门': '../assets/landmarks/lm_macau.png',
+      '揭阳·进贤门': '../assets/landmarks/lm_jieyang_jinxianmen.png',
+      '佛山·南海西樵': '../assets/landmarks/lm_foshan_xiqiao.png',
+      '深圳·大鹏较场尾': '../assets/landmarks/lm_shenzhen_jiaochangwei.png',
+      '深圳·市区文艺': '../assets/landmarks/lm_shenzhen_city.png',
+      '清远·古龙峡': '../assets/landmarks/lm_qingyuan_gulongxia.png',
+      '肇庆·鼎湖山': '../assets/landmarks/lm_zhaoqing_dinghushan.png',
+      '珠海·桂山岛': '../assets/landmarks/lm_zhuhai_guishan.png',
+      '韶关·南雄银杏': '../assets/landmarks/lm_shaoguan_nanxiong.png',
+      '江门·古劳水乡': '../assets/landmarks/lm_jiangmen_gulao.png',
+      '茂名·放鸡岛': '../assets/landmarks/lm_maoming_fangji.png',
+      '贺州·黄姚古镇': '../assets/landmarks/lm_hezhou_huangyao.png',
+      '桂林·龙脊梯田': '../assets/landmarks/lm_guilin_longji.png',
+      '梧州·骑楼城': '../assets/landmarks/lm_wuzhou_qilou.png',
+      '长沙': '../assets/landmarks/lm_changsha.png',
+      '乐山': '../assets/landmarks/lm_leshan.png',
+      '青城山·都江堰': '../assets/landmarks/lm_dujiangyan.png',
+      '毕棚沟·理县': '../assets/landmarks/lm_bipenggou.png',
+      '峨眉山': '../assets/landmarks/lm_emei.png',
+      '重庆': '../assets/landmarks/lm_chongqing.png',
+      '四姑娘山': '../assets/landmarks/lm_siguniangshan.png',
+      '汶川·水磨古镇': '../assets/landmarks/lm_shuimo.png',
+      '绵阳·北川药王谷': '../assets/landmarks/lm_yaowanggu.png',
+      '广汉·三星堆': '../assets/landmarks/lm_sanxingdui.png',
+      '雅安·碧峰峡': '../assets/landmarks/lm_bifengxia.png',
+      '眉山·三苏祠': '../assets/landmarks/lm_sansuci.png',
+      '自贡': '../assets/landmarks/lm_zigong.png',
+      '宜宾': '../assets/landmarks/lm_yibin.png',
+      '阆中古城': '../assets/landmarks/lm_langzhong.png',
+      '广元·剑门关': '../assets/landmarks/lm_jianmenguan.png',
+      '德阳·白马关': '../assets/landmarks/lm_baimaguan.png',
+      '彭州·白鹿小镇': '../assets/landmarks/lm_bailu.png',
+      '崇州·街子古镇': '../assets/landmarks/lm_jiezi.png',
+      '邛崃·平乐古镇': '../assets/landmarks/lm_pingle.png',
+      '新都桥·康定': '../assets/landmarks/lm_xinduqiao.png',
+      '海螺沟·磨西': '../assets/landmarks/lm_hailuogou.png',
+      '达古冰川·黑水': '../assets/landmarks/lm_dagubingchuan.png',
+      '西昌·邛海': '../assets/landmarks/lm_qionghai.png',
+      '泸州': '../assets/landmarks/lm_luzhou.png',
+      '南充·西山': '../assets/landmarks/lm_nanchong.png',
+      '遂宁·观音故里': '../assets/landmarks/lm_suining.png',
+      '汉中·黎坪': '../assets/landmarks/lm_liping.png',
+      '武隆·仙女山': '../assets/landmarks/lm_xiannvshan.png',
+      '安仁古镇': '../assets/landmarks/lm_anren.png',
+      '瓦屋山': '../assets/landmarks/lm_wawushan.png',
+      '华山': '../assets/landmarks/lm_huashan.png',
+      '汉中·留坝': '../assets/landmarks/lm_liuba.png',
+      '宝鸡·太白山': '../assets/landmarks/lm_taibaishan.png',
+      '洛阳': '../assets/landmarks/lm_luoyang.png',
+      '袁家村·咸阳': '../assets/landmarks/lm_yuanjiacun.png',
+      '延安·壶口瀑布': '../assets/landmarks/lm_hukou.png',
+      '甘泉·雨岔大峡谷': '../assets/landmarks/lm_yucha.png',
+      '波浪谷·靖边': '../assets/landmarks/lm_bolanggu.png',
+      '三门峡': '../assets/landmarks/lm_sanmenxia.png',
+      '天水·麦积山': '../assets/landmarks/lm_maijishan.png',
+      '平凉·崆峒山': '../assets/landmarks/lm_kongtongshan.png',
+      '安康·瀛湖': '../assets/landmarks/lm_yinghu.png',
+      '商洛·金丝峡': '../assets/landmarks/lm_jinsixia.png',
+      '牛背梁·柞水': '../assets/landmarks/lm_niubeiliang.png',
+      '法门寺·扶风': '../assets/landmarks/lm_famensi.png',
+      '韩城·党家村': '../assets/landmarks/lm_dangjiacun.png',
+      '郑州': '../assets/landmarks/lm_zhengzhou.png',
+      '开封': '../assets/landmarks/lm_kaifeng.png',
+      '运城·关帝庙': '../assets/landmarks/lm_guandimiao.png',
+      '临汾·壶口小西天': '../assets/landmarks/lm_xiaoxitian.png',
+      '兰州': '../assets/landmarks/lm_lanzhou.png',
+      '青木川古镇': '../assets/landmarks/lm_qingmuchuan.png',
+      '照金·铜川': '../assets/landmarks/lm_zhaojin.png',
+      '华阴·潼关': '../assets/landmarks/lm_tongguan.png',
+      '渭南·少华山': '../assets/landmarks/lm_shaohuashan.png',
+      '佛坪·熊猫谷': '../assets/landmarks/lm_foping.png',
+      '宁陕·子午古道': '../assets/landmarks/lm_ziwu.png',
+      '神木·红碱淖': '../assets/landmarks/lm_hongjiannao.png',
+      '洛阳·老君山': '../assets/landmarks/lm_laojunshan.png',
+      '焦作·云台山': '../assets/landmarks/lm_yuntaishan.png',
+      '登封·嵩山': '../assets/landmarks/lm_songshan.png',
+      '安阳·林州太行': '../assets/landmarks/lm_linzhoutaihang.png',
+      '新乡·八里沟': '../assets/landmarks/lm_baligou.png',
+      '许昌·胖东来': '../assets/landmarks/lm_pangdonglai.png',
+      '南阳·老界岭': '../assets/landmarks/lm_laojieling.png',
+      '济源·王屋山': '../assets/landmarks/lm_wangwushan.png',
+      '信阳·鸡公山': '../assets/landmarks/lm_jigongshan.png',
+      '驻马店·嵖岈山': '../assets/landmarks/lm_chayashan.png',
+      '西安': '../assets/landmarks/lm_xian.png',
+      '晋城·皇城相府': '../assets/landmarks/lm_huangchengxiangfu.png',
+      '长治·太行八泉峡': '../assets/landmarks/lm_baquanxia.png',
+      '运城·七彩盐湖': '../assets/landmarks/lm_yunchengyanhu.png',
+      '菏泽·牡丹园': '../assets/landmarks/lm_hezemudan.png',
+      '商丘古城': '../assets/landmarks/lm_shangqiu.png',
+      '徐州': '../assets/landmarks/lm_xuzhou.png',
+      '武汉': '../assets/landmarks/lm_wuhan.png',
+      '襄阳·唐城': '../assets/landmarks/lm_xiangyang.png',
+      '濮阳·东北庄': '../assets/landmarks/lm_dongbeizhuang.png',
+      '鹤壁·云梦山': '../assets/landmarks/lm_yunmengshan.png'
+    };
+
+    const lm = DEST_LANDMARKS[item.dest] || null;
+    const stickerEl = document.getElementById('heroLandmarkSticker');
+    const LANDMARK_ALIAS = {
+      '湖州': '莫干山·德清',
+      '丽水松阳': '丽水·松阳',
+      '舟山': '舟山·东极岛',
+      '阿那亚': '秦皇岛·阿那亚',
+      '双月湾': '惠州·双月湾',
+      '阳朔': '桂林·阳朔',
+      '香港': '香港·西贡/长洲',
+      '中山·石岐': '中山·孙文西路',
+      '开平·碉楼古村': '江门·赤坎古镇',
+      '增城·正果白水寨': '增城·白水寨',
+      '都江堰': '青城山·都江堰',
+      '青城山': '青城山·都江堰',
+      '老君山': '洛阳·老君山',
+      '嵩山': '登封·嵩山',
+      '云台山': '焦作·云台山',
+      '洛阳·市区': '洛阳',
+      '太原': '太原·晋祠'
+    };
+    const img3d = LANDMARK_3D_IMG[item.dest] || LANDMARK_3D_IMG[LANDMARK_ALIAS[item.dest]];
+    if (img3d) {
+      stickerEl.classList.add('is-3d');
+      stickerEl.innerHTML = `<img class="lm-3d-img" src="${img3d}" alt="${lm ? lm.label : item.dest}" />`;
+    } else {
+      /* 非 3D 专属贴纸的城市统一使用精致复古旅行邮戳徽章，告别简陋手绘几何图形 */
+      stickerEl.classList.add('is-stamp');
+      const shortName = item.dest.split('·').pop().slice(0, 4);
+      const stampIcon = /海|岛|湾|湖|江|河/.test(item.subtitle + item.vibe + item.dest) ? '🌊'
+        : /山|峰|谷|峡|林|草原/.test(item.subtitle + item.vibe + item.dest) ? '⛰️'
+        : /吃|味|美食|面|粉|糕|奶/.test(item.subtitle + item.vibe) ? '🍜'
+        : /古镇|古村|古城|老街|园林/.test(item.subtitle + item.vibe + item.dest) ? '🏮'
+        : '🧭';
+      stickerEl.innerHTML = `
+        <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #C46A28;border-radius:16px;background:linear-gradient(145deg,#FFFDF7,#FFECC8);padding:4px;">
+          <span style="font-size:26px;line-height:1;">${stampIcon}</span>
+          <span style="font-size:10px;font-weight:900;color:#423229;margin-top:3px;letter-spacing:0.04em;">${shortName}</span>
+          <span style="font-size:7.5px;font-weight:800;color:#C46A28;letter-spacing:0.08em;margin-top:1px;">WEEKEND</span>
+        </div>
+      `;
+    }
+
+    /* 已收集的本地实拍景点 & 美食图集映射 */
+    const DEST_PHOTOS = {
+      '苏州': [
+        { src: '../上海出发/01_苏州/photos/01_拙政园.jpg', title: '拙政园', kind: 'spot' },
+        { src: '../上海出发/01_苏州/photos/02_苏州博物馆.jpg', title: '苏州博物馆', kind: 'spot' },
+        { src: '../上海出发/01_苏州/photos/03_平江路.jpg', title: '平江路水乡', kind: 'spot' },
+        { src: '../上海出发/01_苏州/photos/04_金鸡湖.jpg', title: '金鸡湖风光', kind: 'spot' },
+        { src: '../上海出发/01_苏州/photos/05_美食_松鼠鳜鱼.jpg', title: '松鼠鳜鱼', kind: 'food' },
+        { src: '../上海出发/01_苏州/photos/06_美食_阳澄湖大闸蟹.jpg', title: '阳澄湖大闸蟹', kind: 'food' }
+      ],
+      '杭州': [
+        { src: '../上海出发/02_杭州/photos/04_雷峰塔.jpg', title: '雷峰塔夕照', kind: 'spot' },
+        { src: '../上海出发/02_杭州/photos/01_西湖.jpg', title: '西湖十景', kind: 'spot' },
+        { src: '../上海出发/02_杭州/photos/02_灵隐寺飞来峰.jpg', title: '灵隐寺飞来峰', kind: 'spot' },
+        { src: '../上海出发/02_杭州/photos/03_龙井茶园.jpg', title: '龙井村茶园', kind: 'spot' },
+        { src: '../上海出发/02_杭州/photos/05_美食_东坡肉.jpg', title: '杭州东坡肉', kind: 'food' },
+        { src: '../上海出发/02_杭州/photos/06_美食_龙井虾仁.jpg', title: '龙井虾仁', kind: 'food' }
+      ],
+      '莫干山·德清': [
+        { src: '../上海出发/03_湖州/photos/01_莫干山.jpg', title: '莫干山竹海', kind: 'spot' },
+        { src: '../上海出发/03_湖州/photos/02_南浔古镇.jpg', title: '南浔古镇', kind: 'spot' },
+        { src: '../上海出发/03_湖州/photos/03_安吉竹海.jpg', title: '翠竹山居', kind: 'spot' },
+        { src: '../上海出发/03_湖州/photos/04_太湖月亮湾.jpg', title: '太湖月亮湾', kind: 'spot' },
+        { src: '../上海出发/03_湖州/photos/05_美食_湖州粽子.jpg', title: '湖州鲜肉粽', kind: 'food' },
+        { src: '../上海出发/03_湖州/photos/06_美食_竹林土鸡煲.jpg', title: '竹林土鸡煲', kind: 'food' }
+      ],
+      '舟山·东极岛': [
+        { src: '../上海出发/08_舟山/photos/01_东极岛灯塔.jpg', title: '东极岛灯塔', kind: 'spot' },
+        { src: '../上海出发/08_舟山/photos/02_朱家尖海岸.jpg', title: '朱家尖海岸线', kind: 'spot' },
+        { src: '../上海出发/08_舟山/photos/03_舟山渔港.jpg', title: '舟山渔港', kind: 'spot' },
+        { src: '../上海出发/08_舟山/photos/04_跨海大桥.jpg', title: '跨海大桥', kind: 'spot' },
+        { src: '../上海出发/08_舟山/photos/05_美食_海鲜面.jpg', title: '舟山海鲜面', kind: 'food' },
+        { src: '../上海出发/08_舟山/photos/06_美食_东海海鲜.jpg', title: '东海梭子蟹', kind: 'food' }
+      ],
+      '扬州': [
+        { src: '../上海出发/09_扬州/photos/01_瘦西湖.jpg', title: '瘦西湖五亭桥', kind: 'spot' },
+        { src: '../上海出发/09_扬州/photos/02_个园.jpg', title: '个园竹石', kind: 'spot' },
+        { src: '../上海出发/09_扬州/photos/03_中国大运河博物馆.jpg', title: '中国大运河博物馆', kind: 'spot' },
+        { src: '../上海出发/09_扬州/photos/04_大明寺古运河.jpg', title: '大明寺古运河', kind: 'spot' },
+        { src: '../上海出发/09_扬州/photos/05_美食_扬州炒饭.jpg', title: '扬州炒饭', kind: 'food' },
+        { src: '../上海出发/09_扬州/photos/06_美食_扬州狮子头早茶.jpg', title: '扬州狮子头', kind: 'food' }
+      ],
+      '丽水·松阳': [
+        { src: '../assets/hd_photos/songyang_yangjiatang.jpg', title: '杨家堂金色古村', kind: 'spot' },
+        { src: '../assets/hd_photos/songyang_chenjiapu.jpg', title: '陈家铺先锋书局', kind: 'spot' },
+        { src: '../上海出发/17_丽水松阳/photos/03_缙云仙都鼎湖峰.jpg', title: '鼎湖峰仙都', kind: 'spot' },
+        { src: '../上海出发/17_丽水松阳/photos/04_云和梯田.jpg', title: '云和梯田', kind: 'spot' },
+        { src: '../assets/hd_photos/songyang_weiyanji.jpg', title: '松阳煨盐鸡', kind: 'food' },
+        { src: '../上海出发/17_丽水松阳/photos/06_美食_缙云烧饼.jpg', title: '缙云烧饼', kind: 'food' }
+      ]
+    };
+
+    const heroCarousel = document.getElementById('heroCarousel');
+    const deckDots = document.getElementById('deckDots');
+    const deckPrev = document.getElementById('deckPrev');
+    const deckNext = document.getElementById('deckNext');
+    const swipePhotoHint = document.getElementById('swipePhotoHint');
+
+    const PHOTO_ALIAS = { '湖州': '莫干山·德清', '丽水松阳': '丽水·松阳', '舟山': '舟山·东极岛' };
+    const photos = DEST_PHOTOS[item.dest] || DEST_PHOTOS[PHOTO_ALIAS[item.dest]] || item.photos || [];
+    let totalSlides = 1;
+
+    if (photos.length > 0) {
+      totalSlides = 1 + photos.length;
+      swipePhotoHint.textContent = `👈 左滑看 ${photos.length} 张景点&美食实拍`;
+      photos.forEach((p, idx) => {
+        const slide = document.createElement('div');
+        slide.className = 'hero-slide photo-slide';
+        const isFood = p.kind === 'food';
+        slide.innerHTML = `
+          <img src="${p.src}" alt="${p.title}" loading="lazy" />
+          <div class="photo-overlay-top">
+            <span class="photo-kind-pill ${isFood ? 'food' : ''}">${isFood ? '🍜 美食实拍' : '📸 景点实拍'}</span>
+            <span class="photo-counter">${idx + 2} / ${totalSlides}</span>
+          </div>
+          <div class="photo-caption-bar">
+            <span class="photo-caption-title">${p.title}</span>
+            <span class="photo-caption-sub">${item.dest} · ${isFood ? '必吃推荐' : '必去打卡'}</span>
+          </div>
+        `;
+        heroCarousel.appendChild(slide);
+      });
+    } else {
+      const extraCards = [
+        { kind: 'spot', badge: '📸 必打卡亮点', icon: '🏛️', title: spots[0] || item.dest, desc: `顺路串联：${spots.slice(1).join(' · ') || item.subtitle}` },
+        { kind: 'food', badge: '🍜 地道风味必吃', icon: '🍜', title: foods[0] || '本地招牌菜', desc: `别错过：${foods.slice(1).join('、') || item.food}` }
+      ];
+      totalSlides = 1 + extraCards.length;
+      swipePhotoHint.textContent = '👈 左滑看景点&美食手账卡';
+      extraCards.forEach((c, idx) => {
+        const slide = document.createElement('div');
+        slide.className = `hero-slide illus-slide ${c.kind === 'food' ? 'food-bg' : ''}`;
+        slide.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="photo-kind-pill ${c.kind === 'food' ? 'food' : ''}">${c.badge}</span>
+            <span class="photo-counter">${idx + 2} / ${totalSlides}</span>
+          </div>
+          <div class="illus-body">
+            <div class="illus-badge-big">${c.icon}</div>
+            <div>
+              <div class="illus-title">${c.title}</div>
+              <div class="illus-desc">${c.desc}</div>
+            </div>
+          </div>
+          <div class="photo-caption-bar" style="position:static;">
+            <span class="photo-caption-title">${item.dest} · ${item.vibe}</span>
+            <span class="photo-caption-sub">${item.transport}</span>
+          </div>
+        `;
+        heroCarousel.appendChild(slide);
+      });
+    }
+
+    /* 渲染分页圆点与左右切换交互 */
+    let activeSlideIdx = 0;
+    deckDots.innerHTML = Array.from({ length: totalSlides }, (_, i) => `
+      <button class="deck-dot ${i === 0 ? 'active' : ''}" type="button" data-idx="${i}" aria-label="第${i + 1}张"></button>
+    `).join('');
+
+    function updateDeckUI(idx) {
+      activeSlideIdx = Math.max(0, Math.min(totalSlides - 1, idx));
+      deckDots.querySelectorAll('.deck-dot').forEach((d, i) => d.classList.toggle('active', i === activeSlideIdx));
+      deckPrev.disabled = activeSlideIdx === 0;
+      deckNext.disabled = activeSlideIdx === totalSlides - 1;
+    }
+
+    function goToSlide(idx) {
+      const clamped = Math.max(0, Math.min(totalSlides - 1, idx));
+      heroCarousel.scrollTo({ left: clamped * heroCarousel.clientWidth, behavior: 'smooth' });
+      updateDeckUI(clamped);
+    }
+
+    deckPrev.addEventListener('click', () => goToSlide(activeSlideIdx - 1));
+    deckNext.addEventListener('click', () => goToSlide(activeSlideIdx + 1));
+    deckDots.querySelectorAll('.deck-dot').forEach(dot => {
+      dot.addEventListener('click', () => goToSlide(Number(dot.dataset.idx)));
+    });
+
+    heroCarousel.addEventListener('scroll', () => {
+      const w = heroCarousel.clientWidth || 1;
+      const idx = Math.round(heroCarousel.scrollLeft / w);
+      if (idx !== activeSlideIdx) updateDeckUI(idx);
+    }, { passive: true });
+
+    /* 桌面端鼠标左右拖拽滑动支持 */
+    let deckDown = false, deckStartX = 0, deckStartScroll = 0;
+    heroCarousel.addEventListener('pointerdown', (e) => {
+      deckDown = true;
+      deckStartX = e.clientX;
+      deckStartScroll = heroCarousel.scrollLeft;
+      heroCarousel.style.scrollSnapType = 'none';
+      heroCarousel.style.scrollBehavior = 'auto';
+    });
+    heroCarousel.addEventListener('pointermove', (e) => {
+      if (!deckDown) return;
+      heroCarousel.scrollLeft = deckStartScroll - (e.clientX - deckStartX);
+    });
+    function endDeckDrag() {
+      if (!deckDown) return;
+      deckDown = false;
+      heroCarousel.style.scrollSnapType = 'x mandatory';
+      heroCarousel.style.scrollBehavior = 'smooth';
+      const w = heroCarousel.clientWidth || 1;
+      goToSlide(Math.round(heroCarousel.scrollLeft / w));
+    }
+    heroCarousel.addEventListener('pointerup', endDeckDrag);
+    heroCarousel.addEventListener('pointercancel', endDeckDrag);
+    heroCarousel.addEventListener('pointerleave', endDeckDrag);
+    updateDeckUI(0);
+
+    /* 渲染 Day 1 & Day 2 节奏行程 */
+    const day1Steps = [
+      { time: '09:00 出发', title: `从${fromCity.name}轻装出发`, desc: `${item.transport}，建议轻便双肩包或登机箱，抵达后先放行李。` },
+      { time: '12:00 干饭', title: `第一顿先炫：${foods[0] || '当地招牌菜'}`, desc: `落地直接解锁本地人气老店，把周末仪式感拉满。` },
+      { time: '14:00 核心打卡', title: spots[0] || item.dest, desc: `趁下午光线最温柔，慢慢逛、多拍照，留足发呆和喝咖啡的时间。` },
+      { time: '18:30 夜景+晚餐', title: `${spots[1] || '老街夜游'} · 吃 ${foods[1] || foods[0]}`, desc: `傍晚逛逛烟火小巷，入住 ${item.stay}，晚上彻底放松。` }
+    ];
+
+    const day2Steps = [
+      { time: '09:30 自然醒', title: `慢悠悠吃顿本地早餐`, desc: `尝尝 ${foods[2] || foods[0]}，不赶早班行程才是周末该有的松弛感。` },
+      { time: '11:00 深度逛拍', title: spots[2] || `${item.dest}小众街巷漫步`, desc: `逛逛文创小店或带点伴手礼，把好心情装进行囊。` },
+      { time: '15:30 返程', title: `启程回${fromCity.name}`, desc: `避开晚高峰轻松返程，周日傍晚到家洗个热水澡，满血迎接新一周！` }
+    ];
+
+    function renderTimeline(elId, steps) {
+      document.getElementById(elId).innerHTML = steps.map(s => `
+        <div class="tl-item">
+          <div class="tl-time">${s.time}</div>
+          <div class="tl-title">${s.title}</div>
+          <div class="tl-desc">${s.desc}</div>
+        </div>
+      `).join('');
+    }
+    renderTimeline('day1List', day1Steps);
+    renderTimeline('day2List', day2Steps);
+
+    /* 渲染必打卡 & 必吃 */
+    const spotIcons = ['🏛️', '🌿', '📷', '🌅'];
+    document.getElementById('spotList').innerHTML = spots.map((s, idx) => `
+      <div class="spot-row">
+        <div class="spot-ico">${spotIcons[idx % spotIcons.length]}</div>
+        <div>
+          <div class="spot-name">${s}</div>
+          <div class="spot-tip">${idx === 0 ? '本趟盲盒核心必去，建议优先安排' : '顺路串联，出片率与松弛感双高'}</div>
+        </div>
+      </div>
+    `).join('');
+
+    const foodIcons = ['🍜', '🥟', '🍡', '🍲'];
+    document.getElementById('foodList').innerHTML = foods.map((f, idx) => `
+      <div class="spot-row">
+        <div class="spot-ico food">${foodIcons[idx % foodIcons.length]}</div>
+        <div>
+          <div class="spot-name">${f}</div>
+          <div class="spot-tip">${idx === 0 ? '当地招牌必点，闭眼不踩雷' : '逛街顺路加餐，碳水快乐加倍'}</div>
+        </div>
+      </div>
+    `).join('');
+
+    /* 渲染交通与贴士 */
+    document.getElementById('tipsRows').innerHTML = `
+      <div class="tip-row"><span class="tip-k">出发路线</span><span class="tip-v">${fromCity.name} ➔ ${item.dest}（${item.transport}）</span></div>
+      <div class="tip-row"><span class="tip-k">住宿建议</span><span class="tip-v">优先选 <strong>${item.stay}</strong>，出门就能逛吃，回酒店也方便。</span></div>
+      <div class="tip-row"><span class="tip-k">预算参考</span><span class="tip-v">人均约 <strong>${item.budget}</strong>（含往返交通、1晚住宿与三餐小吃）。</span></div>
+      <div class="tip-row"><span class="tip-k">行前提醒</span><span class="tip-v">热门场馆/特色餐厅建议周五晚提前预约，周六出发更从容。</span></div>
+    `;
+
+    /* 可勾选周末打包清单 */
+    const packItems = ['身份证/驾驶证', '充电宝+数据线', '好走的运动鞋', '防晒/晴雨伞', '轻薄外套', '相机/墨镜'];
+    const checklistEl = document.getElementById('checklist');
+    checklistEl.innerHTML = packItems.map((label, i) => `
+      <div class="check-item" data-idx="${i}" role="checkbox" aria-checked="false" tabindex="0">
+        <span class="check-box"></span>
+        <span>${label}</span>
+      </div>
+    `).join('');
+    checklistEl.querySelectorAll('.check-item').forEach(el => {
+      const toggle = () => {
+        const done = el.classList.toggle('done');
+        el.setAttribute('aria-checked', String(done));
+        el.querySelector('.check-box').textContent = done ? '✓' : '';
+      };
+      el.addEventListener('click', toggle);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+    });
+
+    /* Tab 切换 */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${target}`));
+      });
+    });
+
+    /* 复制行程给搭子 */
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function copyItinerary() {
+      const text = [
+        `🎁 我抽中了周末盲盒：${fromCity.name}出发 ➔ ${item.dest}（${item.subtitle}）`,
+        `交通：${formatTransportPlain(item.transport)}`,
+        `📸 必打卡：${item.spot}`,
+        `🍜 必吃：${item.food}`,
+        `🏨 住哪儿：${item.stay}（人均约 ${item.budget}）`,
+        `✨ 种草：${item.note}`,
+        `周末走起吗？`
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已复制周末攻略，快发给搭子！')).catch(() => showToast('攻略已准备好！'));
+      } else {
+        showToast('攻略已准备好！');
+      }
+    }
+
+    document.getElementById('shareBtn').addEventListener('click', copyItinerary);
+
+    /* ============================================================
+     * 登录校验 & 星级好评存储 & 城市页评论展示（localStorage 持久化）
+     * ============================================================ */
+    const USER_STORAGE_KEY = 'weekend_blindbox_user_v1';
+    const RATINGS_STORAGE_KEY = 'weekend_blindbox_ratings_v1';
+    const RATE_DRAFT_KEY = 'weekend_blindbox_rate_draft_v1';
+    const DEFAULT_AVATAR = '../assets/avatars/pudding_travel.png';
+    const STAR_LABELS = ['', '1分 · 一般般', '2分 · 凑合逛', '3分 · 还不错', '4分 · 很推荐', '5分 · 封神必冲！'];
+    const ratingKey = `${fromId}::${item.dest}`;
+    const cityReturnWithAutoRate = `./city.html?from=${encodeURIComponent(fromId)}&dest=${encodeURIComponent(item.dest)}&autoRate=1`;
+    const loginForRateHref = `./login.html?return=${encodeURIComponent(cityReturnWithAutoRate)}`;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeAvatarSrc(v) {
+      return (typeof v === 'string' && (v.startsWith('../') || v.startsWith('./') || v.startsWith('data:image/')))
+        ? v
+        : DEFAULT_AVATAR;
+    }
+
+    function loadUserProfile() {
+      try {
+        const raw = localStorage.getItem(USER_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && parsed.nickname && parsed.nickname.trim()) ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadAllRatings() {
+      try {
+        const raw = localStorage.getItem(RATINGS_STORAGE_KEY);
+        return raw ? (JSON.parse(raw) || {}) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function getDestReviews() {
+      const all = loadAllRatings();
+      const entry = all[ratingKey];
+      if (!entry) return [];
+      if (Array.isArray(entry)) return entry;
+      // 兼容旧版单条对象结构
+      if (typeof entry === 'object' && entry.stars) {
+        return [{
+          id: 'legacy_' + (entry.updatedAt || '1'),
+          stars: Number(entry.stars) || 5,
+          tags: Array.isArray(entry.tags) ? entry.tags : [],
+          comment: entry.comment || '',
+          userNickname: entry.userNickname || '周末旅行家',
+          travelId: entry.travelId || '',
+          userAvatar: safeAvatarSrc(entry.userAvatar),
+          wechatBound: !!entry.wechatBound,
+          xhsBound: !!entry.xhsBound,
+          createdAt: entry.updatedAt || new Date().toISOString()
+        }];
+      }
+      return [];
+    }
+
+    function saveDestReviews(list) {
+      const all = loadAllRatings();
+      all[ratingKey] = list;
+      localStorage.setItem(RATINGS_STORAGE_KEY, JSON.stringify(all));
+    }
+
+    function formatReviewTime(iso) {
+      if (!iso) return '刚刚';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '刚刚';
+      const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+      if (diffSec < 60) return '刚刚';
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)}分钟前`;
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function renderAvatarInner(el, user) {
+      const src = safeAvatarSrc(user && user.avatarValue);
+      el.innerHTML = `<img src="${src}" alt="头像" />`;
+    }
+
+    function refreshUserUI() {
+      const user = loadUserProfile();
+      const rateUserAvatar = document.getElementById('rateUserAvatar');
+      const rateUserLabel = document.getElementById('rateUserLabel');
+      const rateLoginStatus = document.getElementById('rateLoginStatus');
+      const submitBtn = document.getElementById('rateSubmitBtn');
+
+      if (user) {
+        renderAvatarInner(rateUserAvatar, user);
+        const platforms = [];
+        if (user.wechatBound) platforms.push('微信');
+        if (user.xhsBound) platforms.push('小红书');
+        rateUserLabel.textContent = user.nickname;
+        rateLoginStatus.innerHTML = platforms.length ? `已连${platforms.join('/')}` : '已登录';
+        submitBtn.textContent = '发布好评 ⭐';
+      } else {
+        renderAvatarInner(rateUserAvatar, null);
+        rateUserLabel.textContent = '未登录 · 保存好评需先登录';
+        rateLoginStatus.innerHTML = `<a class="rate-login-action" id="goLoginInlineBtn" href="${loginForRateHref}">去登录 →</a>`;
+        const inlineLink = document.getElementById('goLoginInlineBtn');
+        if (inlineLink) {
+          inlineLink.addEventListener('click', stashDraftBeforeLogin);
+        }
+        submitBtn.textContent = '登录后保存好评 ⭐';
+      }
+    }
+
+    let draftStars = 0;
+    let draftTags = new Set();
+
+    function stashDraftBeforeLogin() {
+      try {
+        sessionStorage.setItem(RATE_DRAFT_KEY, JSON.stringify({
+          key: ratingKey,
+          stars: draftStars,
+          tags: Array.from(draftTags),
+          comment: document.getElementById('rateCommentInput').value.trim()
+        }));
+      } catch (e) {}
+    }
+
+    function consumeStashedDraft() {
+      try {
+        const raw = sessionStorage.getItem(RATE_DRAFT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.key === ratingKey) {
+          sessionStorage.removeItem(RATE_DRAFT_KEY);
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function refreshRateTopButton() {
+      const list = getDestReviews();
+      const btn = document.getElementById('rateTopBtn');
+      const txt = document.getElementById('rateTopText');
+      if (list.length > 0) {
+        const avg = list.reduce((sum, r) => sum + (Number(r.stars) || 0), 0) / list.length;
+        btn.classList.add('is-rated');
+        txt.textContent = `${avg.toFixed(1)}分`;
+      } else {
+        btn.classList.remove('is-rated');
+        txt.textContent = '好评';
+      }
+    }
+
+    function renderReviewsList() {
+      const list = getDestReviews();
+      const currentUser = loadUserProfile();
+      const listEl = document.getElementById('reviewsList');
+      const avgEl = document.getElementById('reviewsAvgText');
+
+      if (!list.length) {
+        avgEl.textContent = '暂无评分';
+        listEl.innerHTML = `<div class="review-empty">还没有旅友留下评论，点右上角「⭐ 好评」或「✍️ 写好评」来当第一位打卡星探吧！</div>`;
+        return;
+      }
+
+      const avg = list.reduce((sum, r) => sum + (Number(r.stars) || 0), 0) / list.length;
+      avgEl.textContent = `${avg.toFixed(1)}分 · ${list.length}条`;
+
+      listEl.innerHTML = list.map((r) => {
+        const starsStr = '★'.repeat(Math.max(1, Math.min(5, Number(r.stars) || 5))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(r.stars) || 5)));
+        const isMine = currentUser && (
+          (r.travelId && currentUser.travelId && r.travelId === currentUser.travelId) ||
+          (r.userNickname === currentUser.nickname)
+        );
+        const platHtml = [
+          r.wechatBound ? '<span class="review-plat wx">微信</span>' : '',
+          r.xhsBound ? '<span class="review-plat xhs">小红书</span>' : ''
+        ].join('');
+        const tagsHtml = (Array.isArray(r.tags) && r.tags.length)
+          ? `<div class="review-tags">${r.tags.map(t => `<span class="review-tag">${escapeHtml(t)}</span>`).join('')}</div>`
+          : '';
+        const commentHtml = r.comment
+          ? `<div class="review-comment">${escapeHtml(r.comment)}</div>`
+          : `<div class="review-comment" style="color:var(--ink-soft);">点亮了 ${r.stars} 颗星推荐这趟周末行程 ✨</div>`;
+
+        return `
+          <article class="review-item">
+            <div class="review-top">
+              <div class="review-author">
+                <span class="review-avatar"><img src="${safeAvatarSrc(r.userAvatar)}" alt="头像" /></span>
+                <div>
+                  <div class="review-name-row">
+                    <span class="review-name">${escapeHtml(r.userNickname || '周末旅行家')}</span>
+                    ${platHtml}
+                  </div>
+                  <div class="review-meta-row">
+                    <span class="review-stars">${starsStr}</span>
+                    <span class="review-time">${formatReviewTime(r.createdAt)}</span>
+                  </div>
+                </div>
+              </div>
+              ${isMine ? `<button class="review-del-btn" type="button" data-del-id="${escapeHtml(r.id)}">删除</button>` : ''}
+            </div>
+            ${tagsHtml}
+            ${commentHtml}
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.review-del-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const delId = btn.dataset.delId;
+          const next = getDestReviews().filter(r => r.id !== delId);
+          saveDestReviews(next);
+          refreshRateTopButton();
+          renderReviewsList();
+          showToast('已删除这条评论');
+        });
+      });
+    }
+
+    function renderRateModalState() {
+      document.querySelectorAll('#rateStarsRow .rate-star-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.star) <= draftStars);
+      });
+      document.getElementById('rateScoreLabel').textContent = draftStars
+        ? STAR_LABELS[draftStars]
+        : '点亮星星，收藏这次周末灵感';
+      document.querySelectorAll('#rateTagsWrap .rate-tag-btn').forEach(b => {
+        b.classList.toggle('selected', draftTags.has(b.dataset.tag));
+      });
+    }
+
+    function openRateModal(prefillDraft) {
+      refreshUserUI();
+      if (prefillDraft) {
+        draftStars = Number(prefillDraft.stars) || 0;
+        draftTags = new Set(Array.isArray(prefillDraft.tags) ? prefillDraft.tags : []);
+        document.getElementById('rateCommentInput').value = prefillDraft.comment || '';
+      } else {
+        draftStars = 0;
+        draftTags = new Set();
+        document.getElementById('rateCommentInput').value = '';
+      }
+      document.getElementById('rateSheetSub').textContent = `${fromCity.name} ➔ ${item.dest} · ${item.subtitle}`;
+      renderRateModalState();
+      document.getElementById('rateModal').classList.add('show');
+    }
+
+    function closeRateModal() {
+      document.getElementById('rateModal').classList.remove('show');
+    }
+
+    document.getElementById('rateTopBtn').addEventListener('click', () => openRateModal(null));
+    document.getElementById('openRateFromListBtn').addEventListener('click', () => openRateModal(null));
+    document.getElementById('rateCloseBtn').addEventListener('click', closeRateModal);
+    document.getElementById('rateModal').addEventListener('click', (e) => {
+      if (e.target.id === 'rateModal') closeRateModal();
+    });
+
+    document.querySelectorAll('#rateStarsRow .rate-star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        draftStars = Number(btn.dataset.star);
+        renderRateModalState();
+      });
+    });
+
+    document.querySelectorAll('#rateTagsWrap .rate-tag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.tag;
+        if (draftTags.has(tag)) draftTags.delete(tag);
+        else draftTags.add(tag);
+        renderRateModalState();
+      });
+    });
+
+    document.getElementById('rateSubmitBtn').addEventListener('click', () => {
+      const user = loadUserProfile();
+      if (!user) {
+        stashDraftBeforeLogin();
+        showToast('请先登录旅行账号，正在跳转登录页...');
+        setTimeout(() => {
+          window.location.href = loginForRateHref;
+        }, 550);
+        return;
+      }
+      if (!draftStars) {
+        showToast('请先点亮 1~5 颗星星哦 ⭐');
+        return;
+      }
+      const commentText = document.getElementById('rateCommentInput').value.trim();
+      const nextReview = {
+        id: 'rev_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        stars: draftStars,
+        tags: Array.from(draftTags),
+        comment: commentText,
+        userNickname: user.nickname,
+        travelId: user.travelId || '',
+        userAvatar: safeAvatarSrc(user.avatarValue),
+        wechatBound: !!user.wechatBound,
+        xhsBound: !!user.xhsBound,
+        createdAt: new Date().toISOString()
+      };
+      try {
+        const list = getDestReviews();
+        list.unshift(nextReview);
+        saveDestReviews(list);
+      } catch (e) {
+        showToast('保存失败，浏览器存储已满');
+        return;
+      }
+      refreshRateTopButton();
+      renderReviewsList();
+      closeRateModal();
+      showToast(`已发布 ${draftStars} 星好评 ⭐`);
+      const revSec = document.getElementById('reviewsSection');
+      if (revSec) revSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('rateClearBtn').addEventListener('click', () => {
+      draftStars = 0;
+      draftTags.clear();
+      document.getElementById('rateCommentInput').value = '';
+      renderRateModalState();
+      showToast('已清空当前草稿');
+    });
+
+    refreshUserUI();
+    refreshRateTopButton();
+    renderReviewsList();
+
+    // 若从登录页返回且携带 autoRate=1，自动恢复草稿并弹出评分卡
+    if (params.get('autoRate') === '1') {
+      const stashed = consumeStashedDraft();
+      if (loadUserProfile()) {
+        openRateModal(stashed);
+      }
+    }
+  </script>
+</body>
+</html>

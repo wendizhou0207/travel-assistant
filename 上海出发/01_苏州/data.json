@@ -1,0 +1,150 @@
+{
+  "folder": "01_苏州",
+  "id": "suzhou",
+  "city": "苏州",
+  "province": "江苏",
+  "origin": "上海",
+  "drive_time": "约 1.5 小时",
+  "distance_km": 100,
+  "blindbox_slogan": "一脚油门钻进粉墙黛瓦，白天逛贝聿铭光影园林，晚上听评弹吃苏帮菜",
+  "tags": [
+    "江南园林",
+    "人文古韵",
+    "网红市集",
+    "苏帮美食",
+    "新手友好"
+  ],
+  "best_seasons": [
+    "春季(3-5月)",
+    "秋季(9-11月)"
+  ],
+  "budget_per_person_cny": "600-1000",
+  "attractions": [
+    {
+      "name": "拙政园",
+      "category": "人文经典",
+      "highlights": "中国四大名园之首，明代江南私家园林巅峰之作，移步换景，亭台水榭与四季花木相映。",
+      "photo_spot_tip": "清晨开园即入，拍小飞虹倒影、见山楼与远香堂花窗构图最出片。",
+      "ticket_info": "淡季70元 / 旺季80元，建议提前在官方公众号预约。",
+      "photo": "photos/01_拙政园.jpg"
+    },
+    {
+      "name": "苏州博物馆（本馆）",
+      "category": "网红打卡 / 建筑美学",
+      "highlights": "贝聿铭封山之作，以几何线条重构粉墙黛瓦与山水庭院，现代极简与传统苏式美学融合。",
+      "photo_spot_tip": "中庭片石假山、紫藤园与二楼几何天窗光影是必拍机位。",
+      "ticket_info": "免费，需提前7天在官方小程序抢预约名额（周一闭馆）。",
+      "photo": "photos/02_苏州博物馆.jpg"
+    },
+    {
+      "name": "平江路历史街区 & 双塔市集",
+      "category": "人文水乡 / 网红市集",
+      "highlights": "“水陆并行、河街相邻”的千年老街，顺路拐进网红改造菜场双塔市集，文创咖啡与市井烟火并存。",
+      "photo_spot_tip": "平江路摇橹船听评弹、双塔市集复古霓虹灯牌与苏式糖水摊。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/03_平江路.jpg"
+    },
+    {
+      "name": "金鸡湖 & 诚品生活苏州",
+      "category": "网红打卡 / 都市湖景",
+      "highlights": "老城古韵之外的现代苏州地标，诚品书店大型步梯与金鸡湖日落、东方之门同框极具反差感。",
+      "photo_spot_tip": "诚品72级大步梯、金鸡湖音乐喷泉（周末晚间）与月光码头落日。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/04_金鸡湖.jpg"
+    },
+    {
+      "name": "太湖西山岛（延伸自驾）",
+      "category": "小众自驾 / 环岛日落",
+      "highlights": "环岛公路视野开阔，明月湾古村码头看太湖橘子海日落，非常适合自驾兜风。",
+      "photo_spot_tip": "明月湾古码头、横山岛网红长堤与太湖落日咖啡馆。",
+      "ticket_info": "环岛免费，明月湾古村门票约40元。",
+      "photo": null
+    }
+  ],
+  "foods": [
+    {
+      "name": "松鼠鳜鱼",
+      "flavor_tags": [
+        "酸甜酥脆",
+        "苏帮名菜"
+      ],
+      "description": "鳜鱼改花刀炸至金黄蓬松，淋上热腾腾的糖醋汁发出吱吱声，外酥里嫩。",
+      "where_to_eat": "松鹤楼、得月楼、姑苏桥或老城口碑苏帮菜馆",
+      "photo": "photos/05_美食_松鼠鳜鱼.jpg"
+    },
+    {
+      "name": "阳澄湖大闸蟹 & 蟹黄面",
+      "flavor_tags": [
+        "时令鲜味",
+        "必吃打卡"
+      ],
+      "description": "秋冬膏满黄肥，非蟹季也可在老城面馆点一碗现拆蟹黄拌面或三虾面。",
+      "where_to_eat": "巴城蟹庄（自驾顺路）、裕兴记、同得兴",
+      "photo": "photos/06_美食_阳澄湖大闸蟹.jpg"
+    },
+    {
+      "name": "苏式汤面 & 哑巴生煎",
+      "flavor_tags": [
+        "早起头汤面",
+        "市井小吃"
+      ],
+      "description": "细面配焖肉、爆鱼、响油鳝糊等现炒浇头；哑巴生煎底脆汁甜，搭配双塔市集蛋饼与海棠糕。",
+      "where_to_eat": "临顿路、观前街、双塔市集",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 苏州博物馆 + 拙政园 → 平江路午餐听评弹 → 傍晚双塔市集 → 夜游金鸡湖/诚品书店",
+    "day2": "老城吃一碗头汤面 → 自驾太湖西山岛环湖兜风、喝湖景咖啡 → 吃太湖三白午餐 → 下午轻松返沪"
+  },
+  "driving_tips": "姑苏老城区车位紧张且限行外牌（工作日高峰，周末注意景区拥堵），建议车停酒店或外围地铁站，老城内打车/步行；去太湖西山岛则全程自驾最爽。",
+  "photos": [
+    {
+      "file": "photos/01_拙政园.jpg",
+      "source_title": "File:Suzhou Zhuozheng Yuan 2015.04.23 08-32-52.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_苏州博物馆.jpg",
+      "source_title": "File:苏州博物馆·苏州·西南向东北.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_平江路.jpg",
+      "source_title": "File:A gallery bridge in Pingjiang Road, Gusu, Suzhou, Jiangsu, China, 215000.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_金鸡湖.jpg",
+      "source_title": "File:Jinji Lake Suzhou November 2017 001.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_松鼠鳜鱼.jpg",
+      "source_title": "File:Squirrel fish.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_阳澄湖大闸蟹.jpg",
+      "source_title": "File:Roe inside steamed female hairy crab.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "tier": "热门经典",
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁/自驾皆宜",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海站"
+    ],
+    "arrival_station": "苏州站 / 苏州北站",
+    "duration": "约 25-35 分钟",
+    "second_class_price_cny": "约 35-40 元",
+    "local_transit_tip": "苏州站出站即姑苏老城区与地铁，逛拙政园/苏博/平江路比自驾更省心；若去太湖西山岛建议自驾或落地租车。"
+  }
+}

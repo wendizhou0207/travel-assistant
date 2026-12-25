@@ -1,0 +1,132 @@
+{
+  "folder": "30_连云港",
+  "id": "lianyungang",
+  "tier": "长线秘境",
+  "city": "连云港（花果山·连岛·海上云台山）",
+  "province": "江苏",
+  "origin": "上海",
+  "drive_time": "约 5.0-5.5 小时",
+  "distance_km": 480,
+  "blindbox_slogan": "去孙大圣老家花果山撸野生猕猴，走江苏最大海岛悬崖栈道，实现梭子蟹海鲜自由",
+  "tags": [
+    "西游记老家",
+    "海岛悬崖栈道",
+    "野生猕猴",
+    "山海相拥",
+    "平价海鲜"
+  ],
+  "best_seasons": [
+    "夏季(6-8月看蓝海避暑)",
+    "秋季(9-10月开渔梭子蟹最肥)"
+  ],
+  "budget_per_person_cny": "800-1300",
+  "attractions": [
+    {
+      "name": "花果山风景区（水帘洞 / 玉女峰）",
+      "category": "人文经典 / 西游圣地",
+      "highlights": "《西游记》原型地！江苏最高峰玉女峰（624.4米）云雾缭绕，水帘洞飞瀑倾泻，沿途满山野生猕猴活泼可爱。",
+      "photo_spot_tip": "水帘洞瀑布穿过瞬间、玉女峰云海石刻、抓拍山间野生猕猴（注意收好零食）。",
+      "ticket_info": "旺季90元 / 淡季60元（景交车另计）。",
+      "photo": "photos/01_花果山.jpg"
+    },
+    {
+      "name": "连岛景区（苏马湾悬崖海滨栈道）",
+      "category": "网红打卡 / 绝美海岛",
+      "highlights": "江苏最大海岛，大沙湾到苏马湾的沿海悬崖木栈道一边松林一边碧海礁石，被称为“江苏小垦丁”。",
+      "photo_spot_tip": "苏马湾孔雀园海景礁石、大沙湾日落沙滩、跨海大堤自驾视角。",
+      "ticket_info": "门票约50元。",
+      "photo": "photos/02_连岛海滨栈道.jpg"
+    },
+    {
+      "name": "海上云台山 & 连云老街",
+      "category": "小众山海 / 复古石街",
+      "highlights": "罕见的山海港城同框视角，法起寺幽静清雅；山脚下的连云老街是百年民国石头老街，随手拍出电影质感。",
+      "photo_spot_tip": "海上云台山二桅尖俯瞰海港巨轮与连岛全景、连云老街石阶与老火车站。",
+      "ticket_info": "海上云台山约80元；连云老街免费。",
+      "photo": "photos/04_连岛渔港海岸.jpg"
+    },
+    {
+      "name": "花果山猕猴生态互动区",
+      "category": "亲子/趣味打卡",
+      "highlights": "近距离观察成群野生猕猴戏水跳跃，带娃出游体验感直接拉满。",
+      "photo_spot_tip": "水帘洞至玉女峰沿线栈道。",
+      "ticket_info": "包含在花果山景区内。",
+      "photo": "photos/03_花果山野生猕猴.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "连云港梭子蟹 & 皮皮虾（虾婆婆）& 沙光鱼",
+      "flavor_tags": [
+        "黄海现捞",
+        "肥美平价"
+      ],
+      "description": "海州湾盛产膏满肉甜的大梭子蟹与肥美皮皮虾，本地特色红烧沙光鱼肉嫩刺少鲜掉眉毛。",
+      "where_to_eat": "墟沟海鲜美食城（明码标价现挑现加工）、海一方周边海鲜大排档",
+      "photo": "photos/05_美食_连云港梭子蟹.jpg"
+    },
+    {
+      "name": "海鲜烧烤 & 娃娃鱼凉粉 & 小鱼煎饼",
+      "flavor_tags": [
+        "夜市灵魂",
+        "鲜辣爽口"
+      ],
+      "description": "炭火滋滋冒油的生蚝扇贝海鲜烧烤，配一碗爽滑蒜香的连云港特色“娃娃鱼”（实为凉粉）与卷满小鱼的杂粮煎饼。",
+      "where_to_eat": "盐河巷夜市、陇海步行街、墟沟夜市",
+      "photo": "photos/06_美食_海鲜烧烤.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "周五晚出发宿连云港 → 周六上午登花果山打卡水帘洞、玉女峰、看野生猕猴 → 下午逛连云老街 + 登海上云台山看山海港城全景 → 晚上墟沟吃海鲜大餐+盐河巷夜市",
+    "day2": "上午自驾过跨海大堤游连岛（走大沙湾至苏马湾悬崖海滨栈道吹海风）→ 买海鲜干货返沪"
+  },
+  "driving_tips": "沿沈海高速一路向北约5-5.5小时，非常适合3天小长假；去花果山切勿手拎透明塑料袋装食物，避免被猕猴抢食。",
+  "photos": [
+    {
+      "file": "photos/01_花果山.jpg",
+      "source_title": "File:Monkey_King's_Homeland_-_Mount_Huaguo.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_连岛海滨风光.jpg",
+      "source_title": "File:西连岛远眺.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_花果山野生猕猴.jpg",
+      "source_title": "File:Macaca_mulatta_(22886604281).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_连岛渔港海岸.jpg",
+      "source_title": "File:Boten aangemeerd in Lian Island, Lianyungang, China.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_连云港梭子蟹.jpg",
+      "source_title": "File:Portunus_trituberculatus.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_海鲜烧烤.jpg",
+      "source_title": "File:DFC 5255- Crispy grilled seafood skewers topped with fresh cilantro, served with a bright chili dipping sauce..jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海站"
+    ],
+    "arrival_station": "连云港站",
+    "duration": "约 3.2-3.8 小时",
+    "second_class_price_cny": "约 210-240 元",
+    "local_transit_tip": "比自驾5小时轻松很多，连云港站有快速公交BRT和网约车直达花果山、连岛与墟沟海鲜市场。"
+  }
+}

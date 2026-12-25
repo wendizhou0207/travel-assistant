@@ -1,0 +1,131 @@
+{
+  "folder": "20_常州",
+  "id": "changzhou",
+  "tier": "小众宝藏",
+  "city": "常州（青果巷·恐龙园·东方盐湖城）",
+  "province": "江苏",
+  "origin": "上海",
+  "drive_time": "约 2.5 小时",
+  "distance_km": 185,
+  "blindbox_slogan": "一半“江南名士第一巷”青果巷文艺慢逛，一半道风仙侠盐湖城与恐龙狂欢",
+  "tags": [
+    "江南名士巷",
+    "亲子乐园",
+    "道风夜游",
+    "高性价比",
+    "老城小吃"
+  ],
+  "best_seasons": [
+    "四季皆宜（春秋最舒适）"
+  ],
+  "budget_per_person_cny": "600-1100",
+  "attractions": [
+    {
+      "name": "青果巷历史文化街区",
+      "category": "网红打卡 / 人文名士",
+      "highlights": "走出过周有光、赵元任、瞿秋白等百余位进士名流的千年古巷，改造后兼具白墙黛瓦、临河茶室与精品咖啡书店。",
+      "photo_spot_tip": "青果巷牌坊、周有光图书馆、半园书屋与傍晚亮灯的古运河河道。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/01_青果巷历史街区.jpg"
+    },
+    {
+      "name": "天宁禅寺 & 天宁宝塔",
+      "category": "人文经典 / 城市地标",
+      "highlights": "东南第一丛林，153.79米高的天宁宝塔气势恢宏，登塔顶敲吉祥大钟、俯瞰常州全城。",
+      "photo_spot_tip": "红梅公园池畔拍天宁宝塔金顶倒影。",
+      "ticket_info": "禅寺约20元，登宝塔套票约80元。",
+      "photo": "photos/02_天宁禅寺宝塔.jpg"
+    },
+    {
+      "name": "中华恐龙园",
+      "category": "主题乐园 / 亲子情侣",
+      "highlights": "长三角老牌顶流主题乐园，4D过山车“过山龙”刺激拉满，科普馆与水世界适合全年龄段撒欢。",
+      "photo_spot_tip": "中华恐龙馆巨型骨架展厅、过山龙轨道仰拍。",
+      "ticket_info": "成人票约260元（提前网购常有优惠）。",
+      "photo": "photos/03_中华恐龙园.jpg"
+    },
+    {
+      "name": "茅山东方盐湖城·道天下",
+      "category": "网红打卡 / 仙侠夜游",
+      "highlights": "藏在金坛茅山脚下的魏晋道风山镇，全天穿插古风演艺、泼水狂欢与震撼夜间水幕烟花秀《逍遥游》。",
+      "photo_spot_tip": "太极广场夜间水幕秀、喜泉阁竹林瀑布古亭。",
+      "ticket_info": "门票约150元。",
+      "photo": "photos/04_淹城春秋遗韵.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "常州银丝面 & 蟹壳黄大麻糕",
+      "flavor_tags": [
+        "百年非遗",
+        "细滑酥香"
+      ],
+      "description": "面条细如银丝、鸡汤清鲜，配一块现烤膨胀如枕头般酥脆的咸甜常州大麻糕。",
+      "where_to_eat": "银丝面馆（老字号）、双桂坊美食街、青果巷周边",
+      "photo": "photos/05_美食_常州银丝面.jpg"
+    },
+    {
+      "name": "网油卷 & 虾饼 & 萝卜干",
+      "flavor_tags": [
+        "街头必吃",
+        "酥甜咸香"
+      ],
+      "description": "外皮酥松化渣的豆沙网油卷、现炸金黄小虾饼，还有香脆下饭的常州老牌甜酱萝卜干。",
+      "where_to_eat": "双桂坊、南大街、迎桂馒头店",
+      "photo": "photos/06_美食_常州大麻糕.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 上午游天宁禅寺+红梅公园 → 中午双桂坊吃银丝面与大麻糕 → 下午逛青果巷喝咖啡拍照 → 晚上驱车住东方盐湖城看夜场水幕秀",
+    "day2": "上午逛东方盐湖城体验魏晋古风（或市区玩中华恐龙园）→ 买萝卜干与芝麻糖返沪"
+  },
+  "driving_tips": "沪宁高速约2.5小时直达，常州老城景点非常集中；如果主打亲子可把Day1/Day2全部留给恐龙园+青果巷。",
+  "photos": [
+    {
+      "file": "photos/01_青果巷历史街区.jpg",
+      "source_title": "File:Gate_of_Qingguo_Lane.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_天宁禅寺宝塔.jpg",
+      "source_title": "File:201610_Tianning_Temple,_Changzhou.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_中华恐龙园.jpg",
+      "source_title": "File:China_dinosaur_park_for_nnu.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_淹城春秋遗韵.jpg",
+      "source_title": "File:淹城遗址文物碑.jpeg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_常州银丝面.jpg",
+      "source_title": "File:ChineseNoodles.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_常州大麻糕.jpg",
+      "source_title": "File:Yousu_Shaobing_油酥烧饼_(Flaky_Layered_Flatbread).jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海站"
+    ],
+    "arrival_station": "常州站 / 常州北站",
+    "duration": "约 50-65 分钟",
+    "second_class_price_cny": "约 75-85 元",
+    "local_transit_tip": "常州站出站即青果巷与天宁寺商圈，去恐龙园打车约15分钟；去茅山东方盐湖城可自驾或打车。"
+  }
+}

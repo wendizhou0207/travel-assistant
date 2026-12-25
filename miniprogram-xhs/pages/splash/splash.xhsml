@@ -1,0 +1,42 @@
+<view class="splash-page">
+  <view class="sun-glow"></view>
+
+  <view class="hero-header">
+    <image class="title-logo" src="/assets/title_logo.png" mode="widthFix" />
+    <view class="hero-sub">摇一颗盲盒，把周末交给惊喜</view>
+  </view>
+
+  <view class="world-stage">
+    <view class="speech-bubble" bindtap="onTapMascot">{{quip}}</view>
+
+    <view class="mascot-box {{isHopping ? 'mascot-box-hop' : ''}}" bindtap="onTapMascot">
+      <view class="leg-hip leg-back">
+        <view class="leg-shin shin-back">
+          <view class="shoe shoe-back"><view class="shoe-sole"></view></view>
+        </view>
+      </view>
+      <view class="leg-hip leg-front">
+        <view class="leg-shin shin-front">
+          <view class="shoe shoe-front"><view class="shoe-sole"></view></view>
+        </view>
+      </view>
+      <image class="pudding-body-img" src="/assets/mascot_pudding_body.png" mode="aspectFit" />
+    </view>
+
+    <view class="mascot-shadow"></view>
+
+    <view class="globe-anchor">
+      <view class="globe-body">
+        <view class="land land-1"></view>
+        <view class="land land-2"></view>
+        <view class="land land-3"></view>
+        <view class="land land-4"></view>
+      </view>
+      <view class="globe-outline"></view>
+    </view>
+  </view>
+
+  <view class="splash-footer">
+    <view class="enter-btn btn-press" hover-class="btn-press-hover" bindtap="onEnterBlindbox">拆盲盒出发！</view>
+  </view>
+</view>

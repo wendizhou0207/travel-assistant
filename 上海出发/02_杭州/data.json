@@ -1,0 +1,142 @@
+{
+  "folder": "02_杭州",
+  "id": "hangzhou",
+  "city": "杭州",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 2.0 小时",
+  "distance_km": 175,
+  "blindbox_slogan": "一半西湖诗画，一半茶山与建筑美学，周末把江南浪漫一次装满",
+  "tags": [
+    "西湖诗画",
+    "茶山徒步",
+    "寺庙祈福",
+    "网红建筑",
+    "杭帮菜"
+  ],
+  "best_seasons": [
+    "春季(3-5月)",
+    "秋季(9-11月)"
+  ],
+  "budget_per_person_cny": "700-1200",
+  "attractions": [
+    {
+      "name": "西湖（北山街 / 苏堤 / 茅家埠）",
+      "category": "人文经典 / 自然风光",
+      "highlights": "避开断桥人潮，走北山街梧桐民国建筑线或茅家埠湿地摇橹船，感受最松弛的西湖。",
+      "photo_spot_tip": "北山街西泠桥转角（网红最美公交站）、杨公堤绿荫与西湖手划船。",
+      "ticket_info": "免费开放，游船/摇橹船按船计费。",
+      "photo": "photos/01_西湖.jpg"
+    },
+    {
+      "name": "灵隐飞来峰 & 法喜寺",
+      "category": "人文经典 / 网红打卡",
+      "highlights": "千年古刹与石窟造像，顺路去法喜寺打卡网红黄墙机位、求御守、吃5元斋饭。",
+      "photo_spot_tip": "法喜寺最高处俯拍层叠黄墙黑瓦，灵隐寺飞来峰溪畔红枫（秋冬绝美）。",
+      "ticket_info": "飞来峰景区45元（特定活动期有免票政策），灵隐寺香花券30元，法喜寺10元。",
+      "photo": "photos/02_灵隐寺飞来峰.jpg"
+    },
+    {
+      "name": "龙井村 & 九溪烟树",
+      "category": "网红打卡 / 茶山徒步",
+      "highlights": "层层叠叠的龙井茶园延伸至山谷溪流，春夏满眼翠绿、秋日枫红似火，山间茶室和咖啡馆云集。",
+      "photo_spot_tip": "十里琅珰入口俯瞰连片茶田、九溪十八涧涉水石阶。",
+      "ticket_info": "免费开放。",
+      "photo": "photos/03_龙井茶园.jpg"
+    },
+    {
+      "name": "雷峰塔 & 小河直街 / 天目里",
+      "category": "人文地标 / 文艺设计",
+      "highlights": "夕阳登雷峰塔看西湖全景；喜欢文艺与设计必去大运河畔小河直街（簪花/手作）及伦佐·皮亚诺设计的网红综合体天目里。",
+      "photo_spot_tip": "长桥公园拍雷峰塔夕照，天目里中庭水镜与蔦屋书店。",
+      "ticket_info": "雷峰塔40元；小河直街、天目里免费。",
+      "photo": "photos/04_雷峰塔.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "东坡肉",
+      "flavor_tags": [
+        "肥而不腻",
+        "酱香软糯"
+      ],
+      "description": "五花肉配黄酒、冰糖砂锅慢炖至色泽红亮，入口即化，配荷叶饼或米饭绝佳。",
+      "where_to_eat": "杭州酒家、福缘居、紫薇厅、老杭帮菜馆",
+      "photo": "photos/05_美食_东坡肉.jpg"
+    },
+    {
+      "name": "龙井虾仁 & 宋嫂鱼羹",
+      "flavor_tags": [
+        "清雅鲜嫩",
+        "杭帮经典"
+      ],
+      "description": "河虾仁手剥滑炒配清明龙井茶香，鲜嫩弹牙；宋嫂鱼羹滑润鲜美似蟹肉。",
+      "where_to_eat": "龙井草堂、桂语山房、知味观·味庄",
+      "photo": "photos/06_美食_龙井虾仁.jpg"
+    },
+    {
+      "name": "片儿川 & 葱包桧",
+      "flavor_tags": [
+        "市井碳水",
+        "地道早餐"
+      ],
+      "description": "雪菜、笋片、瘦肉片大火现炒浇在筋道面条上，鲜掉眉毛；再配一套刷甜面酱的现压葱包桧。",
+      "where_to_eat": "菊英面馆、方老大面、奎元馆、中山南路美食街",
+      "photo": null
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 上午灵隐/法喜寺 → 中午龙井村喝茶吃农家菜 → 下午徒步九溪烟树 → 傍晚长桥看雷峰塔日落",
+    "day2": "北山街散步/茅家埠摇橹船 → 小河直街或天目里逛展喝咖啡 → 吃一碗片儿川后返沪"
+  },
+  "driving_tips": "周末西湖景区实行单双号限行及灵隐区域预约通行的交通管理措施，建议提前查看“杭州交警”最新政策，或把车停在景区外围换乘地铁/接驳公交。",
+  "photos": [
+    {
+      "file": "photos/01_西湖.jpg",
+      "source_title": "File:West Lake, Hangzhou 2025.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_灵隐寺飞来峰.jpg",
+      "source_title": "File:Lingyin Temple, Hangzhou 20161003.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_龙井茶园.jpg",
+      "source_title": "File:Longjing tea.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_雷峰塔.jpg",
+      "source_title": "File:Leifeng Pagoda DJI 0593 (2).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_东坡肉.jpg",
+      "source_title": "File:BCfood12.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_龙井虾仁.jpg",
+      "source_title": "File:Longjing prawns in Hangzhou Restaurant 2015-07.JPG",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "tier": "热门经典",
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海南站"
+    ],
+    "arrival_station": "杭州东站 / 杭州西站",
+    "duration": "约 45-60 分钟",
+    "second_class_price_cny": "约 73-92 元",
+    "local_transit_tip": "周末西湖景区限行且易堵车，坐高铁转地铁+打车逛西湖、灵隐与天目里最省心。"
+  }
+}

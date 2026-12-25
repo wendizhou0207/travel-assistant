@@ -1,0 +1,131 @@
+{
+  "folder": "23_千岛湖",
+  "id": "qiandaohu",
+  "tier": "小众宝藏",
+  "city": "千岛湖（环湖自驾·天屿山·芹川古村）",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 3.5 小时",
+  "distance_km": 320,
+  "blindbox_slogan": "长三角最美150公里环湖自驾与骑行绿道，乘天梯看千岛日落、喝奶白有机鱼头汤",
+  "tags": [
+    "环湖自驾",
+    "骑行天堂",
+    "千岛日落",
+    "网红扶梯",
+    "有机鱼头"
+  ],
+  "best_seasons": [
+    "春季(4-5月)",
+    "秋季(9-11月，红叶湾层林尽染)"
+  ],
+  "budget_per_person_cny": "800-1300",
+  "attractions": [
+    {
+      "name": "千岛湖环湖自驾线（淳杨线 / 淳汾线）",
+      "category": "网红自驾 / 绝美湖岸",
+      "highlights": "被誉为“浙江最美公路”之一的淳杨线紧贴湖岸蜿蜒，串联上江埠大桥、红叶湾、下姜村，沿途设有绝美环湖彩色骑行绿道。",
+      "photo_spot_tip": "上江埠大桥观景台、红叶湾秋日倒影、湖畔骑行绿道打卡灯塔。",
+      "ticket_info": "环湖公路免费（租山地车/电助力车约50-100元/天）。",
+      "photo": "photos/02_千岛湖环湖岛屿.jpg"
+    },
+    {
+      "name": "天屿山观景台（网红自动扶梯）",
+      "category": "网红打卡 / 落日全景",
+      "highlights": "不用爬山！坐着三段穿行林间的观景自动扶梯直达山顶，俯瞰千岛湖大桥与星罗棋布的岛屿橘子海日落。",
+      "photo_spot_tip": "山顶360度观景台拍千岛湖大桥蓝调时刻夜景。",
+      "ticket_info": "门票+上行自动扶梯套票约80元。",
+      "photo": "photos/03_湖光山色日落.jpg"
+    },
+    {
+      "name": "千岛湖中心湖区（梅峰岛俯瞰）",
+      "category": "自然经典 / 乘船游湖",
+      "highlights": "“不上梅峰观群岛，不识千岛真面目”，乘游船穿行1078座翠绿岛屿之间，空气清冽水色碧绿。",
+      "photo_spot_tip": "梅峰岛西观景台拍数百岛屿棋布湖面的经典视角。",
+      "ticket_info": "门票+船票约195元。",
+      "photo": "photos/01_千岛湖全景.jpg"
+    },
+    {
+      "name": "芹川古村 & 啤酒小镇网红灯塔",
+      "category": "小众古村 / 欧风打卡",
+      "highlights": "拥有750年历史的徽派溪水古村芹川村呈“王”字形穿溪而建；啤酒小镇的白色红顶灯塔与卡丁车场超适合拍照撒欢。",
+      "photo_spot_tip": "芹川村老樟树与小溪石桥、啤酒小镇湖畔灯塔。",
+      "ticket_info": "均免费开放。",
+      "photo": "photos/04_新安江山水画廊.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "千岛湖有机鱼头火锅（一鱼两吃）",
+      "flavor_tags": [
+        "镇湖之宝",
+        "汤鲜肉嫩"
+      ],
+      "description": "国家一级饮用水源地养出的淳牌有机大花鲢，白汤慢炖如牛乳般鲜甜，鱼尾则可红烧或剁椒。",
+      "where_to_eat": "好东家、鱼味馆、淳圆外、本地人气鱼馆",
+      "photo": "photos/05_美食_千岛湖有机鱼头.jpg"
+    },
+    {
+      "name": "淳安米羹 & 野娇娇 & 农家野菜",
+      "flavor_tags": [
+        "地道山野",
+        "咸香滑润"
+      ],
+      "description": "米浆配豆腐腊肉香菇熬成的热乎米羹、酥脆咸香的本地小溪鱼干，极有烟火气。",
+      "where_to_eat": "骑龙巷夜市、千岛湖镇老街餐馆",
+      "photo": "photos/06_美食_农家湖鲜鱼羹.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 中午抵达吃千岛湖有机鱼头汤 → 下午自驾淳杨线+环湖骑行绿道、打卡啤酒小镇灯塔 → 傍晚坐天屿山扶梯看绝美日落 → 逛骑龙巷夜市",
+    "day2": "上午乘船登梅峰岛俯瞰千岛全景（或自驾逛750年芹川古村）→ 吃淳安土菜午餐 → 下午返沪"
+  },
+  "driving_tips": "沪昆高速转杭新景高速直达约3.5小时；环湖自驾建议走“淳杨线”南线，风景最密集且弯道视野开阔。",
+  "photos": [
+    {
+      "file": "photos/01_千岛湖全景.jpg",
+      "source_title": "File:Thousand_Island_Lake.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_千岛湖环湖岛屿.jpg",
+      "source_title": "File:Qiandao_Lake_(near_Hangzhou).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_湖光山色日落.jpg",
+      "source_title": "File:A picture from China every day 060.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_新安江山水画廊.jpg",
+      "source_title": "File:桐庐富春江.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_千岛湖有机鱼头.jpg",
+      "source_title": "File:Steamed_Fish_Head_with_Diced_Chili_(20150726122046).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_农家湖鲜鱼羹.jpg",
+      "source_title": "File:Sister Song's Fish Soup (宋嫂魚羹).png",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "自驾",
+    "高铁"
+  ],
+  "recommended_mode": "自驾/高铁皆宜",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "千岛湖站",
+    "duration": "约 2.0-2.3 小时",
+    "second_class_price_cny": "约 140-165 元",
+    "local_transit_tip": "高铁2小时直达千岛湖站，出站有酒店穿梭巴士或直接租车/骑行环湖，非常轻松。"
+  }
+}

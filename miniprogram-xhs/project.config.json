@@ -1,0 +1,12 @@
+{
+  "description": "沪上周末盲盒 - 小红书小程序",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "appid": "testappid",
+  "projectname": "shanghai-weekend-blindbox-xhs"
+}

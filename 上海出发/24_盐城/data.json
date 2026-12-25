@@ -1,0 +1,132 @@
+{
+  "folder": "24_盐城",
+  "id": "yancheng",
+  "tier": "小众宝藏",
+  "city": "盐城（麋鹿保护区·丹顶鹤湿地·荷兰花海）",
+  "province": "江苏",
+  "origin": "上海",
+  "drive_time": "约 3.5 小时",
+  "distance_km": 310,
+  "blindbox_slogan": "长三角唯一的“非洲大草原既视感”：看上千头野生麋鹿奔跑、丹顶鹤湿地齐飞",
+  "tags": [
+    "世界自然遗产",
+    "野生麋鹿",
+    "丹顶鹤湿地",
+    "郁金香花海",
+    "亲子自然"
+  ],
+  "best_seasons": [
+    "春季(4月荷兰花海郁金香)",
+    "秋冬(11-2月丹顶鹤越冬与麋鹿观野)"
+  ],
+  "budget_per_person_cny": "600-1000",
+  "attractions": [
+    {
+      "name": "中华麋鹿园（大丰湿地）",
+      "category": "世界遗产 / 野生动物",
+      "highlights": "全球最大的野生麋鹿自然保护区，乘坐观光车进入半散养湿地，近距离看鹿王争霸、成群麋鹿在芦苇与沼泽间奔跑。",
+      "photo_spot_tip": "湿地木栈道近距离拍麋鹿、观光车沿线抓拍鹿群渡水。",
+      "ticket_info": "门票约55元（观光车约30元）。",
+      "photo": "photos/01_大丰中华麋鹿园.jpg"
+    },
+    {
+      "name": "盐城丹顶鹤湿地生态旅游区",
+      "category": "自然奇观 / 观鸟秘境",
+      "highlights": "世界自然遗产黄海湿地的核心窗口，每天定时有震撼的丹顶鹤野化放飞表演，秋冬季更有大批野生丹顶鹤来此越冬。",
+      "photo_spot_tip": "上午10:30或下午放飞时刻拍成群丹顶鹤掠过金色芦苇荡。",
+      "ticket_info": "门票约45元。",
+      "photo": "photos/02_黄海丹顶鹤湿地.jpg"
+    },
+    {
+      "name": "荷兰花海",
+      "category": "网红打卡 / 欧风花海",
+      "highlights": "“中国郁金香第一花海”，春季3000万株郁金香配风车、教堂与运河，还能看王潮歌导演的沉浸戏剧《只有爱》。",
+      "photo_spot_tip": "风车运河花田、圣劳伦斯文化中心白色教堂。",
+      "ticket_info": "门票约50元。",
+      "photo": "photos/03_荷兰花海郁金香.jpg"
+    },
+    {
+      "name": "黄海森林公园 & 条子泥湿地",
+      "category": "小众自驾 / 森林潮汐树",
+      "highlights": "6.8万亩华东最大平原水杉森林公园可开林间小车吸氧；东台条子泥湿地退潮时可看航拍级“潮汐树”奇观与候鸟群。",
+      "photo_spot_tip": "黄海森林空中木栈道与林中小木屋、条子泥观潮堤坝。",
+      "ticket_info": "黄海森林公园约50元；条子泥门票约50元。",
+      "photo": "photos/04_黄海生态水杉林.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "东台鱼汤面 & 盐城鸡蛋饼",
+      "flavor_tags": [
+        "百年非遗",
+        "奶白鲜醇"
+      ],
+      "description": "野生鲫鱼鳝鱼骨猪骨慢熬的东台鱼汤面鲜香润口；盐城街头的软面鸡蛋饼刷甜面酱夹里脊火腿超级香。",
+      "where_to_eat": "东台老字号鱼汤面馆、盐城老城区早点摊、竹林大饭店（复古美食城）",
+      "photo": "photos/05_美食_东台鱼汤面.jpg"
+    },
+    {
+      "name": "盐城八大碗 & 藕粉圆子",
+      "flavor_tags": [
+        "地道淮扬风味",
+        "糯香弹牙"
+      ],
+      "description": "肉皮杂烩、红烧糯米圆、涨蛋糕等传统八大碗，再配一碗桂花清香的盐城手工藕粉圆。",
+      "where_to_eat": "竹林大饭店（一站式打卡全城老字号小吃）、水街餐馆",
+      "photo": "photos/06_美食_盐城八大碗.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发走沈海高速 → 中午东台吃鱼汤面 → 下午逛黄海森林公园（或大丰中华麋鹿园）→ 晚上去盐城“竹林大饭店”复古街区一站吃遍八大碗小吃",
+    "day2": "上午看盐城丹顶鹤湿地放飞 → 顺路打卡荷兰花海拍欧风大片 → 下午返沪"
+  },
+  "driving_tips": "经苏通大桥转沈海高速一路向北约3.5小时，全线平原高速极其好开；建议带长焦镜头或望远镜看丹顶鹤与麋鹿。",
+  "photos": [
+    {
+      "file": "photos/01_大丰中华麋鹿园.jpg",
+      "source_title": "File:Elaphurus_davidianus_001.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_黄海丹顶鹤湿地.jpg",
+      "source_title": "File:Grus_japonensis_-Hokkaido,_Japan_-several-8_(1).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_荷兰花海郁金香.jpg",
+      "source_title": "File:צבעונים.JPG",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_黄海生态水杉林.jpg",
+      "source_title": "File:Metasequoia Of Lake Sanaru (178247213).jpeg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_东台鱼汤面.jpg",
+      "source_title": "File:Nabeyaku_ramen_(cropped).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_盐城八大碗.jpg",
+      "source_title": "File:狮子楼狮子头.jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "自驾",
+    "高铁"
+  ],
+  "recommended_mode": "自驾优先",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站",
+      "上海站"
+    ],
+    "arrival_station": "盐城站 / 大丰站 / 东台站",
+    "duration": "约 2.0-2.3 小时",
+    "second_class_price_cny": "约 130-155 元",
+    "local_transit_tip": "高铁直达盐城非常快，但麋鹿园、丹顶鹤湿地、条子泥点位较分散，推荐自驾或盐城站落地租车。"
+  }
+}

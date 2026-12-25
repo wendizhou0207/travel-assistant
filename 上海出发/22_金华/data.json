@@ -1,0 +1,131 @@
+{
+  "folder": "22_金华",
+  "id": "jinhua",
+  "tier": "小众宝藏",
+  "city": "金华（游埠早茶·诸葛八卦村·横店）",
+  "province": "浙江",
+  "origin": "上海",
+  "drive_time": "约 3.0-3.5 小时",
+  "distance_km": 300,
+  "blindbox_slogan": "在“江南第一早茶街”游埠古镇感受极致烟火气，再去诸葛亮后裔八卦古村探秘",
+  "tags": [
+    "江南早茶街",
+    "诸葛八卦村",
+    "摄影圣地",
+    "影视基地",
+    "金华火腿"
+  ],
+  "best_seasons": [
+    "春季(3-5月)",
+    "秋季(9-11月)"
+  ],
+  "budget_per_person_cny": "550-950",
+  "attractions": [
+    {
+      "name": "兰溪游埠古镇（江南第一早茶街）",
+      "category": "网红打卡 / 摄影烟火",
+      "highlights": "清晨5点半就人声鼎沸的千年古商埠，整条老街摆满八仙桌喝早茶、吃肉沉子与鸡子馃，还是世界级“郎静山”老相机摄影博物馆所在地。",
+      "photo_spot_tip": "清晨7点阳光斜照早茶街袅袅炊烟、永安桥/太平桥古桥群倒影。",
+      "ticket_info": "古镇免费开放。",
+      "photo": "photos/04_游埠古镇早茶街.jpg"
+    },
+    {
+      "name": "诸葛八卦村",
+      "category": "人文经典 / 奇门建筑",
+      "highlights": "全国最大的诸葛亮后裔聚居地，村落以钟池为中心按九宫八卦布局，八条小巷向外辐射，大公堂与丞相祠堂保存完好。",
+      "photo_spot_tip": "钟池一半水塘一半陆地构成的太极图视角、高处俯拍连片黑瓦马头墙。",
+      "ticket_info": "门票约90元。",
+      "photo": "photos/01_诸葛八卦村.jpg"
+    },
+    {
+      "name": "金华双龙洞（课本打卡）",
+      "category": "人文自然 / 溶洞奇观",
+      "highlights": "叶圣陶小学课文《记金华的双龙洞》实景地！亲身体验仰卧小船贴着岩壁钻进内洞的奇妙感受。",
+      "photo_spot_tip": "仰卧进洞瞬间、冰壶洞地下飞瀑。",
+      "ticket_info": "门票约90元。",
+      "photo": "photos/03_金华双龙洞.jpg"
+    },
+    {
+      "name": "横店影视城（东阳延伸）",
+      "category": "网红打卡 / 穿越大片",
+      "highlights": "东方好莱坞，秦王宫、清明上河图、明清宫苑随时可能偶遇剧组拍戏，租套汉服秒出古装电影感大片。",
+      "photo_spot_tip": "秦王宫99级台阶《英雄》《庆余年》同款机位、梦幻谷夜景。",
+      "ticket_info": "单景区约170-190元，多景区联票更划算。",
+      "photo": "photos/02_横店影视城.jpg"
+    }
+  ],
+  "foods": [
+    {
+      "name": "游埠肉沉子 & 鸡子馃 & 兰溪牛肉面",
+      "flavor_tags": [
+        "早茶绝活",
+        "炭火现做"
+      ],
+      "description": "鸡蛋黄里塞满鲜肉末煮熟的“肉沉子”、灌入蛋液油煎焦脆的鸡子馃、现炒手擀兰溪牛肉面，30元吃到扶墙。",
+      "where_to_eat": "游埠早茶街（贯休茶楼、老街肉沉子摊）、兰溪市区老面馆",
+      "photo": "photos/05_美食_金华火腿.jpg"
+    },
+    {
+      "name": "金华酥饼 & 金华煲（老鸭/筒骨火腿煲）",
+      "flavor_tags": [
+        "酥脆鲜香",
+        "暖胃招牌"
+      ],
+      "description": "炭炉现烤的梅干菜肥膘金华酥饼香气扑鼻；晚上一定要吃一锅加了正宗金华火腿的滚烫砂锅老鸭煲。",
+      "where_to_eat": "金华市区老牌煲庄（老四煲庄等）、古子城酥饼铺",
+      "photo": "photos/06_美食_金华酥饼.jpg"
+    }
+  ],
+  "itinerary_2d1n": {
+    "day1": "上海出发 → 下午逛诸葛八卦村 → 傍晚入住游埠古镇附近，晚上吃金华砂锅煲",
+    "day2": "早起7点冲游埠古镇早茶街吃肉沉子/鸡子馃、拍晨光人文大片 → 上午游双龙洞（或东阳横店）→ 买金华酥饼与火腿返沪"
+  },
+  "driving_tips": "沪昆高速直达约3-3.5小时；游埠早茶街精华时段在早上6:00-9:30，强烈建议前一天晚上住在兰溪或古镇旁，次日轻松早起。",
+  "photos": [
+    {
+      "file": "photos/01_诸葛八卦村.jpg",
+      "source_title": "File:Lanxi_Zhugecun_2011.04.24_08-57-27.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/02_横店影视城.jpg",
+      "source_title": "File:Unification_Hall,_Palace_of_Emperor_Qin,_Hengdian_World_Studios_(20250131150447).jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/03_金华双龙洞.jpg",
+      "source_title": "File:Shuanglong_Cave.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/04_游埠古镇早茶街.jpg",
+      "source_title": "File:202308_Briges_in_Youbu_Town,_Lanxi_2.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/05_美食_金华火腿.jpg",
+      "source_title": "File:The_Five_of_Jinwa_Ham_on_the_Lo_Sam_Yeung_Chinese_Food_Shop.jpg",
+      "license": "Wikimedia Commons"
+    },
+    {
+      "file": "photos/06_美食_金华酥饼.jpg",
+      "source_title": "File:Yousu_Shaobing_油酥烧饼_(Flaky_Layered_Flatbread).jpg",
+      "license": "Wikimedia Commons"
+    }
+  ],
+  "transport_modes": [
+    "高铁",
+    "自驾"
+  ],
+  "recommended_mode": "高铁/自驾皆宜",
+  "high_speed_rail": {
+    "available": true,
+    "departure_stations": [
+      "上海虹桥站"
+    ],
+    "arrival_station": "金华站 / 横店站",
+    "duration": "约 1.5-1.8 小时",
+    "second_class_price_cny": "约 130-150 元",
+    "local_transit_tip": "去横店可高铁直达横店站；去兰溪游埠早茶街与诸葛八卦村建议自驾或金华站落地租车。"
+  }
+}

@@ -1,0 +1,133 @@
+<view wx:if="{{city}}">
+  <view class="hero-gallery">
+    <swiper wx:if="{{photoUrls.length > 0}}" class="gallery-swiper" circular="true" bindchange="onSwiperChange">
+      <swiper-item wx:for="{{photoUrls}}" wx:key="*this">
+        <image class="gallery-img" src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+    <view wx:else class="cover-fallback">
+      <text class="cover-fallback-city">{{city.shortName}}</text>
+      <text class="cover-fallback-hint">{{city.province}} · {{city.subSpots}}</text>
+    </view>
+    <view wx:if="{{photoUrls.length > 0}}" class="gallery-counter tabular">{{currentSlide}} / {{photoUrls.length}}</view>
+  </view>
+
+  <view class="detail-content">
+    <view class="city-head-card">
+      <view class="city-title-row">
+        <view>
+          <view class="city-name">{{city.shortName}}</view>
+          <view class="city-sub-spots">{{city.province}} · {{city.subSpots}}</view>
+        </view>
+        <view class="badge badge-brass">{{city.tier}}</view>
+      </view>
+
+      <view class="city-slogan">{{city.slogan}}</view>
+
+      <view class="tag-wrap">
+        <view wx:for="{{city.tags}}" wx:key="*this" class="badge badge-muted">{{item}}</view>
+      </view>
+
+      <view class="meta-grid">
+        <view class="meta-cell">
+          <view class="meta-k">推荐方式</view>
+          <view class="meta-v">{{city.recommendedMode}}</view>
+        </view>
+        <view class="meta-cell">
+          <view class="meta-k">人均参考预算</view>
+          <view class="meta-v tabular">{{city.budget}} 元</view>
+        </view>
+        <view class="meta-cell">
+          <view class="meta-k">单程距离</view>
+          <view class="meta-v tabular">{{city.distanceKm}} km</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="block-card">
+      <view class="block-head">
+        <text class="block-title">怎么去最省心</text>
+        <text class="badge badge-jade">{{city.recommendedMode}}</text>
+      </view>
+      <view class="mode-compare">
+        <view class="mode-panel {{city.recType === 'hsr' || city.recType === 'hsr_car' ? 'mode-panel-highlight' : ''}}">
+          <view class="mode-top">
+            <text class="mode-name">高铁方案</text>
+            <text class="mode-stat tabular">{{city.hsrAvailable ? city.hsr.duration : '暂无直达'}}</text>
+          </view>
+          <view class="mode-line">到达站：{{city.hsr.arrival_station}}</view>
+          <view class="mode-line tabular">二等座参考：{{city.hsr.second_class_price_cny}}</view>
+          <view class="mode-line">{{city.hsr.local_transit_tip}}</view>
+        </view>
+
+        <view class="mode-panel {{city.recType === 'drive' ? 'mode-panel-highlight' : ''}}">
+          <view class="mode-top">
+            <text class="mode-name">自驾方案</text>
+            <text class="mode-stat tabular">{{city.driveTime}}</text>
+          </view>
+          <view class="mode-line">{{city.drivingTips}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="block-card">
+      <view class="block-head">
+        <text class="block-title">特色景点与出片机位</text>
+        <text class="badge badge-cobalt tabular">{{city.attractions.length}} 处</text>
+      </view>
+      <view wx:for="{{city.attractions}}" wx:key="name" class="spot-item">
+        <view class="spot-top">
+          <text class="spot-name">{{item.name}}</text>
+          <text class="badge badge-muted">{{item.category}}</text>
+        </view>
+        <view class="spot-desc">{{item.highlights}}</view>
+        <view class="spot-tip">
+          <text class="spot-tip-strong">机位建议：</text>{{item.photo_spot_tip}}
+        </view>
+        <view class="spot-tip">
+          <text class="spot-tip-strong">门票参考：</text>{{item.ticket_info}}
+        </view>
+      </view>
+    </view>
+
+    <view class="block-card">
+      <view class="block-head">
+        <text class="block-title">地道必吃美食</text>
+        <text class="badge badge-brass tabular">{{city.foods.length}} 味</text>
+      </view>
+      <view wx:for="{{city.foods}}" wx:key="name" class="spot-item">
+        <view class="spot-top">
+          <text class="spot-name">{{item.name}}</text>
+        </view>
+        <view class="spot-desc">{{item.description}}</view>
+        <view class="spot-tip">
+          <text class="spot-tip-strong">去哪儿吃：</text>{{item.where_to_eat}}
+        </view>
+      </view>
+    </view>
+
+    <view class="block-card">
+      <view class="block-head">
+        <text class="block-title">2 天 1 晚周末动线</text>
+      </view>
+      <view class="day-card">
+        <view class="day-label">Day 1</view>
+        <view class="day-text">{{city.itinerary.day1}}</view>
+      </view>
+      <view class="day-card">
+        <view class="day-label">Day 2</view>
+        <view class="day-text">{{city.itinerary.day2}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="bar-btn btn-press {{isFav ? 'bar-btn-fav' : ''}}" hover-class="btn-press-hover" bindtap="onToggleFav">
+      {{isFav ? '已收藏想去' : '收藏想去'}}
+    </view>
+    <view class="bar-btn btn-press {{isVisited ? 'bar-btn-visited' : ''}}" hover-class="btn-press-hover" bindtap="onToggleVisited">
+      {{isVisited ? '已打卡盖章' : '标记已去过'}}
+    </view>
+    <button class="bar-btn bar-btn-share btn-press" hover-class="btn-press-hover" open-type="share">分享行程</button>
+  </view>
+</view>
