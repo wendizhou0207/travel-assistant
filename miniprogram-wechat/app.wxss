@@ -1,103 +1,45 @@
-/* 沪上周末盲盒 · 全局样式规范
- * Design tokens grounded in CRH Departure Ticket & Stamp Pass
- * Motion standards: transform & opacity only, exact ease-out curve, no transition: all
- */
 page {
-  --bg-canvas: #F4F6F9;
-  --bg-ticket: #FFFFFF;
-  --bg-subtle: #EDF1F7;
-  --ink-primary: #0F172A;
-  --ink-secondary: #526071;
-  --ink-muted: #7B8794;
-  --brand-cobalt: #1B3B8C;
-  --brand-cobalt-soft: #EBF0FA;
-  --brand-jade: #0F766E;
-  --brand-jade-soft: #E6F5F3;
-  --brand-brass: #C27803;
-  --brand-brass-soft: #FEF6E6;
-  --brand-rose: #E11D48;
-  --border-hairline: #E2E8F0;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
-  font-size: 28rpx;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  background-color: #FFF8EB;
+  color: #3E2723;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  box-sizing: border-box;
 }
 
-.tabular {
-  font-variant-numeric: tabular-nums;
+view, text, scroll-view, input, textarea, button, image {
+  box-sizing: border-box;
 }
 
-.page-pad {
-  padding: 24rpx 28rpx calc(48rpx + env(safe-area-inset-bottom));
+.card {
+  background: #FFFDF7;
+  border: 3rpx solid #3E2723;
+  border-radius: 32rpx;
+  box-shadow: 0 8rpx 0 #EADBC8;
 }
 
-.btn-press {
-  transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1), opacity 130ms ease;
-}
-
-.btn-press-hover {
-  transform: scale(0.97);
-  opacity: 0.92;
-}
-
-.chip {
+.pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 64rpx;
-  padding: 0 24rpx;
+  border: 3rpx solid #3E2723;
   border-radius: 999rpx;
-  font-size: 25rpx;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  background: var(--bg-ticket);
-  border: 2rpx solid var(--border-hairline);
-  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-  flex-shrink: 0;
+  font-weight: 700;
+  transition: transform 0.12s ease;
 }
 
-.chip-active {
-  background: var(--brand-cobalt);
+.pill-btn-primary {
+  background: linear-gradient(180deg, #FF965B 0%, #FF6B35 100%);
   color: #FFFFFF;
-  border-color: var(--brand-cobalt);
-  font-weight: 600;
+  box-shadow: 0 8rpx 0 #C9491C;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 6rpx 16rpx;
-  border-radius: 10rpx;
-  font-size: 22rpx;
-  font-weight: 600;
-  flex-shrink: 0;
+.pill-btn-yellow {
+  background: #FFE07D;
+  color: #3E2723;
+  box-shadow: 0 6rpx 0 #D9B44A;
 }
 
-.badge-cobalt {
-  background: var(--brand-cobalt-soft);
-  color: var(--brand-cobalt);
-}
-
-.badge-jade {
-  background: var(--brand-jade-soft);
-  color: var(--brand-jade);
-}
-
-.badge-brass {
-  background: var(--brand-brass-soft);
-  color: var(--brand-brass);
-}
-
-.badge-muted {
-  background: var(--bg-subtle);
-  color: var(--ink-secondary);
-}
-
-.safe-bottom {
-  padding-bottom: calc(28rpx + env(safe-area-inset-bottom));
+.pill-btn-cream {
+  background: #FFFDF7;
+  color: #3E2723;
+  box-shadow: 0 6rpx 0 #E5D4BE;
 }

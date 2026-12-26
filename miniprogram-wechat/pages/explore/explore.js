@@ -1,74 +1,87 @@
-const CITIES = require('../../data/cities.js');
-const CONFIG = require('../../config.js');
-const store = require('../../utils/store.js');
-
-function buildPhotoUrl(city, relPath) {
-  if (!CONFIG.IMAGE_BASE_URL || !relPath) return '';
-  return `${CONFIG.IMAGE_BASE_URL}/${encodeURIComponent(city.folder)}/${relPath.split('/').map(encodeURIComponent).join('/')}`;
-}
+const { HUB_ORDER, CITY_DB } = require('../../data/cities');
+const { resolveImageUrl } = require('../../config');
+const store = require('../../utils/store');
 
 Page({
   data: {
-    tierOptions: ['全部', '热门经典', '小众宝藏', '长线秘境', '想去', '已去过'],
-    selectedTier: '全部',
+    hubs: HUB_ORDER.map(k => ({ key: k, name: CITY_DB[k].name })),
+    hubKey: 'shanghai',
     keyword: '',
-    totalCount: CITIES.length,
-    visitedCount: 0,
-    favCount: 0,
-    progressPct: 0,
-    filteredCities: []
+    filter: 'all',
+    totalInHub: 30,
+    list: []
   },
 
   onShow() {
-    this.refreshList();
+    const hubKey = store.getSelectedHub();
+    this.setData({ hubKey });
+    this.rebuildList();
   },
 
-  refreshList() {
-    const st = store.loadState();
-    const { selectedTier, keyword } = this.data;
-    const kw = (keyword || '').trim().toLowerCase();
-    const filtered = CITIES.filter(c => {
-      if (selectedTier === '想去' && st.favorites.indexOf(c.id) === -1) return false;
-      if (selectedTier === '已去过' && st.visited.indexOf(c.id) === -1) return false;
-      if (['热门经典', '小众宝藏', '长线秘境'].indexOf(selectedTier) >= 0 && c.tier !== selectedTier) return false;
-      if (kw) {
-        const hay = `${c.city} ${c.province} ${c.slogan} ${(c.tags || []).join(' ')}`.toLowerCase();
-        if (hay.indexOf(kw) === -1) return false;
-      }
-      return true;
-    }).map(c => ({
-      id: c.id,
-      shortName: c.shortName,
-      subSpots: c.subSpots,
-      province: c.province,
-      tier: c.tier,
-      driveTime: c.driveTime,
-      hsrDuration: c.hsr && c.hsr.available ? c.hsr.duration : '需自驾/中转',
-      recommendedMode: c.recommendedMode,
-      coverUrl: buildPhotoUrl(c, c.coverPhoto),
-      isVisited: st.visited.indexOf(c.id) >= 0,
-      isFav: st.favorites.indexOf(c.id) >= 0
-    }));
-
-    this.setData({
-      visitedCount: st.visited.length,
-      favCount: st.favorites.length,
-      progressPct: Math.round((st.visited.length / CITIES.length) * 100),
-      filteredCities: filtered
-    });
+  selectHub(e) {
+    const hubKey = e.currentTarget.dataset.hub;
+    if (!CITY_DB[hubKey]) return;
+    store.setSelectedHub(hubKey);
+    this.setData({ hubKey });
+    this.rebuildList();
   },
 
   onSearchInput(e) {
-    this.setData({ keyword: e.detail.value || '' }, () => this.refreshList());
+    this.setData({ keyword: e.detail.value });
+    this.rebuildList();
   },
 
-  onSelectTier(e) {
-    const tier = e.currentTarget.dataset.tier;
-    this.setData({ selectedTier: tier }, () => this.refreshList());
+  clearSearch() {
+    this.setData({ keyword: '' });
+    this.rebuildList();
   },
 
-  onOpenDetail(e) {
+  selectFilter(e) {
+    this.setData({ filter: e.currentTarget.dataset.f });
+    this.rebuildList();
+  },
+
+  rebuildList() {
+    const hub = CITY_DB[this.data.hubKey];
+    const st = store.loadState();
+    const favSet = new Set(st.favorites);
+    const visSet = new Set(st.visited);
+    const kw = (this.data.keyword || '').trim().toLowerCase();
+    const filter = this.data.filter;
+
+    const list = hub.destinations
+      .filter(d => {
+        if (filter === 'fav' && !favSet.has(d.id)) return false;
+        if (filter === 'visited' && !visSet.has(d.id)) return false;
+        if (filter === 'hsr' && !d.hasHsr) return false;
+        if (kw) {
+          const hay = (d.dest + d.vibe + d.spot + d.food + d.note).toLowerCase();
+          if (hay.indexOf(kw) < 0) return false;
+        }
+        return true;
+      })
+      .map(d => {
+        const firstPhoto = d.photos && d.photos[0] ? resolveImageUrl(d.photos[0].src) : '';
+        return {
+          id: d.id,
+          dest: d.dest,
+          vibe: d.vibe,
+          budget: d.budget,
+          hasHsr: d.hasHsr,
+          isFav: favSet.has(d.id),
+          isVisited: visSet.has(d.id),
+          coverUrl: firstPhoto || resolveImageUrl(d.landmark)
+        };
+      });
+
+    this.setData({
+      totalInHub: hub.destinations.length,
+      list
+    });
+  },
+
+  openDetail(e) {
     const id = e.currentTarget.dataset.id;
-    wx.navigateTo({ url: `/pages/detail/detail?id=${id}` });
+    wx.navigateTo({ url: '/pages/detail/detail?id=' + id });
   }
 });

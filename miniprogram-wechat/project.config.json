@@ -1,5 +1,5 @@
 {
-  "description": "沪上周末盲盒 - 微信小程序",
+  "description": "周末去哪儿？全国7城210目的地周末盲盒 - 微信小程序",
   "setting": {
     "urlCheck": false,
     "es6": true,
@@ -10,5 +10,5 @@
   "compileType": "miniprogram",
   "libVersion": "3.4.0",
   "appid": "touristappid",
-  "projectname": "shanghai-weekend-blindbox-wechat"
+  "projectname": "weekend-blindbox-wechat"
 }

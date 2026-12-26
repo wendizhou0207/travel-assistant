@@ -1,0 +1,47 @@
+<view class="login-page">
+  <view class="card profile-preview">
+    <image class="preview-avatar" src="{{selectedAvatar}}" mode="aspectFill" />
+    <view class="preview-info">
+      <text class="preview-nick">{{nickname || '布丁旅行家'}}</text>
+      <text class="preview-tag">状态：{{selectedLabel}}</text>
+    </view>
+  </view>
+
+  <view class="card form-card">
+    <view class="section-title">🍮 你的旅行昵称</view>
+    <input
+      class="nick-input"
+      value="{{nickname}}"
+      maxlength="16"
+      placeholder="给自己取个好玩的昵称（最多16字）"
+      bindinput="onNicknameInput"
+    />
+
+    <view class="section-row">
+      <text class="section-title">🎨 选择布丁头像</text>
+      <view class="upload-chip" bindtap="chooseCustomAvatar">📷 相册上传</view>
+    </view>
+
+    <view class="avatar-grid">
+      <view
+        class="avatar-item {{selectedAvatar === item.src ? 'avatar-active' : ''}}"
+        wx:for="{{avatars}}"
+        wx:key="id"
+        data-src="{{item.src}}"
+        data-label="{{item.label}}"
+        bindtap="selectAvatar"
+      >
+        <image class="avatar-img" src="{{item.src}}" mode="aspectFit" />
+        <text class="avatar-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="pill-btn pill-btn-primary save-btn" bindtap="handleSave">
+      <text>{{isLoggedIn ? '保存资料并返回' : '完成登录，解锁好评与评论'}}</text>
+    </view>
+
+    <view wx:if="{{isLoggedIn}}" class="logout-btn" bindtap="handleLogout">
+      <text>退出当前旅行者账号</text>
+    </view>
+  </view>
+</view>

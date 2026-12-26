@@ -1,36 +1,43 @@
-const QUIPS = [
+const store = require('../../utils/store');
+
+const SPEECHES = [
   '走呀！去看看世界～',
-  '猜猜这周末会抽中哪儿？',
-  '好想去吹吹湖风吃好吃的！',
-  '带上好心情，立刻出发！',
-  '高铁还是自驾？我都行～',
-  '周末就是要去溜达呀！'
+  '这个周末别宅啦，拆盒去！',
+  '高铁 2 小时，快乐翻倍 🚄',
+  '山海古镇，还是干饭圣地？',
+  '点我干嘛，快拆盲盒啦 🍮'
 ];
 
 Page({
   data: {
-    quip: QUIPS[0],
-    quipIndex: 0,
-    isHopping: false
+    user: null,
+    defaultAvatar: store.DEFAULT_AVATAR,
+    speechIdx: 0,
+    speechText: SPEECHES[0],
+    bouncing: false
   },
 
-  onTapMascot() {
-    const nextIdx = (this.data.quipIndex + 1) % QUIPS.length;
-    if (wx.vibrateShort) {
-      wx.vibrateShort({ type: 'light' });
-    }
-    if (this._hopTimer) clearTimeout(this._hopTimer);
+  onShow() {
+    this.setData({ user: store.getUserProfile() });
+  },
+
+  tapMascot() {
+    const nextIdx = (this.data.speechIdx + 1) % SPEECHES.length;
     this.setData({
-      quipIndex: nextIdx,
-      quip: QUIPS[nextIdx],
-      isHopping: true
+      speechIdx: nextIdx,
+      speechText: SPEECHES[nextIdx],
+      bouncing: true
     });
-    this._hopTimer = setTimeout(() => {
-      this.setData({ isHopping: false });
-    }, 260);
+    setTimeout(() => {
+      this.setData({ bouncing: false });
+    }, 220);
   },
 
-  onEnterBlindbox() {
+  goLogin() {
+    wx.navigateTo({ url: '/pages/login/login' });
+  },
+
+  enterApp() {
     wx.switchTab({ url: '/pages/index/index' });
   }
 });
